@@ -1,0 +1,336 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar · site modelo</title>
+<meta name="description" content="Site modelo de clínica da família feito por Tiago Duarte. A Solar é fictícia: o dia da clínica, das 7h às 19h, e agendamento pelo WhatsApp.">
+<meta name="theme-color" content="#FFFDF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E2B5A'/%3E%3Cpath d='M6 44h52' stroke='%23FFFDF7' stroke-width='3'/%3E%3Ccircle cx='24' cy='44' r='12' fill='%23F2B01E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0..100,0..1&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Solar: site modelo de clínica da família (fictícia).
+   Ideia: a página é o dia da clínica, das 7h às 19h. O sol do nome é o ponteiro: no topo ele está na hora de agora,
+   e ao rolar ele anda pela linha do dia (7h bebês, 10h adultos, 14h crianças, 17h idosos).
+   Cor da cena: parede caiada, tinta anil, amarelo de sol (só onde há hora). Fotos: luz de janela, gente em ação. */
+:root{
+  --cal:#FFFDF7; --cal-2:#F3F0E6; --anil:#1E2B5A; --anil-2:#4A5478; --sol:#F2B01E; --fio:#D9D6CB; --zap:#DCF3D9;
+  --t-tit:"Fraunces",Georgia,serif; --t-txt:"Figtree",system-ui,sans-serif;
+  --mole:"SOFT" 100,"WONK" 1,"opsz" 144;
+  --sai:cubic-bezier(.2,.7,.2,1); --g:max(18px,env(safe-area-inset-left,0px));
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cal);color:var(--anil);font:400 18px/1.55 var(--t-txt);overflow-x:clip}
+::selection{background:var(--sol);color:var(--anil)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.w{max-width:1320px;margin:0 auto;padding-inline:var(--g)}
+:focus-visible{outline:3px solid var(--anil);outline-offset:3px}
+.tit{font-family:var(--t-tit);font-weight:560;font-variation-settings:var(--mole);letter-spacing:-.035em;line-height:.92}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:6px;background:var(--anil);color:var(--cal);
+  font:600 16px/1 var(--t-txt);text-decoration:none;cursor:pointer;transition:transform .15s var(--sai),background-color .2s ease-out}
+.bt:hover{background:#121C40}
+.bt:active{transform:scale(.97)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* faixa do modelo e barra */
+.modelo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 var(--g);background:var(--anil);color:#C9CDE0;font:500 13px/1.4 var(--t-txt)}
+.modelo a{display:inline-flex;align-items:center;min-height:44px;color:var(--cal);text-decoration:none}
+.barra{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px var(--g);background:var(--cal);border-bottom:1px solid var(--fio)}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.marca svg{width:34px;height:22px}
+.marca b{font:560 28px/1 var(--t-tit);font-variation-settings:var(--mole);letter-spacing:-.03em}
+.agora{display:none;font-size:15px;color:var(--anil-2)}
+.agora b{font-weight:600;color:var(--anil)}
+.barra .bt{min-height:44px;padding:0 18px;font-size:15px}
+
+/* ===== linha do dia (o sol é o ponteiro) ===== */
+.dia-linha{position:relative;height:56px}
+.dia-linha .fio{position:absolute;left:0;right:0;top:22px;height:2px;background:var(--anil)}
+.dia-linha ol{list-style:none;margin:0;padding:0}
+.dia-linha li{position:absolute;top:32px;transform:translateX(-50%);font:600 13px var(--t-txt);color:var(--anil-2)}
+.dia-linha li::before{content:"";position:absolute;left:50%;top:-14px;width:2px;height:8px;background:var(--anil)}
+.dia-linha li:first-child{transform:none}
+.dia-linha li:first-child::before{left:0}
+.dia-linha li:last-child{transform:translateX(-100%)}
+.dia-linha li:last-child::before{left:auto;right:0}
+.sol{position:absolute;top:23px;left:var(--p,0%);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--sol);box-shadow:0 0 0 6px rgba(242,176,30,.25)}
+.sol.fora{background:var(--cal);box-shadow:inset 0 0 0 2px var(--anil)}
+
+/* ===== topo ===== */
+.topo{padding:clamp(28px,5svh,64px) 0 0}
+.topo h1{font-size:clamp(60px,17vw,200px)}
+.topo .lede{margin-top:18px;max-width:32ch;font-size:19px;color:var(--anil-2)}
+.agora-g{margin:26px 0 6px;font:500 clamp(22px,5.6vw,40px)/1.15 var(--t-tit);font-variation-settings:var(--mole);letter-spacing:-.02em}
+.agora-g b{font-weight:600}
+.topo-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 30px}
+.topo-acoes a.sec{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.topo-foto{margin:0;position:relative}
+.topo-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%}
+.topo-foto figcaption,.hora figcaption{margin-top:8px;font-size:14px;color:var(--anil-2)}
+
+/* ===== o dia da Solar ===== */
+.dia{padding:clamp(70px,11svh,130px) 0 0}
+.dia-cab h2{font-size:clamp(44px,11vw,110px)}
+.dia-cab p{margin-top:14px;max-width:34ch;font-size:19px;color:var(--anil-2)}
+.dia-fixo{position:sticky;top:60px;z-index:20;background:var(--cal);padding:8px 0 0;margin-top:22px;border-bottom:1px solid var(--fio)}
+.hora{scroll-margin-top:130px;padding:clamp(60px,10svh,110px) 0;border-bottom:1px solid var(--fio)}
+.hora:last-child{border-bottom:0}
+.hora .hora-n{margin:0;font:560 clamp(110px,34vw,300px)/.8 var(--t-tit);font-variation-settings:var(--mole);letter-spacing:-.06em;color:var(--anil)}
+.hora-n small{font-size:.4em;letter-spacing:-.02em}
+.hora h3{margin-top:18px;font:560 clamp(30px,7.6vw,60px)/1 var(--t-tit);font-variation-settings:var(--mole);letter-spacing:-.03em;max-width:16ch}
+.hora figure{margin:26px 0 0}
+.hora figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hora p{margin-top:16px;font-size:18px;max-width:38ch}
+.quem{display:block;margin-top:10px;font-size:15px;color:var(--anil-2)}
+.hora.fim-dia .hora-n{color:var(--anil-2)}
+
+/* ===== quadro de horários (agenda) ===== */
+.quadro{background:var(--anil);color:var(--cal);padding:clamp(80px,12svh,140px) 0}
+.qd-grade{display:grid;gap:34px}
+.quadro h2{font-size:clamp(44px,11vw,110px)}
+.quadro .lede{margin-top:14px;font-size:19px;color:#D4D8E8;max-width:32ch}
+.qd{border-top:2px solid var(--cal)}
+.qd-lin{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,253,247,.22)}
+.qd-lin>span{padding-top:10px;font:600 13px var(--t-txt);color:#C3C8DD}
+.ops{display:flex;flex-wrap:wrap;gap:2px 4px}
+.op{min-width:44px;min-height:44px;padding:4px 8px;border:0;border-radius:3px;background:transparent;color:var(--cal);cursor:pointer;
+  font:500 26px/1 var(--t-tit);font-variation-settings:var(--mole);letter-spacing:-.02em;transition:background-color .15s ease-out,color .15s ease-out}
+.op small{display:block;font:500 12px/1.2 var(--t-txt);letter-spacing:0;color:#C3C8DD}
+.op.txt{font:600 16px/1 var(--t-txt)}
+.op[aria-pressed="true"]{background:var(--sol);color:var(--anil)}
+.op[aria-pressed="true"] small{color:var(--anil)}
+.op:disabled{color:#8E95B5;text-decoration:line-through;cursor:not-allowed}
+.op:active:not(:disabled){transform:scale(.95)}
+.balao{position:relative;margin:22px 0 16px;padding:12px 14px 24px;border-radius:12px 12px 3px 12px;background:var(--zap);color:#17311B;font-size:16px;line-height:1.45;max-width:440px}
+.balao small{position:absolute;right:12px;bottom:6px;font-size:11px;color:#4B6B4F}
+.quadro .bt{background:var(--sol);color:var(--anil)}
+.quadro .bt:hover{background:#FFC43D}
+.aviso{margin-top:12px;min-height:1.5em;font-size:15px;color:#D4D8E8}
+
+/* ===== onde ===== */
+.onde{padding:clamp(80px,12svh,140px) 0}
+.on-grade{display:grid;gap:30px}
+.onde h2{font-size:clamp(40px,9vw,88px)}
+.onde .end{margin-top:10px;font-size:15px;color:var(--anil-2)}
+.lista{list-style:none;margin:22px 0 0;padding:0;border-top:2px solid var(--anil)}
+.lista li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:13px 0;border-bottom:1px solid var(--fio);font-size:17px}
+.lista li span:last-child{font-weight:600;white-space:nowrap}
+.lista li.hoje span:first-child::after{content:" · hoje";font-weight:600}
+.extra p{font-size:18px;max-width:36ch}
+.extra p+p{margin-top:14px}
+.extra .peq{font-size:15px;color:var(--anil-2)}
+.onde-foto{margin:26px 0 0}
+.onde-foto img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+/* ===== fim e rodapé ===== */
+.fim{background:var(--sol);color:var(--anil);padding:clamp(80px,12svh,140px) 0}
+.fim h2{font-size:clamp(56px,14vw,170px)}
+.fim .pre{margin:18px 0 8px;font:600 21px/1.4 var(--t-txt);max-width:30ch}
+.fim .sub{max-width:34ch;font-size:18px;margin-bottom:28px}
+.fim .bt{white-space:normal;text-align:center;line-height:1.25;padding-block:14px}
+.rodape{background:var(--anil);color:var(--cal);padding:42px 0 26px}
+.rd-hora{font:560 clamp(34px,8vw,84px)/1 var(--t-tit);font-variation-settings:var(--mole);letter-spacing:-.03em}
+.rd-pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:26px;font-size:14px;color:#C9CDE0}
+.rd-pe a{display:inline-flex;align-items:center;min-height:44px}
+
+@media (min-width:760px){
+  .agora{display:inline}
+  .qd-grade{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:56px;align-items:start}
+  .on-grade{grid-template-columns:1fr 1fr;column-gap:56px}
+  .qd-lin{grid-template-columns:130px 1fr}
+}
+@media (min-width:1100px){
+  :root{--g:48px}
+  .topo-grade{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:56px;align-items:end}
+  .topo h1{font-size:clamp(110px,9.6vw,184px)}
+  .topo-foto img{aspect-ratio:4/5;max-height:calc(100svh - 150px)}
+  .topo-acoes{margin-bottom:0}
+  .hora{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:64px;align-items:center}
+  .hora figure{margin:0;grid-row:1 / span 2;grid-column:2}
+  .hora:nth-child(even) figure{grid-column:1}
+  .hora:nth-child(even)>div{grid-column:2}
+  .hora.fim-dia{display:block}
+  .hora.sangra{display:block;position:relative;padding:0;margin:40px calc(50% - 50vw);border:0}
+  .hora.sangra figure{margin:0}
+  .hora.sangra figure img{aspect-ratio:21/9;max-height:86svh}
+  .hora.sangra>div{position:absolute;left:max(48px,calc(50vw - 612px));bottom:48px;z-index:2;max-width:620px;padding:28px 32px;background:var(--cal)}
+}
+</style>
+</head>
+<body>
+<p class="modelo"><span>Site modelo · clínica fictícia</span><a href="/" target="_top">← Portfólio</a></p>
+<header class="barra">
+  <a class="marca" href="#topo"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 20h34" stroke="#1E2B5A" stroke-width="2"/><circle cx="13" cy="20" r="9" fill="#F2B01E"/></svg><b>Solar</b></a>
+  <a class="bt" href="#agenda">Agendar</a>
+</header>
+
+<main id="topo">
+<section class="topo" aria-labelledby="t-topo"><div class="w topo-grade">
+  <div>
+    <h1 class="tit" id="t-topo">Abrimos às 7h, antes da escola.</h1>
+    <p class="lede">Solar, clínica da família. Pediatria, clínica geral e geriatria na mesma casa, do bebê ao avô.</p>
+    <p class="agora-g" id="agora-g" aria-live="polite"></p>
+    <div class="dia-linha" id="linha-topo" aria-hidden="true"><span class="fio"></span><ol><li style="left:0">7h</li><li style="left:25%">10h</li><li style="left:50%">13h</li><li style="left:75%">16h</li><li style="left:100%">19h</li></ol><span class="sol" id="sol-topo"></span></div>
+    <div class="topo-acoes"><a class="bt" href="#agenda">Marcar consulta</a><a class="sec" href="#dia">Ver o dia da clínica ↓</a></div>
+  </div>
+  <figure class="topo-foto"><img src="fotos/espera.webp" alt="Sala de espera com cadeiras vermelhas e sol entrando pela janela" width="1400" height="1867" fetchpriority="high"><figcaption>Sala de espera, 8h da manhã.</figcaption></figure>
+</div></section>
+
+<section class="dia" id="dia" aria-labelledby="t-dia">
+  <div class="w dia-cab"><h2 class="tit" id="t-dia">Um dia na Solar</h2><p>Cada idade tem a sua hora. Role a página e o sol acompanha o dia.</p></div>
+  <div class="dia-fixo"><div class="w"><div class="dia-linha" aria-hidden="true"><span class="fio"></span><ol><li style="left:0">7h</li><li style="left:25%">10h</li><li style="left:50%">13h</li><li style="left:75%">16h</li><li style="left:100%">19h</li></ol><span class="sol" id="sol-dia" style="--p:0%"></span></div></div></div>
+  <div class="w" id="horas-dia">
+    <article class="hora" data-h="7">
+      <div><p class="hora-n">7<small>h</small></p><h3>Bebês na balança antes do trânsito.</h3></div>
+      <figure><img src="fotos/h7.webp" alt="Mãos colocando um recém-nascido na balança" loading="lazy" width="1600" height="1060" style="object-position:50% 40%"></figure>
+      <div><p>Puericultura todo mês no primeiro ano, vacina em dia e tempo para as dúvidas de quem acabou de virar mãe ou pai.</p><span class="quem">Pediatria · Dra. Helena Prado (fictícia)</span></div>
+    </article>
+    <article class="hora" data-h="10">
+      <div><p class="hora-n">10<small>h</small></p><h3>Pressão medida com calma, conversa sem relógio.</h3></div>
+      <figure><img src="fotos/h10.webp" alt="Enfermeira medindo a pressão de uma senhora perto da janela" loading="lazy" width="1600" height="1064" style="object-position:40% 50%"></figure>
+      <div><p>Check-up de adulto, saúde da mulher e um clínico que olha o todo antes de pedir exame.</p><span class="quem">Clínica geral · Dr. Caio Mendes (fictício)</span></div>
+    </article>
+    <article class="hora sangra" data-h="14">
+      <div><p class="hora-n">14<small>h</small></p><h3>Criança atendida depois da escola.</h3><p>Consulta de rotina, atestado escolar na mesma visita e nutrição infantil com hora marcada.</p><span class="quem">Pediatria e nutrição · Dra. Helena Prado (fictícia)</span></div>
+      <figure><img src="fotos/h14.webp" alt="Médica auscultando as costas de uma menina sentada no sofá" loading="lazy" width="1600" height="1067" style="object-position:50% 45%"></figure>
+    </article>
+    <article class="hora" data-h="17">
+      <div><p class="hora-n">17<small>h</small></p><h3>Geriatria: 50 minutos de consulta.</h3></div>
+      <figure><img src="fotos/h17.webp" alt="Profissional de saúde rindo junto com uma senhora de cabelo branco" loading="lazy" width="1600" height="1131" style="object-position:50% 40%"></figure>
+      <div><p>Revisão dos remédios (traga as caixas), conversa com a família e acompanhante sempre bem-vindo na sala.</p><span class="quem">Geriatria · Dr. Rui Tavares (fictício)</span></div>
+    </article>
+    <article class="hora fim-dia" data-h="19">
+      <p class="hora-n">19<small>h</small></p><h3>A porta fecha. O WhatsApp responde amanhã cedo.</h3>
+    </article>
+  </div>
+</section>
+
+<section class="quadro" id="agenda" aria-labelledby="t-agenda"><div class="w qd-grade">
+  <div><h2 class="tit" id="t-agenda">Quadro da recepção</h2><p class="lede">Escolha dia, hora e especialidade. A mensagem chega pronta no WhatsApp da clínica, e a recepção confirma no mesmo dia.</p></div>
+  <form id="cartao" novalidate>
+    <div class="qd">
+      <div class="qd-lin"><span id="l-dia">Dia</span><div class="ops" id="dias" role="group" aria-labelledby="l-dia"></div></div>
+      <div class="qd-lin"><span id="l-hora">Hora</span><div class="ops" id="horas" role="group" aria-labelledby="l-hora"></div></div>
+      <div class="qd-lin"><span id="l-esp">Para</span><div class="ops" id="esps" role="group" aria-labelledby="l-esp"><button type="button" class="op txt" aria-pressed="true">Clínica geral</button><button type="button" class="op txt" aria-pressed="false">Pediatria</button><button type="button" class="op txt" aria-pressed="false">Geriatria</button><button type="button" class="op txt" aria-pressed="false">Nutrição</button></div></div>
+    </div>
+    <p class="balao" id="balao" aria-live="polite"></p>
+    <button class="bt" type="submit">Enviar pelo WhatsApp</button>
+    <p class="aviso" id="aviso" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<section class="onde" aria-labelledby="t-onde"><div class="w on-grade">
+  <div>
+    <h2 class="tit" id="t-onde">Rua do Sol, 120. Estacione ao lado.</h2>
+    <p class="end">Centro · endereço fictício</p>
+    <ul class="lista" id="horario">
+      <li data-d="2"><span>Terça a sexta</span><span>7h às 19h</span></li>
+      <li data-d="6"><span>Sábado</span><span>7h às 13h</span></li>
+      <li data-d="0"><span>Domingo e segunda</span><span>fechada</span></li>
+    </ul>
+  </div>
+  <div class="extra">
+    <p>Café passado na sala de espera, e o sol da manhã entrando pela janela.</p>
+    <p>Atendemos particular e os convênios A, B e C.</p>
+    <p class="peq">Nomes de convênio ilustrativos. No site de verdade, entram os que a clínica aceita.</p>
+  </div>
+</div></section>
+</main>
+
+<section class="fim" aria-labelledby="t-fim"><div class="w">
+  <h2 class="tit" id="t-fim">Quer um site assim?</h2>
+  <p class="pre">Esta clínica não existe. O site pode existir para a sua.</p>
+  <p class="sub">Com as fotos da sua equipe, o seu horário e os pedidos de consulta chegando direto no seu WhatsApp.</p>
+  <a class="bt" href="/#contato" target="_top">Quero um site assim para a minha clínica</a>
+</div></section>
+
+<footer class="rodape"><div class="w">
+  <p class="rd-hora">Solar. Aberta de terça a sábado, a partir das 7h.</p>
+  <div class="rd-pe"><span>Site modelo feito por Tiago Duarte. Clínica, nomes e convênios fictícios. Fotos ilustrativas: Unsplash.</span><a href="/" target="_top">Ver o portfólio →</a></div>
+</div></footer>
+
+<script>
+(function(){
+  'use strict';
+  var REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DIAS = ['dom.','seg.','ter.','qua.','qui.','sex.','sáb.'], DIAS_L = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  function hhmm(d){ return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+  function hm(d){ return d.getHours() + 'h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2,'0') : ''); }
+  function pct(h){ return Math.max(0, Math.min(100, (h - 7) / 12 * 100)); }
+
+  /* agora: o sol fica na hora real; horário fictício ter.-sex. 7h-19h, sáb. 7h-13h */
+  (function(){
+    var d = new Date(), dia = d.getDay(), h = d.getHours() + d.getMinutes()/60;
+    var fim = dia >= 2 && dia <= 5 ? 19 : dia === 6 ? 13 : 0, aberta = fim && h >= 7 && h < fim;
+    var prox = 'terça';
+    if (dia >= 2 && dia <= 5 && h < 7) prox = 'hoje'; else if (dia >= 1 && dia <= 4) prox = 'amanhã'; else if (dia === 5) prox = 'sábado';
+    var g = document.getElementById('agora-g'), sol = document.getElementById('sol-topo');
+    if (aberta){ g.innerHTML = 'Agora são <b>' + hm(d) + '</b>. Aberta até as ' + fim + 'h.'; }
+    else { g.innerHTML = 'Agora são ' + hm(d) + '. <b>Abre ' + prox + ', 7h' + (prox === 'sábado' || (prox === 'hoje' && dia === 6) ? ', até as 13h' : '') + '.</b>'; sol.classList.add('fora'); }
+    sol.style.setProperty('--p', (h < 7 ? 0 : h > 19 ? 100 : pct(h)) + '%');
+    var li = document.querySelector('#horario li[data-d="' + (dia === 6 ? 6 : dia < 2 ? 0 : 2) + '"]'); if (li) li.classList.add('hoje');
+  })();
+
+  /* ao rolar, o sol anda de uma hora para a outra (o único movimento da página) */
+  (function(){
+    var sol = document.getElementById('sol-dia'), hs = [].slice.call(document.querySelectorAll('.hora'));
+    if (REDUZ){ return; }
+    var pend = false;
+    function anda(){
+      pend = false; var meio = innerHeight * .45, h = 7;
+      for (var i = 0; i < hs.length; i++){
+        var r = hs[i].getBoundingClientRect(), a = +hs[i].dataset.h, prox = hs[i+1] ? +hs[i+1].dataset.h : a;
+        if (r.top <= meio){ var t = Math.min(1, Math.max(0, (meio - r.top) / (r.height || 1))); h = a + (prox - a) * t; }
+      }
+      sol.style.setProperty('--p', pct(h).toFixed(2) + '%');
+    }
+    addEventListener('scroll', function(){ if (!pend){ pend = true; requestAnimationFrame(anda); } }, {passive:true}); anda();
+  })();
+
+  /* quadro da recepção: próximos 5 dias de atendimento, horários e a mensagem */
+  (function(){
+    var diasEl = document.getElementById('dias'), horasEl = document.getElementById('horas'), balao = document.getElementById('balao'), aviso = document.getElementById('aviso'), f = document.getElementById('cartao');
+    var dias = [], d = new Date(); d.setHours(0,0,0,0);
+    while (dias.length < 5){ d.setDate(d.getDate() + 1); if (d.getDay() >= 2) dias.push(new Date(d)); }
+    var escolha = {dia:0, hora:null};
+    function grade(dt){ return dt.getDay() === 6 ? ['7h','8h','9h','10h','11h','12h'] : ['7h','8h','10h','11h','14h','15h','17h','18h']; }
+    function ocupado(dt, k){ return ((dt.getDate()*7 + k*3) % 5) === 0; }
+    function marca(grupo, b){ grupo.querySelectorAll('.op').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); }
+    function montaDias(){
+      diasEl.textContent = '';
+      dias.forEach(function(dt, i){ var b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.setAttribute('aria-pressed', String(i === escolha.dia));
+        b.setAttribute('aria-label', DIAS_L[dt.getDay()] + ', dia ' + dt.getDate());
+        b.textContent = dt.getDate(); var s = document.createElement('small'); s.textContent = DIAS[dt.getDay()]; b.append(s);
+        b.addEventListener('click', function(){ escolha.dia = i; escolha.hora = null; marca(diasEl, b); montaHoras(); escreve(); }); diasEl.append(b); });
+    }
+    function montaHoras(){
+      horasEl.textContent = ''; var dt = dias[escolha.dia];
+      grade(dt).forEach(function(h, k){ var b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.textContent = h;
+        var oc = ocupado(dt, k); b.disabled = oc; if (oc) b.setAttribute('aria-label', h + ', ocupado');
+        if (!oc && escolha.hora === null) escolha.hora = h;
+        b.setAttribute('aria-pressed', String(h === escolha.hora));
+        b.addEventListener('click', function(){ escolha.hora = h; marca(horasEl, b); escreve(); });
+        horasEl.append(b); });
+    }
+    function esp(){ var b = document.querySelector('#esps [aria-pressed="true"]'); return b ? b.textContent : ''; }
+    function escreve(){
+      var dt = dias[escolha.dia];
+      balao.textContent = 'Olá! Queria marcar ' + esp().toLowerCase() + ' na ' + DIAS_L[dt.getDay()] + ', dia ' + dt.getDate() + ', às ' + escolha.hora + '. Pode ser?';
+      var t = document.createElement('small'); t.textContent = hhmm(new Date()); balao.append(t); aviso.textContent = '';
+    }
+    document.getElementById('esps').addEventListener('click', function(e){ var b = e.target.closest('.op'); if (!b) return; marca(this, b); escreve(); });
+    f.addEventListener('submit', function(e){ e.preventDefault(); aviso.textContent = 'Num site de verdade, isto abre o WhatsApp da clínica com essa mensagem. Aqui é só um modelo.'; });
+    montaDias(); montaHoras(); escreve();
+  })();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
