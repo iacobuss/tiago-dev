@@ -1,0 +1,460 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasa &amp; Sal · site modelo</title>
+<meta name="description" content="Site modelo de restaurante feito por Tiago Duarte. Brasa &amp; Sal é fictício: cozinha de fogo, cardápio do dia e reserva pelo WhatsApp.">
+<meta name="theme-color" content="#110E0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23110E0C'/%3E%3Ctext x='32' y='47' font-family='Arial Black,sans-serif' font-size='40' font-weight='900' text-anchor='middle' fill='%23EFE6D8'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&display=swap">
+<style>
+/* Brasa & Sal: site modelo de restaurante (fictício). Direção "Cartaz de fogo":
+   o nome é o cenário da primeira tela, fotos de fogo passam por cima; uma frase grande com fotos
+   presas nas palavras; cardápio como página de jornal; reserva curta, sempre à mão no canto. */
+:root{
+  --carvao:#1E1814; --carvao-2:#2A221D; --osso:#EFE6D8; --papel:#F2EBDF; --tinta:#16120F; --cinza:#B9AD9E; --cinza-p:#5C5248;
+  --brasa:#E2572B; --brasa-escura:#A8381A;
+  --t-cartaz:"Anybody",Impact,sans-serif; --t-texto:"Newsreader",Georgia,serif;
+  --sai:cubic-bezier(.2,.7,.2,1); --g:max(16px,env(safe-area-inset-left,0px));
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--carvao);color:var(--osso);font:400 18px/1.5 var(--t-texto);overflow-x:clip}
+::selection{background:var(--brasa);color:var(--tinta)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.w{max-width:1320px;margin:0 auto;padding-inline:var(--g)}
+.cartaz{font-family:var(--t-cartaz);font-weight:900;font-stretch:55%;text-transform:uppercase;line-height:.82;letter-spacing:-.005em}
+:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:0;background:var(--brasa);color:var(--tinta);
+  font:800 15px/1 var(--t-cartaz);font-stretch:85%;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s ease-out,transform .15s var(--sai)}
+.bt:hover{background:#F06A3C}
+.bt:active{transform:scale(.97)}
+
+/* faixa do modelo + barra fixa */
+.modelo{display:flex;justify-content:space-between;gap:12px;padding:7px var(--g);background:#000;color:var(--cinza);font:600 12px/1.4 var(--t-cartaz);font-stretch:90%;letter-spacing:.03em}
+.modelo a{color:var(--osso);text-decoration:none;border-bottom:1px solid var(--brasa)}
+.barra{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--g);background:var(--carvao);transition:background-color .25s ease-out,color .25s ease-out}
+.barra.clara{background:var(--papel);color:var(--tinta)}
+.barra.clara .hora{color:var(--cinza-p)}
+.barra .nome{font:900 18px/1 var(--t-cartaz);font-stretch:60%;text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.barra .hora{display:none;font:600 13px var(--t-cartaz);font-stretch:85%;letter-spacing:.04em;text-transform:uppercase;color:var(--cinza)}
+.barra .bt{min-height:44px;padding:0 16px;font-size:13px}
+
+.modelo a,.barra .nome,.rodape .pe a{display:inline-flex;align-items:center;min-height:44px}
+.modelo{padding-block:0}
+/* ===== topo: o nome é o cenário ===== */
+.topo{position:relative;min-height:calc(100svh - 92px);display:flex;flex-direction:column;justify-content:flex-start;padding:max(150px,22svh) 0 max(150px,24svh);overflow:hidden}
+.topo h1{position:relative;z-index:3;text-shadow:0 10px 40px rgba(0,0,0,.35);color:var(--osso);padding-inline:var(--g)}
+.topo h1 span{display:block;width:max-content;white-space:nowrap;font-size:var(--fs,30vw)}
+.topo h1 .amp{font-family:var(--t-texto);font-weight:300;font-style:italic;text-transform:none;font-stretch:100%;color:var(--brasa);font-size:.62em;vertical-align:.08em;margin-right:.04em}
+.voo{position:absolute;z-index:2;margin:0;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);will-change:transform;transform:translate3d(var(--px,0),var(--py,0),0) rotate(var(--r))}
+.voo img{width:100%;height:100%;object-fit:cover;filter:brightness(1.08) saturate(1.05)}
+.v1{--r:-7deg;width:44vw;max-width:420px;aspect-ratio:3/4;right:4vw;top:2%}
+.v2{--r:5deg;width:44vw;max-width:360px;aspect-ratio:3/2;left:4vw;top:10%}
+.v3{--r:-3deg;width:26vw;max-width:240px;aspect-ratio:3/4;display:none}
+.topo-pe{position:relative;z-index:4;width:100%;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-top:24px}
+.topo-pe p{font:400 clamp(20px,5vw,28px)/1.25 var(--t-texto);max-width:20ch}
+.agora{display:flex;align-items:center;gap:9px;font:700 14px var(--t-cartaz);font-stretch:85%;letter-spacing:.05em;text-transform:uppercase}
+.agora i{width:8px;height:8px;border-radius:50%;background:#6BCB77}
+.agora.fechado i{background:var(--cinza)}
+
+/* ===== o dia do fogo: a rolagem passa as horas, a foto troca com corte seco ===== */
+.dia{position:relative}
+.dia-cab{padding-block:clamp(80px,13svh,140px) 28px}
+.dia{padding-bottom:34px}
+.dia-cab h2{font-size:clamp(56px,15vw,180px)}
+.dia-cab p{margin-top:14px;font-size:20px;color:var(--cinza);max-width:30ch}
+.horas-d{list-style:none;margin:0;padding:0}
+.hd{position:relative;margin:0 0 18px;overflow:hidden;background:#000}
+.hd picture{display:block}
+.hd img{width:100%;height:62svh;object-fit:cover}
+.hd::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+.hd .tx{position:absolute;left:var(--g);right:var(--g);bottom:22px;z-index:1}
+.hd .h{display:block;font-size:clamp(110px,34vw,380px);color:var(--osso)}
+.hd .f{display:block;margin-top:6px;font:400 clamp(22px,5.4vw,40px)/1.2 var(--t-texto);max-width:22ch;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hd .ag{display:none;margin-bottom:10px;width:max-content;padding:6px 10px;background:var(--brasa);color:var(--tinta);font:800 13px var(--t-cartaz);font-stretch:85%;letter-spacing:.06em;text-transform:uppercase}
+.hd.agora-sim .ag{display:block}
+.regua{display:none}
+/* com movimento: tudo fica preso na tela e só a hora da vez aparece */
+.anima .dia-palco{position:relative;height:calc(var(--n,7)*70svh)}
+.anima .dia-fixo{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.anima .horas-d{position:absolute;inset:0}
+.anima .hd{position:absolute;inset:0;margin:0;visibility:hidden}
+.anima .hd.on{visibility:visible}
+.anima .hd img{height:100%;transform:scale(var(--z,1.06));transition:transform 1.6s var(--sai)}
+.anima .hd.on img{--z:1}
+.anima .hd .tx{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.anima .regua{display:flex;position:absolute;left:var(--g);right:var(--g);bottom:22px;z-index:2;justify-content:space-between;align-items:end;height:44px;border-bottom:1px solid rgba(239,230,216,.35)}
+.regua button{all:unset;position:relative;width:44px;height:44px;margin:0 -22px -1px;cursor:pointer;display:flex;justify-content:center;align-items:flex-end}
+.regua button::after{content:"";width:1px;height:10px;background:rgba(239,230,216,.45)}
+.regua button:first-of-type{margin-left:0;justify-content:flex-start}
+.regua button:last-of-type{margin-right:0;justify-content:flex-end}
+.regua button:focus-visible{outline:2px solid var(--brasa)}
+.regua button.on b{color:var(--osso)}
+.regua button b{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:700 12px var(--t-cartaz);font-stretch:85%;color:var(--cinza);white-space:nowrap}
+.regua i{position:absolute;bottom:-1px;left:0;height:3px;width:100%;background:var(--brasa);transform-origin:left;transform:scaleX(var(--p,0))}
+
+/* ===== faixa dos cortes ===== */
+.faixa{position:relative;z-index:2;background:var(--brasa);color:var(--tinta);transform:rotate(-2.5deg);margin:0 -4vw;padding:14px 0;overflow:hidden}
+.faixa div{display:flex;white-space:nowrap;font-size:clamp(40px,9vw,104px);will-change:transform;transform:translate3d(var(--fx,0),0,0)}
+.faixa span{padding-right:.4em}
+body.apagado .faixa{background:#4A3A32;color:#E9DCCB}
+
+/* ===== cardápio: página de jornal ===== */
+.jornal{background:var(--papel);color:var(--tinta);padding:clamp(80px,14svh,150px) 0 clamp(60px,10svh,110px);margin-top:-30px}
+.cab{border-top:6px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:10px 0 12px;text-align:center}
+.cab .linha{display:flex;justify-content:space-between;gap:10px;font:700 12px var(--t-cartaz);font-stretch:85%;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza-p)}
+.cab h2{font-size:clamp(68px,22vw,260px);margin:8px 0 4px}
+.cab .sub{border-top:1px solid var(--tinta);padding-top:8px;font:italic 400 17px var(--t-texto)}
+.colunas{margin-top:30px}
+.sec{break-inside:avoid;margin-bottom:34px}
+.sec h3{font:900 30px/1 var(--t-cartaz);font-stretch:60%;text-transform:uppercase;border-bottom:3px double var(--tinta);padding-bottom:6px;margin-bottom:6px}
+.prato{padding:12px 0;border-bottom:1px solid rgba(22,18,15,.18)}
+.prato .l{display:flex;align-items:baseline;gap:8px}
+.prato b{font:600 20px/1.2 var(--t-texto)}
+.prato .pt{flex:1;border-bottom:2px dotted rgba(22,18,15,.4);transform:translateY(-5px);min-width:12px}
+.prato .pr{font:800 18px var(--t-cartaz);font-stretch:80%;font-variant-numeric:tabular-nums}
+.prato small{display:block;margin-top:2px;font:400 15px/1.4 var(--t-texto);color:var(--cinza-p)}
+.prato .g{font:700 12px var(--t-cartaz);font-stretch:85%;letter-spacing:.06em;text-transform:uppercase;color:var(--brasa-escura)}
+.foto-j{margin:0 0 34px;break-inside:avoid}
+.foto-j img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.foto-j figcaption{margin-top:8px;font:italic 400 15px/1.4 var(--t-texto);color:var(--cinza-p)}
+.jornal .nota{margin-top:6px;font:700 12px var(--t-cartaz);font-stretch:85%;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza-p)}
+
+/* ===== foto sangrada ===== */
+.sangra{position:relative;height:72svh;overflow:hidden}
+.sangra img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(var(--z,1.06));will-change:transform}
+.sangra p{position:absolute;left:var(--g);bottom:28px;max-width:28ch;font:italic 300 clamp(22px,4.6vw,40px)/1.2 var(--t-texto);text-shadow:0 2px 20px rgba(0,0,0,.6)}
+
+/* ===== reserva: uma frase que se preenche tocando nas palavras ===== */
+.reserva{padding:clamp(90px,14svh,160px) 0 clamp(56px,8svh,96px)}
+.reserva .pre{font:700 13px var(--t-cartaz);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
+.frase-r{margin:18px 0 0;font:300 clamp(40px,10.5vw,124px)/1.12 var(--t-texto);letter-spacing:-.015em;max-width:13em}
+.lacuna{all:unset;cursor:pointer;padding-block:.08em;color:var(--brasa);font-style:italic;border-bottom:.06em solid currentColor;line-height:1;transition:color .2s ease-out}
+.lacuna:hover{color:#F38A60}
+.lacuna[aria-expanded="true"]{color:var(--osso);border-bottom-style:dashed}
+.lacuna:focus-visible{outline:3px solid var(--brasa);outline-offset:4px}
+.opcoes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px calc(var(--g)*-1) 0;padding:2px var(--g) 4px;min-height:64px}
+.opcoes::-webkit-scrollbar{display:none}
+.opcoes[hidden]{display:flex;visibility:hidden}
+.dica-r{margin-top:14px;font:italic 400 18px var(--t-texto);color:var(--cinza);transition:opacity .3s ease-out}
+.dica-r.sai{opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.op{flex:none;min-height:56px;min-width:56px;padding:6px 16px;border:1.5px solid #574A41;background:transparent;color:var(--osso);font:800 18px/1.05 var(--t-cartaz);font-stretch:70%;text-transform:uppercase;cursor:pointer;animation:op-entra .25s var(--sai) both;animation-delay:calc(var(--i,0)*30ms)}
+.op small{display:block;font:400 13px var(--t-texto);text-transform:none;color:var(--cinza)}
+.op:active{transform:scale(.96);transition:transform .1s}
+.op[aria-pressed="true"]{background:var(--osso);border-color:var(--osso);color:var(--tinta)}
+.op[aria-pressed="true"] small{color:var(--cinza-p)}
+@keyframes op-entra{from{opacity:0;transform:translateY(8px)}}
+.rs-pe{display:grid;gap:24px;margin-top:40px}
+.balao{position:relative;max-width:420px;padding:16px 18px 26px;background:var(--osso);color:var(--tinta);border-radius:18px 18px 18px 4px;font:400 17px/1.45 var(--t-texto);box-shadow:0 20px 40px -24px #000}
+.balao small{position:absolute;right:14px;bottom:8px;font:600 12px var(--t-cartaz);font-stretch:85%;color:var(--cinza-p)}
+.balao .tiques{display:inline-block;width:18px;height:12px;margin-left:6px;vertical-align:-1px;color:var(--cinza-p);transition:color .3s ease-out}
+.balao .tiques.lido{color:var(--brasa-escura)}
+.resp{max-width:360px;margin:10px 0 0 auto;padding:14px 18px 22px;position:relative;background:#3A302A;color:var(--osso);border-radius:18px 18px 4px 18px;font:400 17px/1.45 var(--t-texto);animation:op-entra .3s var(--sai) both}
+.resp small{position:absolute;right:14px;bottom:6px;font:600 12px var(--t-cartaz);font-stretch:85%;color:var(--cinza)}
+.balao-rot{margin-bottom:10px;font:700 12px var(--t-cartaz);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
+.rs-pe .bt{min-height:60px;font-size:17px;justify-self:start}
+.aviso{font-size:16px;color:var(--cinza);min-height:1.5em;max-width:40ch}
+
+/* ===== onde ===== */
+.onde{border-top:1px solid #3A312B;padding:clamp(48px,7svh,80px) 0 clamp(60px,10svh,110px)}
+.on-grade{display:grid;gap:30px}
+.onde img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.onde h2{font-size:clamp(48px,12vw,120px);margin-bottom:20px}
+.horas{list-style:none;margin:0;padding:0}
+.horas li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 0;border-bottom:1px solid #3A312B;font-size:18px}
+.horas li span:last-child{font:700 16px var(--t-cartaz);font-stretch:85%;letter-spacing:.03em;white-space:nowrap}
+.horas li.hoje span:first-child::after{content:" · hoje";color:var(--brasa)}
+.end{margin-top:18px;font-size:20px}
+.end small{display:block;color:var(--cinza);font-size:15px}
+
+/* ===== fim: o pedido do portfólio ===== */
+.fim{background:var(--osso);color:var(--tinta);padding:clamp(70px,12svh,130px) 0}
+.fim .pre{margin:-4px 0 14px;font:italic 400 22px/1.3 var(--t-texto);color:var(--brasa-escura);max-width:30ch}
+.fim h2{font-size:clamp(60px,15vw,180px);margin:14px 0 18px}
+.fim .sub{max-width:34ch;font-size:20px;margin-bottom:28px}
+.fim .bt{white-space:normal;text-align:center;line-height:1.2;padding-block:14px;min-height:56px;background:var(--tinta);color:var(--osso)}
+.fim .bt:hover{background:#000}
+
+/* ===== rodapé ===== */
+.rodape{padding:40px 0 28px;overflow:hidden}
+.rodape .grande{display:block;width:max-content;white-space:nowrap;font-size:var(--fs,18vw);color:#2A231E;margin-left:var(--g)}
+.rodape .pe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:20px;font:600 13px var(--t-cartaz);font-stretch:90%;letter-spacing:.03em;color:var(--cinza)}
+
+@media (min-width:760px){
+  .barra .hora{display:block}
+  .topo .agora{display:none}
+  .colunas{columns:2;column-gap:44px;column-rule:1px solid rgba(22,18,15,.25)}
+  .on-grade{grid-template-columns:1.1fr 1fr;column-gap:56px;align-items:start}
+}
+@media (min-width:1100px){
+  :root{--g:48px}
+  .colunas{columns:3}
+  .topo h1{white-space:nowrap}
+  .topo h1 span{display:inline-block}
+  .topo h1 span:first-child{margin-right:.1em}
+  .topo{justify-content:flex-end;padding:120px 0 56px}
+  .v2{top:6%}
+  .topo-pe{margin-top:40px;justify-content:flex-start;gap:20px 64px}
+  .v1{right:3vw;top:1%;width:17vw}
+  .v2{right:auto;left:22vw;top:6%;width:22vw}
+  .v3{display:block;left:47vw;top:30%;width:13vw}
+  .sangra{height:min(110svh,1000px)}
+  .sangra p{bottom:48px}
+  .rs-pe{grid-template-columns:minmax(0,420px) auto;align-items:end;column-gap:40px}
+  .hd .tx{bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .voo,.faixa div,.sangra img{transform:none!important}
+  .op{animation:none}
+  .voo{transform:rotate(var(--r))!important}
+}
+</style>
+</head>
+<body>
+<p class="modelo"><span>Site modelo · restaurante fictício</span><a href="/" target="_top">← Portfólio</a></p>
+<header class="barra">
+  <a class="nome" href="#topo">Brasa &amp; Sal</a>
+  <span class="hora" id="hora-barra">Ter. a dom. · almoço e jantar</span>
+  <a class="bt" href="#reserva">Reservar</a>
+</header>
+
+<main id="topo">
+<section class="topo" aria-label="Brasa &amp; Sal">
+  <h1 class="cartaz" id="nome"><span>Brasa</span><span><em class="amp">&amp;</em>Sal</span></h1>
+  <figure class="voo v1" data-v=".5"><img src="fotos/grelha.webp" alt="Carne na grelha com chamas por baixo" fetchpriority="high" width="900" height="1200"></figure>
+  <figure class="voo v2" data-v="-.35"><img src="fotos/tomahawk.webp" width="900" height="600" alt="Corte com osso numa frigideira de ferro"></figure>
+  <figure class="voo v3" data-v=".9"><img src="fotos/ponto.webp" width="900" height="1600" alt="Fatia de carne no ponto, rosada por dentro"></figure>
+  <div class="w topo-pe">
+    <p>Fogo aceso desde as 7h. Carne na grelha a partir das 11h30.</p>
+    <span class="agora" id="agora"><i></i><span>Ter. a dom.</span></span>
+  </div>
+</section>
+
+<section class="dia" id="dia" aria-labelledby="dia-t">
+  <div class="w dia-cab"><h2 class="cartaz" id="dia-t">Um dia de fogo</h2><p>Role e acompanhe a brasa, da lenha acesa ao último corte.</p></div>
+  <div class="dia-palco" style="--n:7"><div class="dia-fixo">
+<ol class="horas-d">
+<li class="hd" data-h="7h"><picture><source media="(min-width:760px)" srcset="fotos/fogo-h.webp"><img src="fotos/fogo-v.webp" alt="Fogueira de lenha acesa na noite" loading="lazy" decoding="async" width="1080" height="1700"></picture><div class="tx"><span class="ag">Agora</span><span class="h cartaz">7h</span><span class="f">A lenha acende. Quatro horas até virar brasa.</span></div></li>
+<li class="hd" data-h="10h"><picture><source media="(min-width:760px)" srcset="fotos/crua-h.webp"><img src="fotos/crua-v.webp" alt="Cortes de carne crua sobre a tábua" loading="lazy" decoding="async" width="1080" height="1700"></picture><div class="tx"><span class="ag">Agora</span><span class="h cartaz">10h</span><span class="f">A carne chega inteira do açougue e leva sal grosso.</span></div></li>
+<li class="hd" data-h="11h30"><picture><source media="(min-width:760px)" srcset="fotos/espeto-h.webp"><img src="fotos/espeto-v.webp" alt="Espetos, legumes e molhos vistos de cima" loading="lazy" decoding="async" width="1080" height="1700"></picture><div class="tx"><span class="ag">Agora</span><span class="h cartaz">11h30</span><span class="f">Os primeiros espetos vão para a grelha.</span></div></li>
+<li class="hd" data-h="13h"><picture><source media="(min-width:760px)" srcset="fotos/frigideira-h.webp"><img src="fotos/frigideira-v.webp" alt="Corte grelhado com aspargos na frigideira" loading="lazy" decoding="async" width="1080" height="1700"></picture><div class="tx"><span class="ag">Agora</span><span class="h cartaz">13h</span><span class="f">O ancho sai da brasa e vai direto à mesa.</span></div></li>
+<li class="hd" data-h="19h"><picture><source media="(min-width:760px)" srcset="fotos/chef-h.webp"><img src="fotos/chef-v.webp" alt="Cozinheiro finalizando pratos sob luz quente" loading="lazy" decoding="async" width="1080" height="1700"></picture><div class="tx"><span class="ag">Agora</span><span class="h cartaz">19h</span><span class="f">A cozinha acende de novo para o jantar.</span></div></li>
+<li class="hd" data-h="21h"><picture><source media="(min-width:760px)" srcset="fotos/mesa-h.webp"><img src="fotos/mesa-v.webp" alt="Pessoas jantando numa mesa cheia" loading="lazy" decoding="async" width="1080" height="1700"></picture><div class="tx"><span class="ag">Agora</span><span class="h cartaz">21h</span><span class="f">Mesa cheia, conversa alta.</span></div></li>
+<li class="hd" data-h="23h"><picture><source media="(min-width:760px)" srcset="fotos/chapa-h.webp"><img src="fotos/chapa-v.webp" alt="Carne fatiada e batatas numa chapa de ferro" loading="lazy" decoding="async" width="1080" height="1700"></picture><div class="tx"><span class="ag">Agora</span><span class="h cartaz">23h</span><span class="f">Última mesa. A brasa vai baixando.</span></div></li>
+</ol>
+<nav class="regua" aria-label="Horas do dia"><button type="button" data-i="0" aria-label="Ir para 7h"><b>7h</b></button><button type="button" data-i="1" aria-label="Ir para 10h"><b>10h</b></button><button type="button" data-i="2" aria-label="Ir para 11h30"><b>11h30</b></button><button type="button" data-i="3" aria-label="Ir para 13h"><b>13h</b></button><button type="button" data-i="4" aria-label="Ir para 19h"><b>19h</b></button><button type="button" data-i="5" aria-label="Ir para 21h"><b>21h</b></button><button type="button" data-i="6" aria-label="Ir para 23h"><b>23h</b></button><i id="regua-p"></i></nav>
+  </div></div>
+</section>
+
+<div class="faixa cartaz" aria-hidden="true"><div id="faixa"><span>Picanha · Ancho · Fraldinha · Costela de chão · Cupim · Linguiça da casa ·</span><span>Picanha · Ancho · Fraldinha · Costela de chão · Cupim · Linguiça da casa ·</span></div></div>
+
+<section class="jornal" id="cardapio" aria-labelledby="cd-t"><div class="w">
+  <div class="cab">
+    <div class="linha"><span id="data-j">Edição do dia</span><span>Preços em reais</span></div>
+    <h2 class="cartaz" id="cd-t">O cardápio</h2>
+    <p class="sub">Tudo o que sai da brasa hoje, do corte à sobremesa.</p>
+  </div>
+  <div class="colunas">
+    <div class="sec"><h3>Do fogo</h3>
+      <div class="prato"><div class="l"><b>Picanha</b><i class="pt"></i><span class="pr">89</span></div><small><span class="g">400 g · </span>sal grosso e farofa de ovo.</small></div>
+      <div class="prato"><div class="l"><b>Ancho</b><i class="pt"></i><span class="pr">96</span></div><small><span class="g">350 g · </span>miolo do contrafilé, com manteiga de ervas.</small></div>
+      <div class="prato"><div class="l"><b>Fraldinha</b><i class="pt"></i><span class="pr">74</span></div><small><span class="g">400 g · </span>com chimichurri da casa.</small></div>
+      <div class="prato"><div class="l"><b>Costela de chão</b><i class="pt"></i><span class="pr">82</span></div><small><span class="g">500 g · </span>doze horas no fogo, desfia no garfo.</small></div>
+    </div>
+    <figure class="foto-j"><img src="fotos/garfo.webp" width="1200" height="800" decoding="async" alt="Corte grosso sendo fatiado sobre a tábua" loading="lazy"><figcaption>A fraldinha sai da brasa e descansa cinco minutos antes de ir à mesa.</figcaption></figure>
+    <div class="sec"><h3>Na mesa</h3>
+      <div class="prato"><div class="l"><b>Queijo coalho</b><i class="pt"></i><span class="pr">32</span></div><small>com melaço de cana.</small></div>
+      <div class="prato"><div class="l"><b>Mandioca na manteiga</b><i class="pt"></i><span class="pr">24</span></div><small>cozida e dourada na chapa.</small></div>
+      <div class="prato"><div class="l"><b>Legumes da brasa</b><i class="pt"></i><span class="pr">29</span></div><small>abóbora, cebola e pimentão.</small></div>
+    </div>
+    <div class="sec"><h3>Doces</h3>
+      <div class="prato"><div class="l"><b>Abacaxi na brasa</b><i class="pt"></i><span class="pr">24</span></div><small>com canela e sorvete de creme.</small></div>
+      <div class="prato"><div class="l"><b>Pudim de doce de leite</b><i class="pt"></i><span class="pr">19</span></div><small>a receita da avó do dono.</small></div>
+    </div>
+    <div class="sec"><h3>Para beber</h3>
+      <div class="prato"><div class="l"><b>Limonada da casa</b><i class="pt"></i><span class="pr">14</span></div><small>jarra de 500 ml, com hortelã.</small></div>
+      <div class="prato"><div class="l"><b>Tereré com limão</b><i class="pt"></i><span class="pr">12</span></div><small>erva-mate gelada.</small></div>
+    </div>
+  </div>
+  <p class="nota">Nomes e preços fictícios: este é um site modelo.</p>
+</div></section>
+
+<figure class="sangra" id="sangra" style="margin:0"><img src="fotos/fatiada-h.webp" width="2000" height="1125" decoding="async" alt="Carne fatiada, tostada por fora e rosada por dentro" loading="lazy"><p>Sexta à noite, a mesa do canto fica perto do fogo.</p></figure>
+
+<section class="reserva" id="reserva" aria-labelledby="rs-t"><div class="w">
+  <h2 class="sr" id="rs-t">Reserve sua mesa</h2>
+  <p class="frase-r">Mesa para <button type="button" class="lacuna" data-c="pessoas" aria-expanded="false" aria-controls="opcoes">2 pessoas</button>, <button type="button" class="lacuna" data-c="dia" aria-expanded="false" aria-controls="opcoes">sexta</button>, às <button type="button" class="lacuna" data-c="hora" aria-expanded="false" aria-controls="opcoes">20h30</button>.</p>
+  <p class="dica-r" id="dica-r">Toque nas palavras em laranja para mudar.</p>
+  <div class="opcoes" id="opcoes" role="group" aria-label="Opções" hidden></div>
+  <div class="rs-pe">
+    <div><p class="balao-rot">O que chega no WhatsApp da casa</p><p class="balao" id="balao" aria-live="polite"></p><div id="resposta"></div></div>
+    <div><button class="bt" type="button" id="enviar">Reservar pelo WhatsApp</button><p class="aviso" id="aviso" aria-live="polite"></p></div>
+  </div>
+</div></section>
+
+<section class="onde" aria-labelledby="on-t"><div class="w on-grade">
+  <img src="fotos/salao.webp" width="1200" height="800" decoding="async" alt="Salão do restaurante com luz baixa" loading="lazy">
+  <div>
+    <h2 class="cartaz" id="on-t">Onde fica</h2>
+    <ul class="horas" id="tab-horas">
+      <li data-d="2"><span>Terça a quinta</span><span>11h30–15h · 19h–23h</span></li>
+      <li data-d="5"><span>Sexta e sábado</span><span>11h30–15h · 19h–0h</span></li>
+      <li data-d="0"><span>Domingo</span><span>11h30–16h</span></li>
+      <li data-d="1"><span>Segunda</span><span>fechado</span></li>
+    </ul>
+    <p class="end">Rua do Carvão, 120 · Centro<small>Endereço fictício</small></p>
+  </div>
+</div></section>
+</main>
+
+<section class="fim" aria-labelledby="fim-t"><div class="w">
+  <h2 class="cartaz" id="fim-t">Quer um site assim?</h2>
+  <p class="pre">Este restaurante não existe. O site pode existir para o seu.</p>
+  <p class="sub">Com as fotos da sua casa, o seu cardápio e a reserva caindo direto no seu WhatsApp.</p>
+  <a class="bt" href="/#contato" target="_top">Quero um site assim para o meu restaurante</a>
+</div></section>
+
+<footer class="rodape">
+  <span class="grande cartaz" id="grande" aria-hidden="true">Brasa &amp; Sal</span>
+  <div class="w pe"><span>Site modelo feito por Tiago Duarte. Restaurante, nomes e preços fictícios. Fotos: Unsplash.</span><a href="/" target="_top">Ver o portfólio →</a></div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* o nome ocupa a largura toda: mede e ajusta cada linha */
+  function encaixa(el, larg){ el.style.setProperty('--fs', '100px'); var w = el.scrollWidth || 1; el.style.setProperty('--fs', (100*larg/w).toFixed(2) + 'px'); }
+  function encaixaTudo(){
+    var g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--g')) || 16;
+    var largura = document.documentElement.clientWidth - 2*g;
+    var ls = [].slice.call(document.querySelectorAll('#nome > span'));
+    if (innerWidth >= 1100){ ls.forEach(function(s){ s.style.setProperty('--fs','100px'); }); var tot = ls.reduce(function(a, s){ return a + s.getBoundingClientRect().width; }, 0) + 10; ls.forEach(function(s){ s.style.setProperty('--fs', (100*largura/tot).toFixed(2) + 'px'); }); }
+    else ls.forEach(function(s){ encaixa(s, largura); });
+    encaixa(document.getElementById('grande'), largura);
+  }
+  encaixaTudo();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(encaixaTudo);
+  var tz; addEventListener('resize', function(){ clearTimeout(tz); tz = setTimeout(encaixaTudo, 150); });
+
+  /* aberto agora (horário fictício) */
+  (function(){
+    var d = new Date(), dia = d.getDay(), m = d.getHours()*60 + d.getMinutes(), el = document.getElementById('agora');
+    var turnos = dia === 1 ? [] : dia === 0 ? [[690,960]] : (dia >= 5 ? [[690,900],[1140,1440]] : [[690,900],[1140,1380]]);
+    var atual = turnos.filter(function(t){ return m >= t[0] && m < t[1]; })[0], prox = turnos.filter(function(t){ return m < t[0]; })[0];
+    var hh = function(x){ var h = Math.floor(x/60)%24, mm = x%60; return h + 'h' + (mm ? String(mm).padStart(2,'0') : ''); };
+    var txt = atual ? 'Aberto agora · até ' + hh(atual[1]) : prox ? 'Fechado · abre às ' + hh(prox[0]) : 'Fechado agora';
+    el.querySelector('span').textContent = txt; el.classList.toggle('fechado', !atual);
+    document.getElementById('hora-barra').textContent = txt;
+    /* a faixa acompanha o fogo de verdade: acesa no horário, em brasa apagada fora dele */
+    var cortes = 'Picanha · Ancho · Fraldinha · Costela de chão · Cupim · Linguiça da casa · ';
+    var lead = atual ? 'Fogo aceso agora · ' : 'O fogo descansa' + (prox ? ' · volta às ' + hh(prox[0]) : '') + ' · ';
+    document.querySelectorAll('#faixa span').forEach(function(sp){ sp.textContent = lead + cortes; });
+    document.body.classList.toggle('apagado', !atual);
+    var li = document.querySelector('#tab-horas li[data-d="' + (dia === 0 ? 0 : dia === 1 ? 1 : dia >= 5 ? 5 : 2) + '"]'); if (li) li.classList.add('hoje');
+    var meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'], sem = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+    document.getElementById('data-j').textContent = sem[dia] + ', ' + d.getDate() + ' de ' + meses[d.getMonth()];
+  })();
+
+  /* reserva: a frase é o formulário. Os próximos 7 dias; segunda a casa não abre */
+  (function(){
+    var sem = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'], curto = ['dom','seg','ter','qua','qui','sex','sáb'];
+    var dias = [];
+    for (var i=0;i<7;i++){ var d = new Date(); d.setDate(d.getDate() + i); if (d.getDay() === 1) continue;
+      dias.push({t: i === 0 ? 'hoje' : i === 1 ? 'amanhã' : sem[d.getDay()], c: i === 0 ? 'hoje' : i === 1 ? 'amanhã' : curto[d.getDay()], s: d.getDate() + '/' + (d.getMonth() + 1), w: d.getDay()}); }
+    function horasDo(w){ return w === 0 ? ['12h','13h','14h','15h'] : ['12h','13h','14h','19h30','20h30','21h30']; }
+    var res = {pessoas: 2, dia: dias.filter(function(x){ return x.w === 5; })[0] || dias[0], hora: '20h30'};
+    if (horasDo(res.dia.w).indexOf(res.hora) < 0) res.hora = horasDo(res.dia.w)[0];
+    var lac = {}, ops = document.getElementById('opcoes'), balao = document.getElementById('balao'), av = document.getElementById('aviso'), aberto = null;
+    var dica = document.getElementById('dica-r');
+    document.querySelectorAll('.lacuna').forEach(function(b){ lac[b.dataset.c] = b; b.addEventListener('click', function(){ dica.classList.add('sai'); abre(aberto === b.dataset.c ? null : b.dataset.c); }); });
+    function escreve(){
+      lac.pessoas.textContent = res.pessoas + (res.pessoas === 1 ? ' pessoa' : ' pessoas');
+      lac.dia.textContent = res.dia.t; lac.hora.textContent = res.hora;
+      balao.textContent = 'Olá! Quero reservar uma mesa para ' + res.pessoas + (res.pessoas === 1 ? ' pessoa' : ' pessoas') + ' ' + (res.dia.t === 'hoje' || res.dia.t === 'amanhã' ? res.dia.t : 'no ' + res.dia.t).replace('no sábado','no sábado').replace(/^no (terça|quarta|quinta|sexta)/, 'na $1') + ' (' + res.dia.s + ') às ' + res.hora + '.';
+      var hr = document.createElement('small'), n = new Date(); hr.textContent = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0'); hr.insertAdjacentHTML('beforeend', '<svg class="tiques" id="tiques" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5l3.2 3.2L11 2.5M7 9.2l.5.5L15.8 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'); balao.append(hr); document.getElementById('resposta').textContent = '';
+    }
+    function abre(c){
+      aberto = c; Object.keys(lac).forEach(function(k){ lac[k].setAttribute('aria-expanded', String(k === c)); });
+      ops.textContent = ''; ops.hidden = !c; if (!c) return;
+      var lista = c === 'pessoas' ? [1,2,3,4,5,6,8,10,12] : c === 'dia' ? dias : horasDo(res.dia.w);
+      lista.forEach(function(v, i){ var b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.style.setProperty('--i', i);
+        var on = c === 'pessoas' ? v === res.pessoas : c === 'dia' ? v === res.dia : v === res.hora;
+        b.setAttribute('aria-pressed', String(on));
+        if (c === 'dia'){ b.textContent = v.c; var sm = document.createElement('small'); sm.textContent = v.s; b.append(sm); } else b.textContent = c === 'pessoas' ? v : v;
+        b.addEventListener('click', function(){
+          if (c === 'pessoas') res.pessoas = v; else if (c === 'dia'){ res.dia = v; if (horasDo(v.w).indexOf(res.hora) < 0) res.hora = horasDo(v.w)[0]; } else res.hora = v;
+          escreve(); av.textContent = ''; var prox = c === 'dia' ? 'hora' : null; abre(prox); if (!prox) lac[c].focus(); });
+        ops.append(b); });
+    }
+    var resp = document.getElementById('resposta'), tR;
+    document.getElementById('enviar').addEventListener('click', function(){
+      av.textContent = 'Num site de verdade, este botão abre o WhatsApp da casa com essa mensagem. Aqui é só um modelo.';
+      var tq = document.getElementById('tiques'); clearTimeout(tR); resp.textContent = '';
+      tR = setTimeout(function(){ if (tq) tq.classList.add('lido');
+        tR = setTimeout(function(){ var b = document.createElement('p'); b.className = 'resp';
+          b.textContent = 'Mesa separada! Até ' + (res.dia.t === 'hoje' || res.dia.t === 'amanhã' ? res.dia.t : res.dia.t) + ', às ' + res.hora + '. (resposta fictícia)';
+          var sm = document.createElement('small'), n = new Date(); sm.textContent = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0'); b.append(sm); resp.append(b); }, REDUZ ? 0 : 700);
+      }, REDUZ ? 0 : 600);
+    });
+    escreve();
+  })();
+
+  /* um dia de fogo: a rolagem passa as horas; marca a hora de agora */
+  (function(){
+    var sec = document.getElementById('dia'), palco = sec.querySelector('.dia-palco'), hs = [].slice.call(sec.querySelectorAll('.hd')), regua = document.getElementById('regua-p');
+    var agora = new Date(), min = agora.getHours()*60 + agora.getMinutes(), idxAgora = -1;
+    hs.forEach(function(h, i){ var m = h.dataset.h.match(/(\d+)h(\d*)/), t = (+m[1])*60 + (+(m[2] || 0)); if (min >= t) idxAgora = i; });
+    var alvo = idxAgora >= 0 && min < 23*60 + 30 ? idxAgora : (min < 7*60 ? 0 : hs.length - 1);
+    hs[alvo].classList.add('agora-sim'); if (!(idxAgora >= 0 && min < 23*60 + 30)) hs[alvo].querySelector('.ag').textContent = 'Agora: brasa dormindo';
+    var bts = [].slice.call(sec.querySelectorAll('.regua button'));
+    bts.forEach(function(b, i){ b.addEventListener('click', function(){ var tot = palco.offsetHeight - innerHeight, topo = palco.getBoundingClientRect().top + scrollY;
+      scrollTo({top: topo + (i + .5)/hs.length*tot, behavior: REDUZ ? 'auto' : 'smooth'}); }); });
+    if (REDUZ) return;
+    sec.classList.add('anima');
+    var atual = -1, pedido = false;
+    function ver(){ pedido = false; var r = palco.getBoundingClientRect(), tot = r.height - innerHeight, p = Math.min(1, Math.max(0, -r.top/tot));
+      var i = Math.min(hs.length - 1, Math.floor(p*hs.length)); regua.style.setProperty('--p', p.toFixed(3));
+      if (i !== atual){ if (atual >= 0){ hs[atual].classList.remove('on'); bts[atual].classList.remove('on'); } hs[i].classList.add('on'); bts[i].classList.add('on'); atual = i; } }
+    addEventListener('scroll', function(){ if (!pedido){ pedido = true; requestAnimationFrame(ver); } }, {passive:true}); ver();
+  })();
+
+  /* a barra fica clara sobre as seções de papel */
+  (function(){
+    var barra = document.querySelector('.barra'), claras = [].slice.call(document.querySelectorAll('.jornal,.fim')), p = false;
+    function ver(){ p = false; var y = barra.offsetHeight/2; barra.classList.toggle('clara', claras.some(function(c){ var r = c.getBoundingClientRect(); return r.top <= y && r.bottom >= y; })); }
+    addEventListener('scroll', function(){ if (!p){ p = true; requestAnimationFrame(ver); } }, {passive:true}); ver();
+  })();
+
+  if (REDUZ) return;
+
+  /* movimento: fotos voando sobre o nome, fotos presas nas palavras, faixa e zoom da foto sangrada.
+     Tudo ligado à rolagem, num só quadro por vez. */
+  var voos = [].slice.call(document.querySelectorAll('.voo')),
+      faixa = document.getElementById('faixa'), sangra = document.getElementById('sangra'), simg = sangra.querySelector('img');
+  var mx = 0, my = 0, pedido = false;
+  function quadro(){
+    pedido = false; var y = scrollY, H = innerHeight;
+    voos.forEach(function(v){ var k = +v.dataset.v; v.style.setProperty('--py', (-y*k*.6 + my*k*14).toFixed(1) + 'px'); v.style.setProperty('--px', (mx*k*18).toFixed(1) + 'px'); });
+    var rf = faixa.getBoundingClientRect(); if (rf.bottom > 0 && rf.top < H) faixa.style.setProperty('--fx', (-(H - rf.top)*.5).toFixed(1) + 'px');
+    var rs = sangra.getBoundingClientRect(); if (rs.bottom > 0 && rs.top < H){ var p = Math.min(1, Math.max(0, (H - rs.top)/(H + rs.height))); simg.style.setProperty('--z', (1.06 - p*.06).toFixed(3)); }
+  }
+  function pede(){ if (!pedido){ pedido = true; requestAnimationFrame(quadro); } }
+  addEventListener('scroll', pede, {passive:true});
+  addEventListener('pointermove', function(e){ if (e.pointerType !== 'mouse') return; mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; pede(); }, {passive:true});
+  quadro();
+})();
+</script>
+</body>
+</html>
+
+</body></html>

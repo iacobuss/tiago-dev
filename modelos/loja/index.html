@@ -1,0 +1,404 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arara · site modelo</title>
+<meta name="description" content="Site modelo de uma loja de roupa de linho fictícia: as peças ficam numa arara que balança e você separa para provar na loja.">
+<meta name="theme-color" content="#F5F2EC">
+<meta property="og:title" content="Arara · site modelo">
+<meta property="og:description" content="Loja de linho fictícia: peças numa arara que balança, separe para provar na loja.">
+<meta property="og:image" content="fotos/capa.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-family=%22Georgia%22 font-size=%2224%22 text-anchor=%22middle%22 fill=%22%23F5F2EC%22%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --esc:.36;
+  --papel:#F5F2EC; --papel-2:#ECE7DE; --tinta:#141414; --tinta-2:#4A4743; --linha:#141414;
+  --zap:#DCF8C6; --zap-tinta:#0B3D1E;
+  --titulo:"Bodoni Moda", "Didot", Georgia, serif;
+  --corpo:"Schibsted Grotesk", system-ui, sans-serif;
+  --gutter:16px; --rapido:180ms; --curva:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:light; } }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.5 var(--corpo);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* faixa do modelo */
+.modelo{background:var(--tinta);color:#F5F2EC;font-size:14px;display:flex;justify-content:space-between;align-items:center;padding:10px var(--gutter);gap:12px}
+.modelo a{text-decoration:none;min-height:24px;display:inline-flex;align-items:center}
+.modelo a:hover{text-decoration:underline}
+
+/* topo */
+.cab{position:sticky;top:0;z-index:20;background:var(--papel);display:flex;align-items:center;justify-content:space-between;padding:10px var(--gutter);border-bottom:1px solid var(--linha)}
+.marca{font-family:var(--titulo);font-weight:800;font-size:30px;line-height:1;text-decoration:none;font-variation-settings:"opsz" 96;letter-spacing:-.01em}
+.cab nav{display:none;gap:28px}
+.cab nav a{text-decoration:none;font-weight:500}
+.cab nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.prov-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1.5px solid var(--tinta);background:transparent;font-weight:600}
+.prov-btn b{display:inline-grid;place-items:center;min-width:24px;height:24px;background:var(--tinta);color:var(--papel);font-size:14px}
+.prov-btn:hover{background:var(--tinta);color:var(--papel)}
+.prov-btn:hover b{background:var(--papel);color:var(--tinta)}
+
+/* abertura */
+.abre{padding:20px var(--gutter) 0}
+.abre h1{font-family:var(--titulo);font-weight:500;font-variation-settings:"opsz" 96;font-size:clamp(46px,13.5vw,190px);line-height:.92;letter-spacing:-.025em;margin:0 0 18px}
+.abre-foto{margin:0 calc(-1*var(--gutter));position:relative}
+.abre-foto img{width:100%;height:46svh;min-height:280px;object-fit:cover;object-position:50% 38%}
+.abre-texto .btn{width:100%}
+.abre-texto{padding:16px 0 8px;display:grid;gap:14px}
+.abre-texto p{margin:0;font-size:17px;max-width:34ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--tinta);color:var(--papel);border:0;font-weight:600;text-decoration:none;font-size:17px}
+.btn:hover{background:#000}
+.btn-claro{background:var(--papel);color:var(--tinta)}
+.btn-claro:hover{background:#fff}
+
+/* a arara */
+.secao{padding:72px 0 0}
+.secao-cab{padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+h2{font-family:var(--titulo);font-weight:500;font-variation-settings:"opsz" 40;font-size:clamp(44px,12vw,120px);line-height:.95;letter-spacing:-.02em;margin:0}
+.dica{margin:10px 0 0;color:var(--tinta-2);font-size:16px}
+.setas{display:none;gap:8px}
+.setas button{width:48px;height:48px;border:1.5px solid var(--tinta);background:transparent;font-size:20px;line-height:1}
+.setas button:hover{background:var(--tinta);color:var(--papel)}
+
+.trilho-wrap{position:relative;margin-top:28px}
+.barra{position:absolute;left:0;right:0;top:4px;height:12px;background:linear-gradient(#A88A66,#7A5E40 60%,#5C4430);border-radius:6px;box-shadow:0 3px 6px rgba(60,40,20,.25);z-index:2;pointer-events:none}
+.trilho{position:relative;z-index:1;display:flex;align-items:stretch;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 var(--gutter) 8px;margin:0;scrollbar-width:none;cursor:grab}
+.trilho::-webkit-scrollbar{display:none}
+.trilho.arrastando{cursor:grabbing;scroll-snap-type:none}
+.peca{flex:0 0 min(58vw,250px);scroll-snap-align:center;list-style:none;position:relative}
+.peca button{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:0;border:0;background:none;text-align:left}
+.cabide{transform-origin:50% 0;will-change:transform;padding-top:2px}
+.cabide img{height:calc(var(--h) * var(--esc));width:auto;max-width:none;filter:drop-shadow(0 14px 12px rgba(50,38,25,.22))}
+.peca button:hover .cabide img{filter:drop-shadow(0 18px 14px rgba(50,38,25,.3))}
+.peca .info{display:flex;justify-content:space-between;gap:10px;width:100%;padding:16px 12px 0;margin-top:auto;border-top:1px solid #D9D3C8}
+.peca .nome{font-weight:600}
+.peca .preco{white-space:nowrap}
+.obs{padding:0 var(--gutter);margin:0;font-size:14px;color:var(--tinta-2)}
+
+/* linho */
+.linho{margin-top:88px;background:var(--tinta);color:var(--papel)}
+.linho-foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.linho-texto{padding:44px var(--gutter) 56px}
+.linho h2{color:var(--papel);max-width:12ch}
+.fatos{list-style:none;margin:32px 0 0;padding:0;display:grid}
+.fatos li{padding:16px 0;border-top:1px solid rgba(245,242,236,.35);display:grid;gap:4px}
+.fatos b{font-weight:600}
+.fatos span{color:#D4CFC6}
+
+/* no corpo */
+.corpo{padding:88px var(--gutter) 0}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.looks figure{margin:0}
+.looks button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.looks img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.looks figcaption{display:flex;justify-content:space-between;gap:8px}
+.looks figcaption b{font-weight:600;color:var(--tinta)}
+.looks figure:first-child{grid-column:1 / -1}
+.looks figure:first-child img{aspect-ratio:4/5}
+.looks figcaption{font-size:15px;color:var(--tinta-2);padding-top:8px}
+
+/* loja */
+.loja{padding:88px var(--gutter) 0;display:grid;gap:24px}
+.loja img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.loja p{margin:0;max-width:38ch;font-size:18px}
+.loja .end{font-size:16px;color:var(--tinta-2)}
+
+/* fim */
+.fim{margin-top:96px;background:var(--papel-2);padding:64px var(--gutter);border-top:1px solid var(--linha)}
+.fim h2{max-width:11ch}
+.fim p{max-width:36ch;margin:18px 0 28px;color:var(--tinta-2)}
+.rodape{padding:22px var(--gutter) 28px;font-size:14px;color:var(--tinta-2);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+/* ficha da peça */
+dialog{border:0;padding:0;outline:none;background:var(--papel);color:var(--tinta);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(20,20,20,.55)}
+#ficha{width:100%;height:100%;margin:0}
+#ficha[open]{display:grid;grid-template-rows:auto 1fr}
+.ficha-topo{display:flex;justify-content:space-between;align-items:center;padding:8px var(--gutter);border-bottom:1px solid var(--linha)}
+.fechar{width:44px;height:44px;border:1.5px solid var(--tinta);background:transparent;font-size:22px;line-height:1}
+.ficha-corpo{overflow:auto;display:grid;align-content:start}
+.ficha-corpo figure{margin:0;background:var(--papel-2)}
+.ficha-corpo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.ficha-corpo img.recorte{object-fit:contain;padding:28px 24px 12px;filter:drop-shadow(0 14px 12px rgba(50,38,25,.22))}
+.ficha-txt{padding:20px var(--gutter) 28px;display:grid;gap:14px}
+.ficha-txt h3{font-family:var(--titulo);font-weight:500;font-variation-settings:"opsz" 96;font-size:44px;line-height:1;margin:0}
+.ficha-txt .preco{font-size:20px;font-weight:600}
+.ficha-txt .preco small{font-weight:400;font-size:14px;color:var(--tinta-2);margin-left:6px}
+.ficha-txt p{margin:0}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:600;margin-bottom:10px}
+.tams{display:flex;gap:8px;flex-wrap:wrap}
+.tams label{position:relative}
+.tams input{position:absolute;opacity:0;inset:0;margin:0}
+.tams span{display:grid;place-items:center;min-width:52px;height:48px;border:1.5px solid var(--tinta);font-weight:600}
+.tams input:checked + span{background:var(--tinta);color:var(--papel)}
+.tams input:focus-visible + span{outline:3px solid var(--tinta);outline-offset:3px}
+.erro{color:#A11D12;font-weight:600;min-height:1.5em;margin:0}
+
+/* provador */
+#provador{position:fixed;inset:auto 0 0 0;width:100%;max-height:88svh;margin:0}
+#provador[open]{display:grid;grid-template-rows:auto 1fr auto}
+.prov-lista{overflow:auto;padding:8px var(--gutter)}
+.prov-lista ul{list-style:none;margin:0;padding:0}
+.prov-lista li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #D9D3C8}
+.prov-lista img{width:64px;aspect-ratio:2/3;object-fit:contain;background:var(--papel-2)}
+.prov-lista .tira{width:44px;height:44px;border:0;background:transparent;text-decoration:underline;font-size:14px}
+.vazio{color:var(--tinta-2);padding:16px 0}
+.prov-pe{padding:14px var(--gutter) 18px;border-top:1px solid var(--linha);display:grid;gap:12px}
+.balao{background:var(--zap);color:var(--zap-tinta);border-radius:12px 12px 12px 2px;padding:12px 14px;font-size:15px;white-space:pre-line}
+.aviso{font-size:14px;color:var(--tinta-2);margin:0}
+.aviso[hidden]{display:none}
+
+@media (min-width:760px){
+  :root{--gutter:40px}
+  .cab nav{display:flex}
+  h2{font-variation-settings:"opsz" 96}
+  .abre{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr auto;gap:0 48px;padding-top:40px;min-height:calc(100svh - 110px)}
+  .abre h1{grid-column:1;grid-row:1;align-self:start;font-size:clamp(84px,9.2vw,168px);margin:0}
+  .abre-foto{margin:0;grid-column:2;grid-row:1 / 3;align-self:stretch}
+  .abre-texto .btn{width:auto}
+  .abre-foto img{aspect-ratio:auto;height:100%;max-height:calc(100svh - 150px);min-height:460px}
+  .abre-texto{grid-column:1;grid-row:2;padding:24px 0 8px;align-self:end}
+  .abre-texto p{font-size:22px}
+  .setas{display:flex}
+  .peca{flex-basis:280px}
+  :root{--esc:.44}
+  .linho{display:grid;grid-template-columns:1fr 1fr}
+  .linho-foto img{height:100%;aspect-ratio:auto}
+  .linho-texto{padding:80px 56px;align-self:center}
+  .linho h2{font-size:clamp(48px,5.4vw,88px)}
+  .looks{grid-template-columns:1.3fr 1fr 1fr;align-items:start}
+  .looks figure:first-child{grid-column:auto}
+  .looks figure:nth-child(2){margin-top:120px}
+  .looks figure:nth-child(3){margin-top:40px}
+  .loja{grid-template-columns:1fr 1fr;align-items:end;gap:48px}
+  .loja img{max-height:80svh}
+  #ficha{width:min(920px,92vw);height:auto;max-height:90svh;margin:auto}
+  .ficha-corpo{grid-template-columns:1fr 1fr}
+  .ficha-corpo img{height:100%;max-height:calc(90svh - 64px)}
+  .ficha-txt{align-content:center;padding:32px}
+  #provador{inset:0 0 0 auto;width:440px;max-height:none;height:100%}
+}
+@media (min-width:1200px){ .peca{flex-basis:300px} }
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .cabide{transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="modelo"><span>Site modelo · loja fictícia</span><a href="/">← Portfólio</a></div>
+
+<header class="cab">
+  <a class="marca" href="#topo" aria-label="Arara, início">arara</a>
+  <nav aria-label="Seções"><a href="#arara">A arara</a><a href="#linho">O linho</a><a href="#loja">A loja</a></nav>
+  <button class="prov-btn" id="abrir-prov" aria-haspopup="dialog">Provador <b id="conta">0</b></button>
+</header>
+
+<main id="topo">
+  <section class="abre">
+    <h1>Linho para dias de 35 graus.</h1>
+    <figure class="abre-foto"><img src="fotos/capa.webp" width="1400" height="2100" alt="Mulher de costas, de chapéu de palha e vestido longo de linho cru, diante de um muro de concreto" fetchpriority="high"></figure>
+    <div class="abre-texto">
+      <p>Camisas e vestidos de linho lavado, em lotes pequenos. Separe aqui, prove na loja e leve só o que servir.</p>
+      <div><a class="btn" href="#arara">Ver a arara</a></div>
+    </div>
+  </section>
+
+  <section class="secao" id="arara" aria-labelledby="t-arara">
+    <div class="secao-cab">
+      <div>
+        <h2 id="t-arara">Na arara</h2>
+        <p class="dica">Arraste para o lado. Toque numa peça para escolher o tamanho.</p>
+      </div>
+      <div class="setas"><button type="button" data-dir="-1" aria-label="Peças anteriores">←</button><button type="button" data-dir="1" aria-label="Próximas peças">→</button></div>
+    </div>
+    <div class="trilho-wrap">
+      <div class="barra" aria-hidden="true"></div>
+      <ul class="trilho" id="trilho" aria-label="Peças"></ul>
+    </div>
+  </section>
+
+  <section class="linho" id="linho" aria-labelledby="t-linho">
+    <figure class="linho-foto" style="margin:0"><img src="fotos/linho.webp" width="1600" height="2400" alt="Fileira de camisas de linho cru penduradas em cabides de madeira, vistas de perto" loading="lazy"></figure>
+    <div class="linho-texto">
+      <h2 id="t-linho">Linho amassa. É por isso que ele deixa o vento passar.</h2>
+      <ul class="fatos">
+        <li><b>Fio lavado</b><span>A peça já vem macia, sem aquela fase de linho duro.</span></li>
+        <li><b>Lotes pequenos</b><span>Cada cor é cortada uma vez. Quando acaba, sai da arara.</span></li>
+        <li><b>Cuidado simples</b><span>Lavar no ciclo delicado e secar na sombra. Ferro é opcional.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="corpo" aria-labelledby="t-corpo">
+    <h2 id="t-corpo">No corpo</h2>
+    <p class="dica">Os vestidos ficam no corpo, não no cabide. Toque para separar.</p>
+    <div class="looks" id="looks"></div>
+  </section>
+
+  <section class="loja" id="loja" aria-labelledby="t-loja">
+    <img src="fotos/loja.webp" width="1200" height="1800" alt="Interior claro de loja, com uma arara de galho cheia de peças de linho em tons naturais" loading="lazy">
+    <div style="display:grid;gap:18px">
+      <h2 id="t-loja">Prove antes de levar.</h2>
+      <p>Você separa até cinco peças aqui. A loja deixa tudo no provador com o seu nome, no tamanho que você escolheu.</p>
+      <p class="end">Rua das Paineiras, 88.</p>
+      <div><button class="btn" type="button" id="abrir-prov2">Ver meu provador</button></div>
+    </div>
+  </section>
+
+  <section class="fim" aria-labelledby="t-fim">
+    <h2 id="t-fim">Quer uma loja assim?</h2>
+    <p>A Arara não existe. A sua loja pode existir, com as suas peças, as suas fotos e os pedidos chegando direto no seu WhatsApp.</p>
+    <a class="btn" href="/#contato">Quero um site assim</a>
+  </section>
+</main>
+<footer class="rodape"><span>Site modelo feito por Tiago Duarte. Loja, peças, preços e endereço fictícios.</span><span>Fotos: Unsplash.</span></footer>
+
+<dialog id="ficha" aria-labelledby="f-nome" tabindex="-1">
+  <div class="ficha-topo"><span class="marca" style="font-size:24px">arara</span><button class="fechar" type="button" data-fecha aria-label="Fechar">×</button></div>
+  <div class="ficha-corpo">
+    <figure><img id="f-img" src="" alt=""></figure>
+    <form class="ficha-txt" id="f-form" method="dialog">
+      <h3 id="f-nome"></h3>
+      <div class="preco" id="f-preco"></div>
+      <p id="f-desc"></p>
+      <fieldset><legend>Tamanho</legend><div class="tams" id="f-tams"></div></fieldset>
+      <p class="erro" id="f-erro" role="alert"></p>
+      <button class="btn" type="submit">Separar para provar</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="provador" aria-labelledby="p-tit" tabindex="-1">
+  <div class="ficha-topo"><strong id="p-tit" style="font-size:20px">Seu provador</strong><button class="fechar" type="button" data-fecha aria-label="Fechar">×</button></div>
+  <div class="prov-lista"><ul id="p-lista"></ul></div>
+  <div class="prov-pe" id="p-pe">
+    <div class="balao" id="p-balao"></div>
+    <button class="btn" type="button" id="p-mandar">Mandar para a loja no WhatsApp</button>
+    <p class="aviso" id="p-aviso" hidden>Num site de verdade, isto abre o WhatsApp da loja com essa mensagem pronta. Aqui é só um modelo.</p>
+  </div>
+</dialog>
+
+<script>
+const PECAS=[
+  {id:'areia',nome:'Camisa Areia',preco:189,img:'p-c-branca',w:596,h:733,alt:'Camisa de linho cru de manga curta e gola padre, num cabide de madeira',desc:'Linho cru, gola padre e manga curta. Corte reto, para usar por fora.',tams:['P','M','G','GG']},
+  {id:'longo',nome:'Vestido Renda',preco:339,img:'p-v-longo',w:393,h:1400,alt:'Vestido longo branco de alcinha, com barra de renda, num cabide claro',desc:'Longo, de alcinha, com renda feita à mão na barra.',tams:['P','M','G'],h2:1.95},
+  {id:'ceu',nome:'Camisa Céu',preco:189,img:'p-c-azul',w:656,h:775,alt:'Camisa de linho azul-clara de manga curta, num cabide de madeira',desc:'O mesmo corte da Areia, em azul bem claro. Botões de coco.',tams:['P','M','G','GG']},
+  {id:'nuvem',nome:'Blusa Nuvem',preco:169,img:'p-b-nuvem',w:700,h:697,alt:'Blusa de linho cru de manga curta e barra franzida, num cabide de madeira',desc:'Manga curta, barra com elástico e tecido mais leve da coleção.',tams:['P','M','G'],h2:.82},
+  {id:'pedra',nome:'Bata Pedra',preco:159,img:'p-c-cinza',w:608,h:681,alt:'Bata de linho cinza mesclado com decote em V, num cabide de madeira',desc:'Linho mesclado, decote em V e caimento solto.',tams:['P','M','G']},
+  {id:'branca',nome:'Camisa Branca',preco:199,img:'p-c-porta',w:580,h:856,alt:'Camisa branca de manga curta com bolso no peito, pendurada num cabide',desc:'Branca, de bolso no peito e colarinho aberto. A mais pedida.',tams:['P','M','G','GG'],h2:1.12},
+  {id:'menta',corpo:1,nome:'Vestido Menta',preco:279,img:'v-verde',w:900,h:1350,alt:'Vestido longo de alcinha verde-menta, vestido por uma modelo sobre fundo branco',desc:'Alcinha fina, franzido na cintura e comprimento até o tornozelo.',tams:['P','M','G']},
+  {id:'cal',corpo:1,nome:'Vestido Cal',preco:259,img:'v-branco',w:900,h:1350,alt:'Vestido curto de linho branco com cinto de corda trançada, vestido por uma modelo sobre fundo branco',desc:'Curto, de manga japonesa, com cinto de corda trançada.',tams:['P','M','G','GG']},
+  {id:'telha',corpo:1,nome:'Vestido Telha',preco:289,img:'v-telha',w:900,h:1350,alt:'Vestido chemise cor de telha com cinto, vestido por uma modelo sobre fundo branco',desc:'Chemise com cinto do mesmo tecido e bolsos laterais.',tams:['P','M','G']}
+];
+const MAX=5, real=v=>'R$ '+v;
+const $=s=>document.querySelector(s);
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const trilho=$('#trilho');
+
+/* monta a arara */
+/* a altura de cada peça segue o comprimento real: o vestido longo desce mais que a blusa */
+trilho.innerHTML=PECAS.map((p,i)=>p.corpo?'':`<li class="peca"><button type="button" data-i="${i}" aria-label="${p.nome}, ${real(p.preco)}. Ver tamanhos"><div class="cabide"><img src="fotos/${p.img}.webp" width="${p.w}" height="${p.h}" style="--h:${Math.round(760*(p.h2||1))}px" alt="${p.alt}"></div><div class="info"><span class="nome">${p.nome}</span><span class="preco">${real(p.preco)}</span></div></button></li>`).join('');
+document.getElementById('looks').innerHTML=PECAS.map((p,i)=>!p.corpo?'':`<figure><button type="button" data-i="${i}" aria-label="${p.nome}, ${real(p.preco)}. Ver tamanhos"><img src="fotos/${p.img}.webp" width="${p.w}" height="${p.h}" alt="${p.alt}" loading="lazy"><figcaption><b>${p.nome}</b><span>${real(p.preco)}</span></figcaption></button></figure>`).join('');
+document.getElementById('looks').addEventListener('click',e=>{ const b=e.target.closest('button[data-i]'); if(b) abreFicha(+b.dataset.i); });
+const cabides=[...trilho.querySelectorAll('.cabide')];
+
+/* balanço: as peças inclinam contra o movimento do trilho e voltam como mola */
+const est=cabides.map(()=>({a:0,v:0}));
+let alvo=0, ultimoX=trilho.scrollLeft, ultimoT=performance.now(), rodando=false, parouEm=0;
+function passo(){
+  const agora=performance.now();
+  if(agora-parouEm>90) alvo=0;
+  let mexendo=Math.abs(alvo)>.01;
+  est.forEach((s,i)=>{
+    const t=alvo*(1+((i%3)-1)*.18);
+    s.v+=(-.045*(s.a-t))-.09*s.v; s.a+=s.v;
+    if(Math.abs(s.a)>.02||Math.abs(s.v)>.02) mexendo=true;
+    cabides[i].style.transform=`rotate(${s.a.toFixed(2)}deg)`;
+  });
+  if(mexendo) requestAnimationFrame(passo); else rodando=false;
+}
+function anima(){ if(!rodando&&!reduz){rodando=true;requestAnimationFrame(passo)} }
+trilho.addEventListener('scroll',()=>{
+  const agora=performance.now(), dt=Math.max(16,agora-ultimoT);
+  const vel=(trilho.scrollLeft-ultimoX)/dt;
+  ultimoX=trilho.scrollLeft; ultimoT=agora; parouEm=agora;
+  alvo=Math.max(-13,Math.min(13,vel*7)); anima();
+},{passive:true});
+/* empurrãozinho ao passar o mouse */
+cabides.forEach((c,i)=>c.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){est[i].v+=.55;anima()} }));
+
+/* arrastar com o mouse no PC */
+let arr=null;
+trilho.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse')return; arr={x:e.clientX,s:trilho.scrollLeft,mov:false}; });
+addEventListener('pointermove',e=>{ if(!arr)return; const dx=e.clientX-arr.x; if(Math.abs(dx)>4){arr.mov=true;trilho.classList.add('arrastando')} if(arr.mov) trilho.scrollLeft=arr.s-dx; });
+addEventListener('pointerup',()=>{ if(!arr)return; const mov=arr.mov; trilho.classList.remove('arrastando'); setTimeout(()=>arr=null,0); if(mov) trilho.dataset.arrastou='1'; });
+document.querySelectorAll('.setas button').forEach(b=>b.addEventListener('click',()=>{
+  const largura=trilho.querySelector('.peca').offsetWidth+18;
+  trilho.scrollBy({left:largura*+b.dataset.dir,behavior:reduz?'auto':'smooth'});
+}));
+
+/* ficha da peça */
+const ficha=$('#ficha'); let atual=null;
+trilho.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]'); if(!b)return;
+  if(trilho.dataset.arrastou){delete trilho.dataset.arrastou;return}
+  abreFicha(+b.dataset.i);
+});
+function abreFicha(i){
+  const p=PECAS[i]; atual=p;
+  const im=$('#f-img'); im.src=`fotos/${p.img}.webp`; im.alt=p.alt; im.width=p.w; im.height=p.h; im.className=p.corpo?'':'recorte';
+  $('#f-nome').textContent=p.nome;
+  $('#f-preco').innerHTML=`${real(p.preco)}<small>preço ilustrativo</small>`;
+  $('#f-desc').textContent=p.desc;
+  $('#f-tams').innerHTML=p.tams.map(t=>`<label><input type="radio" name="tam" value="${t}"><span>${t}</span></label>`).join('');
+  $('#f-erro').textContent='';
+  ficha.showModal(); ficha.focus();
+}
+$('#f-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('#f-form').querySelector('input[name=tam]:checked');
+  if(!t){ $('#f-erro').textContent='Escolha um tamanho.'; $('#f-tams input').focus(); return; }
+  if(sep.length>=MAX){ $('#f-erro').textContent='O provador já tem cinco peças. Tire uma para separar outra.'; return; }
+  sep.push({id:atual.id,tam:t.value}); salva(); desenha();
+  ficha.close(); abreProv();
+});
+
+/* provador */
+const prov=$('#provador'); let sep=[];
+try{ sep=JSON.parse(localStorage.getItem('arara:provador')||'[]').filter(s=>PECAS.some(p=>p.id===s.id)).slice(0,MAX) }catch(e){ sep=[] }
+function salva(){ try{localStorage.setItem('arara:provador',JSON.stringify(sep))}catch(e){} }
+function desenha(){
+  $('#conta').textContent=sep.length;
+  const lista=$('#p-lista');
+  if(!sep.length){ lista.innerHTML='<li class="vazio" style="display:block">Nada separado ainda. Toque numa peça da arara.</li>'; $('#p-pe').hidden=true; return; }
+  $('#p-pe').hidden=false;
+  lista.innerHTML=sep.map((s,i)=>{ const p=PECAS.find(x=>x.id===s.id); return `<li><img src="fotos/${p.img}.webp" width="${p.w}" height="${p.h}" alt=""><div><b>${p.nome}</b><br>Tamanho ${s.tam} · ${real(p.preco)}</div><button class="tira" type="button" data-tira="${i}" aria-label="Tirar ${p.nome} do provador">Tirar</button></li>` }).join('');
+  $('#p-balao').textContent='Oi! Quero provar na loja:\n'+sep.map(s=>{const p=PECAS.find(x=>x.id===s.id);return `• ${p.nome}, tamanho ${s.tam}`}).join('\n')+'\nPode separar no meu nome?';
+  $('#p-aviso').hidden=true;
+}
+$('#p-lista').addEventListener('click',e=>{ const b=e.target.closest('[data-tira]'); if(!b)return; sep.splice(+b.dataset.tira,1); salva(); desenha(); (prov.querySelector('[data-tira]')||prov.querySelector('.fechar')).focus(); });
+$('#p-mandar').addEventListener('click',()=>{ $('#p-aviso').hidden=false; });
+function abreProv(){ desenha(); prov.showModal(); prov.focus(); }
+$('#abrir-prov').addEventListener('click',abreProv);
+$('#abrir-prov2').addEventListener('click',abreProv);
+document.querySelectorAll('[data-fecha]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+[ficha,prov].forEach(d=>d.addEventListener('click',e=>{ if(e.target===d) d.close(); }));
+desenha();
+</script>
+</body>
+</html>
+
+</body></html>
