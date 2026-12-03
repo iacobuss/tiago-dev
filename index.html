@@ -667,6 +667,7 @@ body{background-image:none}
   /* rodapé mais alto: o nome não encosta na borda de cima */
   .rodape{min-height:clamp(600px,74svh,780px);padding-top:clamp(150px,18vh,210px)}
 }
+.v3-print{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:4;display:block}
 </style>
 </head>
 <body>
@@ -680,7 +681,7 @@ body{background-image:none}
 
 <main>
 <section class="escuro projetos" id="projetos" aria-labelledby="proj-t">
-  <div class="w cab obra" data-grupo><h2 id="proj-t" data-cod>Projetos no ar</h2><p class="pj-frase" data-cod>Trabalhos reais, funcionando agora. Toque e veja.</p></div>
+  <div class="w cab obra" data-grupo><h2 id="proj-t" data-cod>Projetos no ar</h2><p class="pj-frase" data-cod>Negócios de verdade, vendendo hoje. Toque e veja por dentro.</p></div>
   <div class="w pj" data-pj>
     <div class="pj-palco">
       <p class="pj-nome" aria-hidden="true">Quart'z</p>
@@ -697,32 +698,32 @@ body{background-image:none}
 
 <section class="como" id="como" aria-labelledby="como-t"><div class="w obra" data-grupo>
   <h2 id="como-t" data-cod>Como funciona</h2>
-  <p class="como-fato">Site de uma página: da primeira conversa ao ar em 7 dias.</p>
+  <p class="como-fato">Um site de uma página fica pronto em 7 dias. Projeto maior, eu te passo o prazo já na primeira conversa.</p>
   <div class="regua" aria-hidden="true" data-regua>
     <span class="rg rg-0"><i></i><small>dia 0</small></span>
     <span class="rg rg-c"><b></b><b></b><b></b><b></b><b></b><b></b><small>dias 1 a 6</small></span>
     <span class="rg rg-7"><i></i><small>dia 7</small></span>
   </div>
   <ol class="etapas">
-    <li class="et et-0"><p class="et-d">Dia 0</p><h3 class="et-n">Conversa</h3><p class="et-t">Você conta o seu negócio no WhatsApp. Eu respondo com o caminho, o prazo e o valor.</p></li>
-    <li class="et et-c"><p class="et-d">Dias 1 a 6</p><h3 class="et-n">Construção</h3><p class="et-t">Eu faço a marca, as telas e o código. Você acompanha cada passo e pede ajustes.</p></li>
-    <li class="et et-7"><p class="et-d">Dia 7</p><h3 class="et-n">No ar</h3><p class="et-t">O site entra no endereço do seu negócio, e eu te ensino a cuidar dele.</p><p class="et-p">Você recebe: [A PREENCHER]</p></li>
+    <li class="et et-0"><p class="et-d">Dia 0</p><h3 class="et-n">Conversa</h3><p class="et-t">Você me conta do seu negócio pelo WhatsApp. Eu te respondo com o caminho, o prazo e o valor, sem enrolação.</p></li>
+    <li class="et et-c"><p class="et-d">Dias 1 a 6</p><h3 class="et-n">Construção</h3><p class="et-t">Eu crio a marca, as telas e o código. Você acompanha tudo de perto e pede ajuste quando quiser.</p></li>
+    <li class="et et-7"><p class="et-d">Dia 7</p><h3 class="et-n">No ar</h3><p class="et-t">O site vai pro ar no endereço do seu negócio, e eu te mostro como cuidar dele.</p><p class="et-p">Funcionando no celular e no computador.</p></li>
   </ol>
 </div></section>
 <section class="modelos" id="modelos" aria-labelledby="mod-t">
-  <div class="w obra" data-grupo><h2 id="mod-t" data-cod>Modelos de site</h2><p class="sub" data-cod>Veja como ficaria o site do seu negócio. Nomes fictícios.</p></div>
+  <div class="w obra" data-grupo><h2 id="mod-t" data-cod>Modelos de site</h2><p class="sub" data-cod>Alguns modelos que criei para mostrar estilos diferentes. O seu é feito do zero, com a cara do seu negócio. Nomes fictícios.</p></div>
   <div class="w v3" data-v3>
     <ul class="md-nomes" role="list"><li><button type="button" class="mn" data-k="0" aria-pressed="true" aria-controls="md-fone"><span class="n">Restaurante</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="1" aria-pressed="false" aria-controls="md-fone"><span class="n">Clínica</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="2" aria-pressed="false" aria-controls="md-fone"><span class="n">Loja</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="3" aria-pressed="false" aria-controls="md-fone"><span class="n">Tatuagem</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="4" aria-pressed="false" aria-controls="md-fone"><span class="n">Evento</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="5" aria-pressed="false" aria-controls="md-fone"><span class="n">Imobiliária</span><span class="fita" aria-hidden="true"></span></button></li></ul>
     <div class="md-fone" id="md-fone">
-    <div class="v3-palco" aria-hidden="true"><div class="v3-card" data-i="0" data-tipo="Restaurante" data-fic="Brasa &amp; Sal" data-sub="Cardápio, reservas e delivery"><div class="v3-in"><div class="es-cena mod m-rest"><div class="t">
+    <div class="v3-palco" aria-hidden="true"><div class="v3-card" data-i="0" data-tipo="Restaurante" data-fic="Brasa &amp; Sal" data-sub="Cardápio, reservas e delivery"><div class="v3-in"><img class="v3-print" src="/modelos/restaurante/entrada.webp" alt="" loading="lazy" decoding="async"><div class="es-cena mod m-rest"><div class="t">
             <div class="nav"><span>Brasa &amp; Sal</span><i></i></div>
             <div class="hero"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#221C16"/><circle cx="100" cy="64" r="44" fill="#2E261E"/><circle cx="100" cy="64" r="33" fill="#F2E6D3"/><circle cx="92" cy="58" r="12" fill="#C8642E"/><circle cx="110" cy="70" r="9" fill="#6E8B3D"/><circle cx="104" cy="54" r="5" fill="#E9B44C"/><rect x="40" y="26" width="4" height="76" rx="2" fill="#F2E6D3"/><rect x="156" y="26" width="4" height="76" rx="2" fill="#F2E6D3"/></svg>
               <h4>Cozinha de fogo, sabor de casa.</h4><span class="mb">Reservar mesa</span></div>
-            <div class="lista"><div>Cardápio<small>Pratos do dia</small></div><div>Delivery<small>Peça agora</small></div></div></div></div></div></div><div class="v3-card" data-i="1" data-tipo="Clínica" data-fic="Solar" data-sub="Agenda online e especialidades"><div class="v3-in"><div class="es-cena mod m-cli"><div class="t">
+            <div class="lista"><div>Cardápio<small>Pratos do dia</small></div><div>Delivery<small>Peça agora</small></div></div></div></div></div></div><div class="v3-card" data-i="1" data-tipo="Clínica" data-fic="Solar" data-sub="Agenda online e especialidades"><div class="v3-in"><img class="v3-print" src="/modelos/clinica/entrada.webp" alt="" loading="lazy" decoding="async"><div class="es-cena mod m-cli"><div class="t">
             <div class="nav"><span>Solar</span><i></i></div>
             <div class="hero"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#DCEFEC"/><circle cx="150" cy="30" r="40" fill="#C3E4DF"/><rect x="82" y="34" width="36" height="56" rx="6" fill="#1F7A70"/><rect x="72" y="44" width="56" height="36" rx="6" fill="#1F7A70"/><rect x="93" y="45" width="14" height="34" rx="3" fill="#fff"/><rect x="83" y="55" width="34" height="14" rx="3" fill="#fff"/></svg>
               <h4>Cuidado perto de você.</h4><span class="mb">Agendar consulta</span></div>
-            <div class="lista"><div>Especialidades<small>Veja todas</small></div><div>Convênios<small>Veja a lista</small></div></div></div></div></div></div><div class="v3-card" data-i="2" data-tipo="Loja" data-fic="Arara" data-sub="Catálogo, carrinho e pagamento"><div class="v3-in"><div class="es-cena mod m-roupa"><div class="t">
+            <div class="lista"><div>Especialidades<small>Veja todas</small></div><div>Convênios<small>Veja a lista</small></div></div></div></div></div></div><div class="v3-card" data-i="2" data-tipo="Loja" data-fic="Arara" data-sub="Catálogo, carrinho e pagamento"><div class="v3-in"><img class="v3-print" src="/modelos/loja/entrada.webp" alt="" loading="lazy" decoding="async"><div class="es-cena mod m-roupa"><div class="t">
             <div class="nav"><span>Arara</span><i></i></div>
             <div class="hero"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#DDD3C5"/><path d="M100 18a8 8 0 1 1 8 8c-4 0-8 3-8 7v2" fill="none" stroke="#1E1A16" stroke-width="3" stroke-linecap="round"/><path d="M100 35 40 62h120Z" fill="none" stroke="#1E1A16" stroke-width="3" stroke-linejoin="round"/><path d="M66 62h68l-6 46H72Z" fill="#B4573A"/><path d="M84 62c0 8 7 12 16 12s16-4 16-12" fill="none" stroke="#8E3F27" stroke-width="3"/></svg>
               <h4>Coleção de verão</h4><span class="mb">Comprar agora</span></div>
@@ -758,7 +759,7 @@ body{background-image:none}
     </div>
     <div class="quem-txt obra" data-grupo>
       <p class="eu" data-cod>Tiago Duarte, 25 anos, de Foz do Iguaçu.</p>
-      <p class="eu2" data-cod>Você fala direto com quem faz: a marca, as telas, o código e o site no ar.</p>
+      <p class="eu2" data-cod>Sem intermediário: você fala direto comigo, do primeiro rascunho ao site no ar.</p>
     </div>
   </div>
   <div class="w mural-box">
@@ -783,12 +784,12 @@ body{background-image:none}
       <button type="button" class="tx" data-ex="preciso de uma marca nova">Marca</button>
       <button type="button" class="tx" data-ex="quero um app para os meus clientes">App</button>
     </div>
-    <div class="term-pe"><p class="term-h">Abre o WhatsApp com a mensagem pronta. Eu respondo com o caminho e um prazo.</p><button type="submit" class="term-bt">Enviar no WhatsApp</button></div>
+    <div class="term-pe"><p class="term-h">Escreve do seu jeito. O WhatsApp abre com a mensagem pronta e eu te respondo com o caminho e o prazo.</p><button type="submit" class="term-bt">Enviar no WhatsApp</button></div>
     </div>
   </form>
   <ul class="ct-lista">
-    <li><a class="ct-link" href="#contato" data-txt="WhatsApp"><span class="ct-txt"><span class="ct-n">WhatsApp</span><span class="ct-d">[A PREENCHER]</span></span><span class="ct-seta" aria-hidden="true">↗</span><span class="ct-fita" aria-hidden="true"></span></a></li>
-    <li><a class="ct-link" href="#contato" data-txt="E-mail"><span class="ct-txt"><span class="ct-n">E-mail</span><span class="ct-d">[A PREENCHER]</span></span><span class="ct-seta" aria-hidden="true">↗</span><span class="ct-fita" aria-hidden="true"></span></a></li>
+    <li><a class="ct-link" href="#contato" data-txt="WhatsApp"><span class="ct-txt"><span class="ct-n">WhatsApp</span><span class="ct-d">O jeito mais rápido de falar comigo</span></span><span class="ct-seta" aria-hidden="true">↗</span><span class="ct-fita" aria-hidden="true"></span></a></li>
+    <li><a class="ct-link" href="#contato" data-txt="E-mail"><span class="ct-txt"><span class="ct-n">E-mail</span><span class="ct-d">Para propostas e orçamentos</span></span><span class="ct-seta" aria-hidden="true">↗</span><span class="ct-fita" aria-hidden="true"></span></a></li>
   </ul>
   </div>
 </div></section>
