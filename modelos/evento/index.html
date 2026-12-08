@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noite de Verão · site modelo</title>
+<meta name="description" content="Site modelo de festival de música: line-up, fotos, ingressos por lote e local. Festival fictício.">
+<meta property="og:title" content="Noite de Verão · festival (site modelo)">
+<meta property="og:image" content="fotos/sol.webp">
+<meta name="theme-color" content="#FF2E7A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232A0E29'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23FF2E7A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Anton&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#2A0E29; --creme:#FFF1DF; --rosa:#FF2E7A; --rosa-esc:#C4105A; --sol:#FFC23D; --rosa-cl:#FFA3C4; --linha:#EBD6C4; --apoio:#5F5054; --apoio-cl:#CDB8C2;
+  --t-tit:"Anton",Impact,sans-serif; --t-festa:"Shrikhand",Georgia,serif; --t-txt:"Hanken Grotesk",system-ui,sans-serif;
+  --sai:cubic-bezier(.2,.7,.2,1); --rapido:160ms; --medio:300ms;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--creme);color:var(--tinta);font:400 17px/1.55 var(--t-txt)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.w{width:100%;max-width:1400px;margin:0 auto;padding:0 20px}
+@media (min-width:900px){.w{padding:0 48px}}
+h1,h2,h3{font-family:var(--t-festa);font-weight:400;line-height:.95;margin:0;letter-spacing:0}
+h2{font-size:clamp(44px,10vw,120px)}
+h3{font-family:var(--t-tit);text-transform:uppercase;letter-spacing:.01em}
+.sub{max-width:42ch;margin:14px 0 0;font-size:clamp(17px,1.4vw,20px);color:var(--apoio)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--rosa);color:var(--tinta);font:800 17px var(--t-txt);text-decoration:none;border:0;border-radius:999px;cursor:pointer;transition:background var(--rapido) var(--sai),transform var(--rapido) var(--sai)}
+.btn:hover{background:#FF5C97}
+.btn:active{transform:scale(.97)}
+.btn.esc{background:var(--tinta);color:var(--creme)}
+.btn.esc:hover{background:#45193f}
+.link{font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;min-height:44px;display:inline-flex;align-items:center}
+
+.modelo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 20px;background:#000;color:#D8D0CB;font:500 13px var(--t-txt)}
+.modelo a{color:#fff;min-height:36px;display:inline-flex;align-items:center;text-decoration:none;border-bottom:2px solid var(--rosa)}
+.cab{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;background:var(--rosa);color:var(--tinta)}
+@media (min-width:900px){.cab{padding:12px 48px}}
+.marca{font:400 21px/1 var(--t-festa);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.cab nav{display:none;gap:28px}
+.cab nav a{text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:var(--tinta)}
+.cab nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media (min-width:900px){.cab nav{display:flex}}
+.cab .btn{min-height:44px;padding:0 18px;font-size:15px;background:var(--tinta);color:var(--creme)}
+.cab .btn:hover{background:#45193f}
+
+/* entrada: festa no pôr do sol. Nome grande, foto num arco, selo girando e pulseira com o line-up correndo */
+.abre{position:relative;overflow:hidden;background:var(--rosa);color:var(--tinta);padding:14px 0 0}
+.abre-in{display:grid;gap:14px}
+.abre h1{color:var(--creme);line-height:.86}
+.abre h1 .l1{display:block;font-size:clamp(40px,11.5vw,120px);white-space:nowrap}
+.abre h1 .l2{display:block;font-size:clamp(84px,26.5vw,250px);margin-top:-.04em;white-space:nowrap}
+.abre h1 i{display:inline-block;font-style:normal;transform:rotate(var(--r,0deg));animation:nv-pula .7s var(--sai) both;animation-delay:calc(var(--k)*55ms + 120ms)}
+@keyframes nv-pula{from{transform:translateY(.5em) rotate(calc(var(--r,0deg)*-3)) scale(.7);opacity:0}}
+.quando{margin:0;font:800 20px/1.3 var(--t-txt)}
+.abre-acao{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.arco{position:relative;margin:6px 0 0;height:max(240px,calc(100svh - 470px))}
+.arco .ft{height:100%;overflow:hidden;border-radius:999px 999px 0 0;background:#C9531C}
+.arco img{width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.selo{position:absolute;z-index:5;top:-34px;right:-4px;width:118px;height:118px;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.selo svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 0 rgba(42,14,41,.25))}
+.selo .gira{transform-origin:60px 60px;animation:nv-gira 22s linear infinite}
+@keyframes nv-gira{to{transform:rotate(360deg)}}
+.pulseira{position:relative;z-index:4;margin:-30px -5% 0;padding:12px 0 10px;background:var(--sol);color:var(--tinta);transform:rotate(-3deg);overflow:hidden;white-space:nowrap;border-top:3px solid var(--tinta);border-bottom:3px solid var(--tinta)}
+.pulseira .corre{display:inline-block;font:400 24px/1 var(--t-tit);text-transform:uppercase;letter-spacing:.02em;animation:nv-corre 46s linear infinite}
+.pulseira b{font-weight:400;color:var(--rosa-esc);margin:0 .5em}
+@keyframes nv-corre{to{transform:translateX(-50%)}}
+.abre-pe{height:34px}
+@media (min-width:900px){
+  .abre{padding-top:26px}
+  .abre-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;column-gap:56px}
+  .abre h1 .l2{font-size:clamp(120px,15.5vw,270px)}
+  .abre-txt{padding-bottom:70px}
+  .quando{font-size:24px;margin-top:22px}
+  .abre-acao{margin-top:22px}
+  .arco{height:min(76vh,760px);margin:0}
+  .selo{width:150px;height:150px;top:-40px;left:-60px;right:auto}
+  .pulseira{margin-top:-40px}
+  .pulseira .corre{font-size:34px}
+}
+
+/* line-up: cartaz de festival. Cada linha ocupa a largura toda; tocar num nome mostra quem é */
+.line{background:var(--tinta);color:var(--creme);padding:72px 0 84px;text-align:center}
+.line .sub{margin:12px auto 0;color:var(--apoio-cl)}
+.cartaz{max-width:1100px;margin:0 auto}
+.dia{margin-top:46px}
+.dia-t{display:flex;align-items:center;gap:16px;margin:0 0 16px;font:400 clamp(30px,6vw,54px)/1 var(--t-festa);color:var(--rosa)}
+.dia-t::before,.dia-t::after{content:"";flex:1;height:3px;background:var(--rosa);border-radius:2px}
+.fila{display:flex;width:max-content;justify-content:center;align-items:center;white-space:nowrap;gap:.22em;line-height:1;margin:.04em auto;font-size:40px}
+.fila .sep{font-size:.34em;color:var(--sol);flex:none}
+.fila button{all:unset;cursor:pointer;font-family:var(--t-tit);text-transform:uppercase;letter-spacing:.01em;line-height:1.02;padding:.02em 0;min-height:44px;display:inline-flex;align-items:center;transition:color var(--rapido) var(--sai),transform var(--rapido) var(--sai)}
+.fila.t1 button{color:var(--sol)}
+.fila.t2 button{color:var(--creme)}
+.fila.t3 button{color:var(--rosa-cl)}
+.fila button:hover,.fila button[aria-expanded="true"]{color:var(--rosa);transform:rotate(-2deg)}
+.fila button:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.palcos{margin:30px 0 0;color:var(--apoio-cl);font-size:15px}
+/* o artista aberto */
+.art-card{margin:34px auto 0;max-width:1100px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr);background:var(--creme);color:var(--tinta);overflow:hidden;border-radius:28px}
+.art-card[hidden]{display:none}
+.art-card .ft{aspect-ratio:4/3;overflow:hidden}
+.art-card .ft img{width:100%;height:100%;object-fit:cover}
+.art-card .tx{padding:20px 20px 24px;display:flex;flex-direction:column;gap:10px}
+.art-card h3{font-size:clamp(40px,6vw,72px);line-height:.95}
+.art-card .q{font-weight:800;color:var(--rosa-esc)}
+.art-card p{margin:0;max-width:40ch;color:var(--apoio)}
+.art-card .fecha{all:unset;cursor:pointer;align-self:flex-start;font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.art-card .fecha:focus-visible{outline:3px solid var(--rosa-esc)}
+@media (min-width:900px){.art-card{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.art-card .ft{aspect-ratio:auto;min-height:420px}.art-card .tx{padding:40px;justify-content:flex-end}}
+.art-card.entra .ft img{animation:entra-foto .5s var(--sai) both}
+@keyframes entra-foto{from{transform:scale(1.06);opacity:.4}}
+/* no computador, a foto aparece junto do cursor */
+.flutua{position:fixed;z-index:30;width:260px;aspect-ratio:4/5;border-radius:130px 130px 18px 18px;overflow:hidden;border:4px solid var(--sol);pointer-events:none;opacity:0;transform:translate(-50%,-110%) scale(.92);transition:opacity var(--rapido) var(--sai),transform var(--medio) var(--sai);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.flutua.on{opacity:1;transform:translate(-50%,-110%) scale(1)}
+.flutua img{width:100%;height:100%;object-fit:cover}
+@media (hover:none),(max-width:899px){.flutua{display:none}}
+
+/* como é estar lá: fotos grandes que deslizam, com contador */
+.la{background:var(--tinta);color:var(--creme);padding:72px 0 64px}
+.la .sub{color:var(--apoio-cl)}
+.trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 20px 6px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho figure{flex:0 0 84%;margin:0;scroll-snap-align:center;aspect-ratio:3/2;overflow:hidden;border-radius:22px}
+@media (min-width:900px){.trilho{padding:36px 48px 6px;gap:18px}.trilho figure{flex-basis:58%}}
+.trilho img{width:100%;height:100%;object-fit:cover}
+.la-pe{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.la-n{font:700 18px var(--t-txt);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.la-pe button{all:unset;cursor:pointer;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #6b4566;border-radius:50%;font-weight:700}
+.la-pe button:hover{border-color:var(--creme)}
+.la-pe button:focus-visible{outline:3px solid var(--rosa)}
+
+/* ingressos por lote */
+.ing{padding:72px 0 80px}
+.lotes{list-style:none;margin:32px 0 0;padding:0;border-top:2px solid var(--tinta)}
+.lotes li{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:20px 0;border-bottom:1px solid var(--linha);align-items:center}
+.lotes .nome{font:400 clamp(26px,4vw,46px)/1 var(--t-tit);text-transform:uppercase}
+.lotes .val{font:400 clamp(26px,4vw,46px)/1 var(--t-tit);white-space:nowrap}
+.lotes .det{color:var(--apoio);font-size:15px}
+.lotes .esgotado .nome,.lotes .esgotado .val{color:#857A72;text-decoration:line-through;text-decoration-thickness:3px}
+.lotes .atual{background:#FFDDE9;border-radius:16px;margin:0 -12px;padding:20px 12px}
+.barra{grid-column:1/-1;height:8px;background:#F7C4D6;border-radius:4px;overflow:hidden}
+.barra i{display:block;height:100%;width:72%;background:var(--rosa)}
+.compra{margin-top:28px;display:grid;gap:18px;align-items:end}
+@media (min-width:900px){.ing .w{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:72px}.compra{align-self:start;margin-top:150px}}
+.compra label{display:block;font-weight:700;margin-bottom:6px}
+.qtd{display:flex;align-items:center;gap:0;border:2px solid var(--tinta);border-radius:999px;width:max-content}
+.qtd button{all:unset;cursor:pointer;width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;font:700 22px var(--t-txt)}
+.qtd button:focus-visible{outline:3px solid var(--rosa)}
+.qtd output{min-width:40px;text-align:center;font:700 20px var(--t-txt)}
+.compra select{width:100%;min-height:52px;border:2px solid var(--tinta);border-radius:12px;background:#fff;padding:0 12px;font:500 16px var(--t-txt);color:var(--tinta)}
+.total{font:400 clamp(36px,5vw,56px)/1 var(--t-tit)}
+.total small{display:block;font:500 14px var(--t-txt);color:var(--apoio);margin-top:6px}
+.aviso{font-size:14px;color:var(--apoio);margin:16px 0 0}
+
+/* local */
+.local{background:#FFE9D2;padding:72px 0}
+.local .w{display:grid;gap:28px}
+@media (min-width:900px){.local .w{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:64px;align-items:center}}
+.local figure{margin:0;aspect-ratio:4/5;overflow:hidden;max-height:640px;border-radius:999px 999px 22px 22px}
+.local figure img{width:100%;height:100%;object-fit:cover}
+.end-grande{font:400 clamp(30px,4.6vw,56px)/1 var(--t-tit);text-transform:uppercase;margin:18px 0 0}
+.local dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:22px 0 26px}
+.local dt{font-weight:700}
+.local dd{margin:0;color:var(--apoio)}
+.local .acoes{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+
+.fim{background:var(--tinta);color:var(--creme);padding:72px 0 80px}
+.fim h2{font-size:clamp(36px,7vw,88px)}
+.fim p{max-width:46ch;margin:16px 0 24px;color:var(--apoio-cl)}
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding:18px 20px 26px;background:#000;color:#BFB2AB;font-size:14px}
+</style>
+</head>
+<body>
+<div class="modelo"><span>Site modelo · festival fictício</span><a href="/">← Portfólio</a></div>
+<header class="cab">
+  <a class="marca" href="#topo">Noite de Verão</a>
+  <nav aria-label="Seções"><a href="#line-up">Line-up</a><a href="#fotos">Fotos</a><a href="#ingressos">Ingressos</a><a href="#local">Como chegar</a></nav>
+  <a class="btn" href="#ingressos">Ingressos</a>
+</header>
+
+<main id="topo">
+  <section class="abre" aria-labelledby="t-nome">
+    <div class="w abre-in">
+      <div class="abre-txt">
+        <h1 id="t-nome" aria-label="Noite de Verão"><span class="l1">Noite de</span><span class="l2">Verão</span></h1>
+        <p class="quando">13 e 14 de março, no Parque das Águas</p>
+        <div class="abre-acao"><a class="btn esc" href="#ingressos">Comprar ingresso</a><a class="link" href="#line-up">Ver o line-up</a></div>
+      </div>
+      <figure class="arco">
+        <div class="ft"><img src="fotos/sol.webp" alt="Público de braços erguidos na grade do palco, com o céu laranja do pôr do sol" width="1400" height="933" fetchpriority="high"></div>
+        <div class="selo" role="img" aria-label="13 e 14 de março, 2 palcos, 2ª edição">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#FFC23D" stroke="#2A0E29" stroke-width="3"/><defs><path id="roda" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><g class="gira"><text font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="11.5" letter-spacing="1" fill="#2A0E29"><textPath href="#roda" textLength="266" lengthAdjust="spacing">13 E 14 DE MARÇO ✦ 2 PALCOS ✦</textPath></text></g><text x="60" y="71" text-anchor="middle" font-family="Shrikhand,serif" font-size="32" fill="#FF2E7A">2ª</text><text x="60" y="84" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="9" fill="#2A0E29">EDIÇÃO</text></svg>
+        </div>
+      </figure>
+    </div>
+    <div class="pulseira" aria-hidden="true"><span class="corre">Lua Vermelha<b>✦</b>Solange<b>✦</b>DJ Caju<b>✦</b>Marco Brisa<b>✦</b>Pedra Negra<b>✦</b>Nina Vale<b>✦</b>Rita Mar<b>✦</b>Teo Ramos<b>✦</b>Alma Fria<b>✦</b>Íris<b>✦</b>Kauê<b>✦</b>Silhueta<b>✦</b>Coral Aberto<b>✦</b>Lua Vermelha<b>✦</b>Solange<b>✦</b>DJ Caju<b>✦</b>Marco Brisa<b>✦</b>Pedra Negra<b>✦</b>Nina Vale<b>✦</b>Rita Mar<b>✦</b>Teo Ramos<b>✦</b>Alma Fria<b>✦</b>Íris<b>✦</b>Kauê<b>✦</b>Silhueta<b>✦</b>Coral Aberto<b>✦</b></span></div>
+    <div class="abre-pe"></div>
+  </section>
+
+  <section class="line" id="line-up" aria-labelledby="t-line">
+    <div class="w">
+      <h2 id="t-line">Line-up</h2>
+      <p class="sub">Toque num nome para ver quem é.</p>
+      <div class="cartaz" id="cartaz"></div>
+      <p class="palcos">Palco Sol e Palco Lua · portões às 16h</p>
+      <article class="art-card" id="art" hidden aria-live="polite">
+        <div class="ft"><img id="art-img" alt=""></div>
+        <div class="tx"><p class="q" id="art-q"></p><h3 id="art-n"></h3><p id="art-d"></p><button type="button" class="fecha" id="art-x">Fechar</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="la" id="fotos" aria-labelledby="t-la">
+    <div class="w">
+      <h2 id="t-la">Como é estar lá</h2>
+      <p class="sub">Fotos da última edição.</p>
+    </div>
+    <div class="trilho" id="trilho" tabindex="0" aria-label="Fotos do festival, deslize para o lado">
+      <figure><img src="fotos/g1.webp" alt="Público cantando junto, de braços erguidos" loading="lazy" width="1400" height="933"></figure>
+      <figure><img src="fotos/g2.webp" alt="Cantora sob luz amarela no palco principal" loading="lazy" width="1400" height="933"></figure>
+      <figure><img src="fotos/g3.webp" alt="Tendas do festival ao pôr do sol" loading="lazy" width="1400" height="933"></figure>
+      <figure><img src="fotos/g4.webp" alt="Banda tocando para o gramado lotado" loading="lazy" width="1400" height="934"></figure>
+      <figure><img src="fotos/g5.webp" alt="Luzes do palco atravessando o público" loading="lazy" width="1400" height="933"></figure>
+      <figure><img src="fotos/g6.webp" alt="Mãos para cima sob luz vermelha" loading="lazy" width="1400" height="1000"></figure>
+    </div>
+    <div class="w la-pe"><span class="la-n" id="la-n">01 / 06</span><span><button type="button" id="la-a" aria-label="Foto anterior">←</button> <button type="button" id="la-p" aria-label="Próxima foto">→</button></span></div>
+  </section>
+
+  <section class="ing" id="ingressos" aria-labelledby="t-ing">
+    <div class="w">
+      <div>
+        <h2 id="t-ing">Ingressos</h2>
+        <p class="sub">Quanto antes, mais barato. Quando um lote acaba, o próximo abre.</p>
+        <ul class="lotes">
+          <li class="esgotado"><span class="nome">1º lote</span><span class="val">R$ 180</span><span class="det">Esgotado</span></li>
+          <li class="atual"><span class="nome">2º lote</span><span class="val">R$ 220</span><span class="det">À venda agora · 28% ainda disponível</span><span class="barra" aria-hidden="true"><i></i></span></li>
+          <li><span class="nome">3º lote</span><span class="val">R$ 260</span><span class="det">Abre quando o 2º acabar</span></li>
+          <li><span class="nome">Passaporte</span><span class="val">R$ 390</span><span class="det">Os dois dias, com entrada pela fila rápida</span></li>
+        </ul>
+        <p class="aviso">Meia-entrada para estudantes, professores e maiores de 60, com documento. Valores ilustrativos de um site modelo.</p>
+      </div>
+      <form class="compra" id="compra">
+        <div><label for="c-tipo">Ingresso</label>
+          <select id="c-tipo"><option value="220" data-n="2º lote, um dia">2º lote · um dia · R$ 220</option><option value="110" data-n="2º lote, meia-entrada">2º lote · meia-entrada · R$ 110</option><option value="390" data-n="Passaporte, dois dias">Passaporte · dois dias · R$ 390</option></select></div>
+        <div><span style="display:block;font-weight:700;margin-bottom:6px" id="q-lab">Quantidade</span>
+          <div class="qtd" role="group" aria-labelledby="q-lab"><button type="button" id="q-m" aria-label="Menos um">−</button><output id="q" aria-live="polite">2</output><button type="button" id="q-p" aria-label="Mais um">+</button></div></div>
+        <p class="total" id="total" style="margin:0">R$ 440<small>total, sem taxa de serviço</small></p>
+        <button class="btn esc" type="submit">Comprar no WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="local" id="local" aria-labelledby="t-local">
+    <div class="w">
+      <figure><img src="fotos/local.webp" alt="Vista de cima do parque cheio de gente, com tendas e o palco ao fundo" loading="lazy" width="1050" height="1400"></figure>
+      <div>
+        <h2 id="t-local">Como chegar</h2>
+        <p class="end-grande">Parque das Águas, portão 3</p>
+        <dl>
+          <dt>Portões</dt><dd>Abrem às 16h nos dois dias</dd>
+          <dt>Transporte</dt><dd>Ônibus especial saindo do centro e ponto de táxi e carro de app no portão 3</dd>
+          <dt>Idade</dt><dd>A partir de 16 anos; menores de 18 com responsável</dd>
+          <dt>Pode levar</dt><dd>Garrafa de água vazia, protetor e capa de chuva</dd>
+        </dl>
+        <div class="acoes"><a class="btn esc" href="https://www.google.com/maps/search/?api=1&query=Parque%20das%20%C3%81guas" target="_blank" rel="noopener">Abrir no mapa</a><a class="link" href="#ingressos">Garantir o ingresso</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fim" aria-labelledby="t-fim">
+    <div class="w">
+      <h2 id="t-fim">Quer um site assim?</h2>
+      <p>O Noite de Verão não existe. O seu evento pode ter um site com o line-up, as fotos, os lotes de ingresso e a venda chegando no seu WhatsApp.</p>
+      <a class="btn" href="/#contato">Quero um site assim</a>
+    </div>
+  </section>
+</main>
+<footer class="rodape"><span>Site modelo feito por Tiago Duarte. Festival, artistas, preços e local fictícios.</span><span>Fotos: Unsplash.</span></footer>
+<div class="flutua" id="flutua" aria-hidden="true"><img alt=""></div>
+
+<script>
+/* artistas: [foto, nome, tamanho no cartaz, dia, palco, frase] */
+const A=[
+  ['lua','Lua Vermelha',1,'sex','Palco Sol','Pop com guitarra e refrão que o parque inteiro canta. Fecha a sexta.'],
+  ['solange','Solange',1,'sab','Palco Sol','Soul e voz enorme. A última apresentação do festival.'],
+  ['caju','DJ Caju',2,'sex','Palco Lua','Eletrônica de pista até a madrugada.'],
+  ['marco','Marco Brisa',2,'sab','Palco Sol','Rap com banda ao vivo e luz verde no palco inteiro.'],
+  ['pedra','Pedra Negra',2,'sab','Palco Lua','Rock pesado, guitarra alta e roda no meio do público.'],
+  ['nina','Nina Vale',3,'sex','Palco Sol','Indie pop, canções curtas e muita dança.'],
+  ['rita','Rita Mar',3,'sab','Palco Sol','Pop dançante com figurino que muda a cada música.'],
+  ['teo','Teo Ramos',3,'sex','Palco Lua','Voz e violão que viram coro no fim da tarde.'],
+  ['alma','Alma Fria',3,'sab','Palco Lua','Rock alternativo com sintetizador.'],
+  ['iris','Íris',3,'sex','Palco Lua','R&B de luz roxa e voz baixa.'],
+  ['kaue','Kauê',3,'sab','Palco Lua','DJ de abertura do sábado, ao pôr do sol.'],
+  ['silhueta','Silhueta',3,'sex','Palco Sol','Duo de pop eletrônico que abre a sexta.'],
+  ['g2','Coral Aberto',3,'sab','Palco Sol','Coro de cem vozes com o público no encerramento.']
+];
+const $=s=>document.querySelector(s), DIA={sex:'Sexta, 13',sab:'Sábado, 14'};
+const reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=$('#cartaz'), card=$('#art'), fl=$('#flutua');
+/* cartaz: por dia, linhas de nomes (índices de A); a linha cresce até ocupar a largura */
+const FILAS={sex:[[0],[2],[5,7],[9,11]],sab:[[1],[3,4],[6,8],[10,12]]};
+const TETO={1:200,2:118,3:74};
+const bt=[];
+for(const d of ['sex','sab']){
+  const box=document.createElement('div');box.className='dia';
+  const t=document.createElement('h3');t.className='dia-t';t.textContent=DIA[d];t.style.textTransform='none';t.style.fontFamily='var(--t-festa)';t.style.letterSpacing='0';box.appendChild(t);
+  FILAS[d].forEach(f=>{const row=document.createElement('div');row.className='fila t'+A[f[0]][2];
+    f.forEach((i,j)=>{if(j){const s=document.createElement('span');s.className='sep';s.textContent='✦';s.setAttribute('aria-hidden','true');row.appendChild(s)}
+      const a=A[i],b=document.createElement('button');b.type='button';b.textContent=a[1];b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','art');
+      b.onclick=()=>mostra(i,b);
+      b.onmouseenter=()=>{fl.querySelector('img').src='fotos/'+a[0]+'.webp';fl.classList.add('on')};
+      b.onmouseleave=()=>fl.classList.remove('on');
+      bt.push(b);row.appendChild(b)});
+    box.appendChild(row)});
+  C.appendChild(box)}
+function ajusta(){const W=C.clientWidth;
+  C.querySelectorAll('.dia').forEach(dia=>{let ant=1e9;
+    dia.querySelectorAll('.fila').forEach(f=>{f.style.fontSize='100px';const w=f.getBoundingClientRect().width;
+      let s=Math.min(100*W/w*.97,TETO[f.className.slice(-1)],ant*.9);f.style.fontSize=s.toFixed(1)+'px';ant=s})})}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(ajusta);ajusta();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(ajusta,80)});
+document.addEventListener('pointermove',e=>{fl.style.left=e.clientX+'px';fl.style.top=e.clientY+'px'});
+function mostra(i,b){const a=A[i];bt.forEach(x=>x.setAttribute('aria-expanded',x===b));
+  $('#art-img').src='fotos/'+a[0]+'.webp';$('#art-img').alt=a[1]+' no palco';$('#art-n').textContent=a[1];
+  $('#art-q').textContent=DIA[a[3]]+' · '+a[4];$('#art-d').textContent=a[5];
+  card.hidden=false;card.classList.remove('entra');void card.offsetWidth;card.classList.add('entra');
+  const r=card.getBoundingClientRect();if(r.top>innerHeight*.6||r.bottom>innerHeight+200)card.scrollIntoView({behavior:reduz?'auto':'smooth',block:'nearest'})}
+$('#art-x').onclick=()=>{card.hidden=true;bt.forEach(x=>x.setAttribute('aria-expanded','false'))};
+
+/* título: cada letra pula para o lugar, levemente torta */
+document.querySelectorAll('#t-nome span').forEach((sp,n)=>{const tx=sp.textContent;sp.textContent='';sp.setAttribute('aria-hidden','true');
+  [...tx].forEach((c,k)=>{const i=document.createElement('i');i.textContent=c;if(c===' '){i.style.width='.25em'}i.style.setProperty('--k',k+n*8);i.style.setProperty('--r',((k%2?1:-1)*(1.5+((k*7)%3)))+'deg');sp.appendChild(i)})});
+
+
+/* fotos: contador acompanha o deslizar */
+const T=$('#trilho'), F=[...T.children];
+function atual(){const m=T.scrollLeft+T.clientWidth/2;let k=0,d=1e9;F.forEach((f,i)=>{const c=f.offsetLeft+f.offsetWidth/2,dd=Math.abs(c-m);if(dd<d){d=dd;k=i}});return k}
+T.addEventListener('scroll',()=>{$('#la-n').textContent=String(atual()+1).padStart(2,'0')+' / '+String(F.length).padStart(2,'0')},{passive:true});
+const vai=d=>{const k=Math.min(F.length-1,Math.max(0,atual()+d));T.scrollTo({left:F[k].offsetLeft-(T.clientWidth-F[k].offsetWidth)/2,behavior:reduz?'auto':'smooth'})};
+$('#la-a').onclick=()=>vai(-1);$('#la-p').onclick=()=>vai(1);
+
+/* compra: total na hora e pedido pronto no WhatsApp */
+let q=2;const tipo=$('#c-tipo');
+const brl=v=>'R$ '+v.toLocaleString('pt-BR');
+function conta(){$('#q').textContent=q;$('#total').firstChild.textContent=brl(q*+tipo.value)}
+$('#q-m').onclick=()=>{q=Math.max(1,q-1);conta()};$('#q-p').onclick=()=>{q=Math.min(10,q+1);conta()};tipo.onchange=conta;conta();
+$('#compra').addEventListener('submit',e=>{e.preventDefault();const n=tipo.selectedOptions[0].dataset.n;
+  window.open('https://wa.me/?text='+encodeURIComponent(`Oi! Quero ${q} ingresso${q>1?'s':''} do Noite de Verão (${n}). Total: ${brl(q*+tipo.value)}.`),'_blank','noopener')});
+</script>
+</body>
+</html>
