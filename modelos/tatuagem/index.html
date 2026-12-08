@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nanquim · site modelo</title>
+<meta name="description" content="Site modelo de estúdio de tatuagem: trabalhos, desenhos disponíveis, tatuadores, preço base e endereço. Estúdio fictício.">
+<meta property="og:title" content="Nanquim · estúdio de tatuagem (site modelo)">
+<meta property="og:image" content="fotos/capa.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%232F4BFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#0B0B0C; --osso:#ECE8E1; --papel:#F6F3EE; --linha:#CFC9BF; --cinza:#5E5A54; --cinza-esc:#B4AEA5;
+  --tinta:#2F4BFF; --tinta-esc:#1D33C9;
+  --t-tit:"Anybody",Impact,sans-serif; --t-txt:"Public Sans",system-ui,sans-serif;
+  --sai:cubic-bezier(.2,.7,.2,1); --rapido:180ms; --medio:320ms;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--osso);color:var(--preto);font:400 17px/1.55 var(--t-txt)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.w{width:100%;max-width:1360px;margin:0 auto;padding:0 20px}
+@media (min-width:900px){.w{padding:0 48px}}
+h1,h2,h3{font-family:var(--t-tit);font-variation-settings:"wdth" 58;font-weight:850;text-transform:uppercase;line-height:.86;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(52px,12vw,150px)}
+.sub{max-width:40ch;margin:14px 0 0;color:var(--cinza);font-size:clamp(17px,1.4vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--preto);color:var(--osso);font:700 16px var(--t-txt);text-decoration:none;border:0;cursor:pointer;transition:background var(--rapido) var(--sai)}
+.btn:hover{background:var(--tinta)}
+.btn.claro{background:var(--osso);color:var(--preto)}
+.btn.claro:hover{background:#fff}
+button.link{all:unset;cursor:pointer;align-self:flex-start}
+button.link:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.link{font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;min-height:44px;display:inline-flex;align-items:center}
+
+/* faixa do portfólio e cabeçalho */
+.modelo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 20px;background:#000;color:#D8D3CB;font:500 13px var(--t-txt)}
+.modelo a{color:#fff;min-height:36px;display:inline-flex;align-items:center;text-decoration:none;border-bottom:2px solid var(--tinta)}
+.cab{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;background:var(--preto);color:var(--osso)}
+@media (min-width:900px){.cab{padding:12px 48px}}
+.marca{font:850 30px/1 var(--t-tit);font-variation-settings:"wdth" 62;text-decoration:none;letter-spacing:-.01em}
+.cab nav{display:none;gap:28px}
+.cab nav a{text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:#D8D3CB}
+.cab nav a:hover{color:#fff}
+@media (min-width:900px){.cab nav{display:flex}}
+
+/* abertura: nome gigante, foto grande do trabalho ao lado */
+.abre{background:var(--preto);color:var(--osso);padding:18px 0 40px}
+.abre .w{display:grid;gap:22px}
+.abre h1{font-size:clamp(84px,25vw,330px);font-variation-settings:"wdth" 52;line-height:.8;margin-left:-.03em}
+.abre-foto{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:#151515}
+.abre-foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.abre-foto figcaption{position:absolute;left:0;bottom:0;padding:8px 12px;background:var(--preto);font-size:13px;color:#D8D3CB}
+.abre-txt p{margin:0;font-size:clamp(19px,1.6vw,24px);line-height:1.4;max-width:30ch}
+.abre-txt .acoes{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px}
+.abre-txt .end{margin-top:18px;font-size:15px;color:#B9B3AA}
+@media (min-width:900px){
+  .abre{padding:28px 0 64px}
+  .abre .w{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"nome nome" "txt foto";column-gap:56px;row-gap:28px;align-items:end}
+  .abre h1{grid-area:nome}
+  .abre-txt{grid-area:txt;align-self:end;padding-bottom:8px}
+  .abre-foto{grid-area:foto;aspect-ratio:4/4.6}
+}
+
+/* trabalhos: parede de fotos com filtro por tatuador */
+.trab{padding:72px 0 64px}
+.filtro{display:flex;gap:6px 22px;flex-wrap:wrap;margin:28px 0 20px;padding:0;list-style:none}
+.filtro button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font:700 16px var(--t-txt);color:var(--cinza);border-bottom:3px solid transparent;transition:color var(--rapido) var(--sai),border-color var(--rapido) var(--sai)}
+.filtro button[aria-pressed="true"]{color:var(--preto);border-color:var(--preto)}
+.filtro button:hover{color:var(--preto)}
+.filtro button:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.parede{columns:2;column-gap:8px}
+@media (min-width:760px){.parede{columns:3;column-gap:12px}}
+@media (min-width:1200px){.parede{columns:4}}
+.parede button{all:unset;display:block;width:100%;margin:0 0 8px;break-inside:avoid;cursor:zoom-in;position:relative;background:#ddd}
+@media (min-width:760px){.parede button{margin-bottom:12px}}
+.parede img{width:100%;height:auto;filter:grayscale(1);transition:filter var(--medio) var(--sai)}
+.parede button:hover img,.parede button:focus-visible img{filter:none}
+.parede button:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.parede .quem{position:absolute;left:0;bottom:0;padding:5px 9px;background:var(--osso);font-size:12px;font-weight:600}
+.parede button[hidden]{display:none}
+
+/* foto aberta */
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:rgba(11,11,12,.96);color:var(--osso)}
+dialog::backdrop{background:rgba(11,11,12,.6)}
+.vis{height:100%;display:grid;grid-template-rows:auto 1fr auto}
+.vis-top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font:600 15px var(--t-txt)}
+.vis-top .n{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.vis button{all:unset;cursor:pointer;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;font:700 16px var(--t-txt)}
+.vis button:focus-visible{outline:3px solid var(--tinta)}
+.vis figure{margin:0;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 8px;touch-action:pan-y}
+.vis figure img{max-width:100%;max-height:100%;object-fit:contain}
+.vis-pe{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 18px;flex-wrap:wrap}
+.vis-pe p{margin:0;font-size:15px;color:#D8D3CB}
+.vis-pe b{color:#fff;display:block;font-size:17px}
+.vis-nav{display:flex;gap:4px}
+
+/* desenhos disponíveis: papéis sobre a mesa escura */
+.des{background:var(--preto);color:var(--osso);padding:72px 0}
+.des .sub{color:#B9B3AA}
+.mesa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px}
+@media (min-width:900px){.mesa{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.papel{margin:0;background:var(--papel);color:var(--preto);padding:10px 10px 12px;display:flex;flex-direction:column;gap:10px;transition:transform var(--medio) var(--sai)}
+.papel:nth-child(odd){transform:rotate(-.8deg)}.papel:nth-child(even){transform:rotate(.7deg)}
+.papel:hover{transform:rotate(0) translateY(-4px)}
+.papel .img{aspect-ratio:1;overflow:hidden;background:#fff}
+.papel img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.15)}
+.papel figcaption{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35}
+.papel b{font-size:16px}
+.papel .reserva{margin-top:6px;min-height:44px;background:var(--preto);color:var(--osso);border:0;font:700 14px var(--t-txt);cursor:pointer;transition:background var(--rapido) var(--sai)}
+.papel .reserva:hover{background:var(--tinta)}
+.papel.pego .reserva{background:var(--tinta)}
+
+/* tatuadores */
+.quem-faz{padding:80px 0 64px}
+.artistas{display:grid;gap:44px;margin-top:36px}
+@media (min-width:900px){.artistas{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+.art{display:flex;flex-direction:column;gap:12px}
+.art .ft{aspect-ratio:4/5;overflow:hidden;background:#ccc}
+.art .ft img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.art h3{font-size:clamp(44px,9vw,64px)}
+.art .estilo{margin:0;font-weight:700;color:var(--tinta-esc)}
+.art p{margin:0;max-width:38ch}
+.art .dados{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:15px;color:var(--cinza)}
+.art .dados b{color:var(--preto)}
+
+/* preço base */
+.preco{background:var(--papel);padding:72px 0;border-top:1px solid var(--linha)}
+.tabela{margin:32px 0 0;padding:0;list-style:none;border-top:2px solid var(--preto)}
+.tabela li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.tabela .tam{font:850 clamp(30px,5.4vw,58px)/.95 var(--t-tit);font-variation-settings:"wdth" 60;text-transform:uppercase}
+.tabela .val{font:850 clamp(26px,4.4vw,48px)/1 var(--t-tit);font-variation-settings:"wdth" 70;white-space:nowrap}
+.tabela .val small{font:600 13px var(--t-txt);display:block;text-align:right;color:var(--cinza)}
+.tabela .ex{grid-column:1/-1;color:var(--cinza);font-size:15px}
+.incl{display:grid;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+@media (min-width:900px){.preco .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:72px}.incl{margin-top:96px;align-self:start}}
+.incl li{padding-left:22px;position:relative}
+.incl li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;background:var(--tinta)}
+.aviso{font-size:14px;color:var(--cinza);margin:18px 0 0}
+
+/* local */
+.local{padding:72px 0}
+.local .w{display:grid;gap:28px}
+@media (min-width:900px){.local .w{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:64px;align-items:center}}
+.local figure{margin:0;aspect-ratio:5/4;overflow:hidden}
+.local figure img{width:100%;height:100%;object-fit:cover}
+.end-grande{font:850 clamp(34px,6vw,72px)/.92 var(--t-tit);font-variation-settings:"wdth" 60;text-transform:uppercase;margin:18px 0 0}
+.local dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:22px 0 26px;font-size:16px}
+.local dt{font-weight:700}
+.local dd{margin:0;color:var(--cinza)}
+.local .acoes{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+
+/* orçamento: balão do whatsapp */
+.orc{background:var(--preto);color:var(--osso);padding:72px 0}
+.orc .w{display:grid;gap:28px}
+@media (min-width:900px){.orc .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:center}}
+.orc label{display:block;font-weight:700;margin:16px 0 6px}
+.orc select,.orc textarea{width:100%;min-height:48px;background:#18181A;color:var(--osso);border:1px solid #3A3A3D;padding:10px 12px;font:400 16px var(--t-txt)}
+.orc textarea{min-height:96px;resize:vertical}
+.balao{background:#E8F5DE;color:#122;padding:14px 16px 10px;border-radius:12px 12px 12px 2px;max-width:420px;font-size:15px;line-height:1.45;white-space:pre-line;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.balao small{display:block;text-align:right;color:#56705a;font-size:12px;margin-top:4px}
+.orc .btn{margin-top:18px}
+
+/* fim e rodapé */
+.fim{background:var(--osso);padding:72px 0 80px;border-top:1px solid var(--linha)}
+.fim h2{font-size:clamp(44px,9vw,110px)}
+.fim p{max-width:44ch;margin:16px 0 24px;color:var(--cinza)}
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding:18px 20px 26px;background:var(--preto);color:#B9B3AA;font-size:14px}
+</style>
+</head>
+<body>
+<div class="modelo"><span>Site modelo · estúdio fictício</span><a href="/">← Portfólio</a></div>
+<header class="cab">
+  <a class="marca" href="#topo">nanquim</a>
+  <nav aria-label="Seções"><a href="#trabalhos">Trabalhos</a><a href="#desenhos">Desenhos</a><a href="#tatuadores">Tatuadores</a><a href="#precos">Preços</a><a href="#local">Onde fica</a></nav>
+  <a class="btn claro" href="#orcamento">Orçamento</a>
+</header>
+
+<main id="topo">
+  <section class="abre" aria-labelledby="t-nome">
+    <div class="w">
+      <h1 id="t-nome">Nanquim</h1>
+      <div class="abre-txt">
+        <p>Estúdio de tatuagem. Fine line, blackwork e realismo, com desenho feito do zero para você.</p>
+        <div class="acoes"><a class="btn claro" href="#trabalhos">Ver trabalhos</a><a class="link" href="#orcamento">Pedir orçamento</a></div>
+        <p class="end">Rua do Tinteiro, 52 · Centro</p>
+      </div>
+      <figure class="abre-foto"><img src="fotos/capa.webp" alt="Costas e braços cobertos por blackwork geométrico" width="1000" height="1400" fetchpriority="high"><figcaption>Blackwork de costas inteiras · Davi Rocha</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="trab" id="trabalhos" aria-labelledby="t-trab">
+    <div class="w">
+      <h2 id="t-trab">Trabalhos</h2>
+      <p class="sub">Tatuagens que saíram daqui. Toque numa foto para ver grande.</p>
+      <div class="filtro" role="group" aria-label="Filtrar por tatuador">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="lia" aria-pressed="false">Lia · fine line</button><button type="button" data-f="davi" aria-pressed="false">Davi · blackwork</button><button type="button" data-f="caio" aria-pressed="false">Caio · realismo</button>
+      </div>
+      <div class="parede" id="parede"></div>
+    </div>
+  </section>
+
+  <section class="des" id="desenhos" aria-labelledby="t-des">
+    <div class="w">
+      <h2 id="t-des">Desenhos livres</h2>
+      <p class="sub">Desenhos prontos, feitos pela equipe. Cada um é tatuado uma vez só: quem reservar primeiro leva.</p>
+      <div class="mesa" id="mesa"></div>
+    </div>
+  </section>
+
+  <section class="quem-faz" id="tatuadores" aria-labelledby="t-quem">
+    <div class="w">
+      <h2 id="t-quem">Tatuadores</h2>
+      <div class="artistas">
+        <article class="art">
+          <div class="ft"><img src="fotos/lia.webp" alt="Lia tatuando um antebraço" loading="lazy" width="933" height="1400"></div>
+          <h3>Lia Moraes</h3>
+          <p class="estilo">Fine line e floral</p>
+          <p>Traço fino que envelhece bem. Gosta de tatuagem pequena com muito detalhe, e de flor que acompanha o corpo.</p>
+          <p class="dados"><span><b>8 anos</b> tatuando</span><span>a partir de <b>R$ 250</b></span></p>
+          <button type="button" class="link" data-ver="lia">Ver trabalhos da Lia</button>
+        </article>
+        <article class="art">
+          <div class="ft"><img src="fotos/davi.webp" alt="Davi tatuando no estúdio" loading="lazy" width="500" height="282" style="object-position:30% 50%"></div>
+          <h3>Davi Rocha</h3>
+          <p class="estilo">Blackwork e fechamento</p>
+          <p>Preto chapado, geometria e peças grandes. Fecha braço e costas em sessões longas, com o desenho todo planejado antes.</p>
+          <p class="dados"><span><b>12 anos</b> tatuando</span><span>a partir de <b>R$ 400</b></span></p>
+          <button type="button" class="link" data-ver="davi">Ver trabalhos do Davi</button>
+        </article>
+        <article class="art">
+          <div class="ft"><img src="fotos/caio.webp" alt="Caio tatuando um cliente" loading="lazy" width="500" height="331" style="object-position:72% 50%"></div>
+          <h3>Caio Lima</h3>
+          <p class="estilo">Realismo e cor</p>
+          <p>Retrato, sombra e cor forte. Trabalha a partir da sua foto de referência e ajusta o desenho até ficar do jeito que você quer.</p>
+          <p class="dados"><span><b>6 anos</b> tatuando</span><span>a partir de <b>R$ 450</b></span></p>
+          <button type="button" class="link" data-ver="caio">Ver trabalhos do Caio</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="preco" id="precos" aria-labelledby="t-preco">
+    <div class="w">
+      <div>
+        <h2 id="t-preco">Preço base</h2>
+        <p class="sub">O valor final depende do desenho e do lugar do corpo. Esta é a base para você se planejar.</p>
+        <ul class="tabela">
+          <li><span class="tam">Pequena</span><span class="val">R$ 250<small>a partir de</small></span><span class="ex">Até 5 cm. Um nome, um símbolo, um traço fino.</span></li>
+          <li><span class="tam">Média</span><span class="val">R$ 450<small>a partir de</small></span><span class="ex">Até 12 cm. Uma flor no antebraço, um desenho livre.</span></li>
+          <li><span class="tam">Grande</span><span class="val">R$ 800<small>a partir de</small></span><span class="ex">Até 20 cm. Panturrilha, coxa, meia costas.</span></li>
+          <li><span class="tam">Sessão</span><span class="val">R$ 900<small>por sessão</small></span><span class="ex">Fechamento de braço ou costas, em sessões de até 5 horas.</span></li>
+        </ul>
+        <p class="aviso">Valores ilustrativos de um site modelo.</p>
+      </div>
+      <ul class="incl" aria-label="O que está incluído">
+        <li>Desenho exclusivo, com ajustes até você aprovar</li>
+        <li>Material descartável, aberto na sua frente</li>
+        <li>Retoque grátis em até 60 dias</li>
+        <li>Sinal de 30% para reservar a data</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="local" id="local" aria-labelledby="t-local">
+    <div class="w">
+      <figure><img src="fotos/fachada.webp" alt="Fachada do estúdio, com toldo vermelho e a palavra Tattoo na vitrine" loading="lazy" width="1200" height="947"></figure>
+      <div>
+        <h2 id="t-local">Onde fica</h2>
+        <p class="end-grande">Rua do Tinteiro, 52</p>
+        <dl>
+          <dt>Bairro</dt><dd>Centro, perto da praça</dd>
+          <dt>Atendimento</dt><dd>Terça a sábado, com hora marcada</dd>
+          <dt>Chegando</dt><dd>Estacionamento na rua e ponto de ônibus na esquina</dd>
+        </dl>
+        <div class="acoes"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua%20do%20Tinteiro%2052" target="_blank" rel="noopener">Abrir no mapa</a><a class="link" href="#orcamento">Marcar uma conversa</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="orc" id="orcamento" aria-labelledby="t-orc">
+    <div class="w">
+      <div>
+        <h2 id="t-orc">Orçamento</h2>
+        <p class="sub" style="color:#B9B3AA">Conta a ideia e a gente responde no WhatsApp com o valor e as datas livres.</p>
+        <form id="form-orc">
+          <label for="o-art">Com quem</label>
+          <select id="o-art"><option>Tanto faz</option><option>Lia (fine line)</option><option>Davi (blackwork)</option><option>Caio (realismo)</option></select>
+          <label for="o-tam">Tamanho</label>
+          <select id="o-tam"><option>Pequena, até 5 cm</option><option>Média, até 12 cm</option><option>Grande, até 20 cm</option><option>Fechamento</option></select>
+          <label for="o-ideia">A ideia e o lugar do corpo</label>
+          <textarea id="o-ideia" placeholder="Ex.: uma flor de laranjeira no antebraço"></textarea>
+          <button class="btn claro" type="submit">Enviar no WhatsApp</button>
+        </form>
+      </div>
+      <div aria-live="polite"><p style="margin:0 0 10px;color:#B9B3AA;font-size:14px">A mensagem que chega para o estúdio:</p><div class="balao" id="balao"></div></div>
+    </div>
+  </section>
+
+  <section class="fim" aria-labelledby="t-fim">
+    <div class="w">
+      <h2 id="t-fim">Quer um site assim?</h2>
+      <p>O Nanquim não existe. O seu estúdio pode ter um site com os seus trabalhos, a sua equipe, o preço base e o pedido de orçamento chegando pronto no WhatsApp.</p>
+      <a class="btn" href="/#contato">Quero um site assim</a>
+    </div>
+  </section>
+</main>
+<footer class="rodape"><span>Site modelo feito por Tiago Duarte. Estúdio, tatuadores, preços e endereço fictícios.</span><span>Fotos: Unsplash.</span></footer>
+
+<dialog id="vis" aria-label="Foto do trabalho">
+  <div class="vis">
+    <div class="vis-top"><span class="n" id="vis-n">01 / 11</span><button type="button" id="vis-x" aria-label="Fechar">Fechar ✕</button></div>
+    <figure><img id="vis-img" alt=""></figure>
+    <div class="vis-pe"><p id="vis-t"></p><div class="vis-nav"><button type="button" id="vis-a" aria-label="Foto anterior">←</button><button type="button" id="vis-p" aria-label="Próxima foto">→</button></div></div>
+  </div>
+</dialog>
+
+<script>
+const ART={lia:'Lia Moraes',davi:'Davi Rocha',caio:'Caio Lima'};
+const T=[
+  ['capa','davi','Blackwork de costas inteiras','Costas',1000,1400],
+  ['t2','lia','Floral nas costas','Costas',933,1400],
+  ['t4','caio','Braço fechado em cor','Braço',933,1400],
+  ['t3','lia','Linha fina com flor','Braço',934,1400],
+  ['t10','davi','Asas em preto e cinza','Costas',934,1400],
+  ['t5','lia','Ramo de oliveira','Antebraço',1000,1250],
+  ['t1','caio','Fechamento em sombra','Braço e ombro',500,750],
+  ['t7','lia','Flores em linha pela coluna','Coluna',933,1400],
+  ['t6','davi','Costas e ombros fechados','Costas',500,325],
+  ['t8','lia','Escrita à mão','Braço',1000,999],
+  ['t9','caio','Peça colorida','Costas',500,400]
+];
+const D=[
+  ['d5','Vaso com serpente','Davi',650],['d2','Bailarina e lua','Lia',450],['d3','Rosto com ornamento','Caio',500],
+  ['d6','Carpa em preto','Davi',600],['d4','Dança e flor','Lia',400],['d1','Figura em movimento','Lia',350]
+];
+const WA=t=>'https://wa.me/?text='+encodeURIComponent(t);
+const $=s=>document.querySelector(s);
+
+/* parede de trabalhos */
+const par=$('#parede');
+T.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.dataset.a=t[1];b.dataset.i=i;
+  b.setAttribute('aria-label','Abrir: '+t[2]+', por '+ART[t[1]]);
+  b.innerHTML=`<img src="fotos/${t[0]}.webp" alt="" loading="lazy" width="${t[4]}" height="${t[5]}"><span class="quem">${ART[t[1]].split(' ')[0]}</span>`;
+  b.onclick=()=>abre(i);par.appendChild(b)});
+const fbs=[...document.querySelectorAll('.filtro button')];
+function filtra(f){fbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  [...par.children].forEach(b=>b.hidden=!(f==='todos'||b.dataset.a===f))}
+fbs.forEach(b=>b.onclick=()=>filtra(b.dataset.f));
+document.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{filtra(b.dataset.ver);$('#trabalhos').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+
+/* foto aberta, com contador e deslizar */
+const dlg=$('#vis');let atual=0,lista=[];
+function mostra(){const t=T[lista[atual]];$('#vis-img').src='fotos/'+t[0]+'.webp';$('#vis-img').alt=t[2];
+  $('#vis-n').textContent=String(atual+1).padStart(2,'0')+' / '+String(lista.length).padStart(2,'0');
+  $('#vis-t').innerHTML='<b>'+t[2]+'</b>'+ART[t[1]]+' · '+t[3]}
+function abre(i){lista=[...par.children].filter(b=>!b.hidden).map(b=>+b.dataset.i);atual=Math.max(0,lista.indexOf(i));mostra();dlg.showModal()}
+const passo=d=>{atual=(atual+d+lista.length)%lista.length;mostra()};
+$('#vis-a').onclick=()=>passo(-1);$('#vis-p').onclick=()=>passo(1);$('#vis-x').onclick=()=>dlg.close();
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')passo(-1);if(e.key==='ArrowRight')passo(1)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+let x0=null;dlg.addEventListener('pointerdown',e=>x0=e.clientX);dlg.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)passo(e.clientX<x0?1:-1);x0=null});
+
+/* desenhos livres: reservar abre o WhatsApp com o desenho escolhido */
+const mesa=$('#mesa');
+D.forEach(d=>{const f=document.createElement('figure');f.className='papel';
+  f.innerHTML=`<div class="img"><img src="fotos/${d[0]}.webp" alt="Desenho: ${d[1]}" loading="lazy"></div><figcaption><b>${d[1]}</b><span>por ${d[2]} · R$ ${d[3]}</span></figcaption><button type="button" class="reserva">Reservar este desenho</button>`;
+  f.querySelector('.reserva').onclick=e=>{f.classList.add('pego');e.target.textContent='Abrindo o WhatsApp…';
+    window.open(WA(`Oi! Quero reservar o desenho livre "${d[1]}" (${d[2]}, R$ ${d[3]}). Quais datas vocês têm?`),'_blank','noopener');
+    setTimeout(()=>e.target.textContent='Reservar este desenho',2500)};
+  mesa.appendChild(f)});
+
+/* orçamento: o balão mostra a mensagem enquanto a pessoa escreve */
+function msg(){const i=$('#o-ideia').value.trim()||'(conte a sua ideia)';
+  return `Oi, Nanquim! Quero fazer uma tatuagem.\nCom: ${$('#o-art').value}\nTamanho: ${$('#o-tam').value}\nIdeia: ${i}`}
+function bal(){const h=new Date();$('#balao').innerHTML='';const s=document.createElement('span');s.textContent=msg();$('#balao').appendChild(s);
+  const sm=document.createElement('small');sm.textContent='agora ✓✓';$('#balao').appendChild(sm)}
+['#o-art','#o-tam','#o-ideia'].forEach(s=>$(s).addEventListener('input',bal));bal();
+$('#form-orc').addEventListener('submit',e=>{e.preventDefault();window.open(WA(msg()),'_blank','noopener')});
+</script>
+</body>
+</html>
