@@ -6,7 +6,7 @@
 <title>Tiago Duarte</title>
 <meta name="description" content="Tiago Duarte cria sites, lojas virtuais, apps e marcas para negócios que querem vender pela internet. De Foz do Iguaçu para qualquer lugar.">
 <meta property="og:title" content="Tiago Duarte: sites, lojas virtuais, apps e marcas">
-<meta property="og:description" content="Me conta o seu negócio em uma frase. Eu respondo com o caminho e um prazo.">
+<meta property="og:description" content="Sites, lojas virtuais e marcas sob medida, com valor fechado antes de começar.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og.png">
 <meta name="theme-color" content="#06140D">
@@ -668,6 +668,20 @@ body{background-image:none}
   .rodape{min-height:clamp(600px,74svh,780px);padding-top:clamp(150px,18vh,210px)}
 }
 .v3-print{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:4;display:block}
+/* quanto custa: três faixas, valor grande, sem cartões */
+.precos{list-style:none;margin:0 0 26px;padding:0;display:grid;border-top:1px solid #CFCABD}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:18px 0 20px;border-bottom:1px solid #CFCABD;color:var(--mata)}
+.pc .pc-n{margin:0;font:900 clamp(24px,6.4vw,40px)/.95 var(--t-tit);font-variation-settings:"wdth" 60;text-transform:uppercase}
+.pc-v{margin:0;grid-row:1 / 3;grid-column:2;text-align:right;font:900 clamp(26px,7vw,46px)/.95 var(--t-tit);font-variation-settings:"wdth" 70;color:var(--arara,#D92B3A);white-space:nowrap}
+.pc-v small{display:block;margin-bottom:4px;font:600 12px var(--t-cmd);letter-spacing:.04em;color:var(--apoio);text-transform:none}
+.pc-t{margin:8px 0 0;font-size:16px;line-height:1.45;max-width:40ch}
+.pc-como{margin:0;font-size:16px;line-height:1.5;max-width:60ch;color:var(--mata)}
+@media (min-width:900px){
+  .precos{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;border-top:0}
+  .pc{display:block;border-top:1px solid #CFCABD;border-bottom:0;padding-top:22px}
+  .pc-v{text-align:left;margin:14px 0 0;font-size:clamp(40px,3.6vw,60px)}
+  .pc-v small{display:inline;margin:0 8px 0 0;vertical-align:middle}
+}
 </style>
 </head>
 <body>
@@ -694,24 +708,20 @@ body{background-image:none}
     <div class="es-nomes" role="group" aria-label="Projetos"><button type="button" class="es-nome" data-i="0"><span class="n">Quart'z</span><span class="fita" aria-hidden="true"></span></button><button type="button" class="es-nome" data-i="1"><span class="n">Tese3</span><span class="fita" aria-hidden="true"></span></button></div>
   </div>
 </section>
-<div class="costura" data-de="#06140D" data-para="#EFECE4" data-rot="/como-funciona|/como" aria-hidden="true"><canvas></canvas></div>
+<div class="costura" data-de="#06140D" data-para="#EFECE4" data-rot="/quanto-custa|/preco" aria-hidden="true"><canvas></canvas></div>
 
 <section class="como" id="como" aria-labelledby="como-t"><div class="w obra" data-grupo>
-  <h2 id="como-t" data-cod>Como funciona</h2>
-  <p class="como-fato">Um site de uma página fica pronto em 7 dias. Projeto maior, eu te passo o prazo já na primeira conversa.</p>
-  <div class="regua" aria-hidden="true" data-regua>
-    <span class="rg rg-0"><i></i><small>dia 0</small></span>
-    <span class="rg rg-c"><b></b><b></b><b></b><b></b><b></b><b></b><small>dias 1 a 6</small></span>
-    <span class="rg rg-7"><i></i><small>dia 7</small></span>
-  </div>
-  <ol class="etapas">
-    <li class="et et-0"><p class="et-d">Dia 0</p><h3 class="et-n">Conversa</h3><p class="et-t">Você me conta do seu negócio pelo WhatsApp. Eu te respondo com o caminho, o prazo e o valor, sem enrolação.</p></li>
-    <li class="et et-c"><p class="et-d">Dias 1 a 6</p><h3 class="et-n">Construção</h3><p class="et-t">Eu crio a marca, as telas e o código. Você acompanha tudo de perto e pede ajuste quando quiser.</p></li>
-    <li class="et et-7"><p class="et-d">Dia 7</p><h3 class="et-n">No ar</h3><p class="et-t">O site vai pro ar no endereço do seu negócio, e eu te mostro como cuidar dele.</p><p class="et-p">Funcionando no celular e no computador.</p></li>
+  <h2 id="como-t" data-cod>Quanto custa</h2>
+  <p class="como-fato">Valor fechado antes de começar, por escrito. Pego poucos projetos por mês para cuidar de cada um de perto.</p>
+  <ol class="precos">
+    <li class="pc"><h3 class="pc-n">Página do negócio</h3><p class="pc-v"><small>a partir de</small> R$ 2.500</p><p class="pc-t">Uma página como os modelos abaixo: apresenta, convence e leva o cliente direto para o seu WhatsApp.</p></li>
+    <li class="pc"><h3 class="pc-n">Site completo</h3><p class="pc-v"><small>a partir de</small> R$ 5.000</p><p class="pc-t">Várias páginas, agenda, cardápio ou catálogo, e um painel para você mudar textos e fotos sozinho.</p></li>
+    <li class="pc"><h3 class="pc-n">Loja ou sistema</h3><p class="pc-v"><small>a partir de</small> R$ 9.000</p><p class="pc-t">Venda com Pix e cartão, pedidos, estoque, área do cliente. Do jeito que o seu negócio funciona.</p></li>
   </ol>
+  <p class="pc-como"><b>Como é:</b> você me conta a ideia, recebe uma proposta com valor e data de entrega, acompanha a construção e o site vai ao ar no endereço do seu negócio. Domínio e código ficam no seu nome.</p>
 </div></section>
 <section class="modelos" id="modelos" aria-labelledby="mod-t">
-  <div class="w obra" data-grupo><h2 id="mod-t" data-cod>Modelos de site</h2><p class="sub" data-cod>Alguns modelos que criei para mostrar estilos diferentes. O seu é feito do zero, com a cara do seu negócio. Nomes fictícios.</p></div>
+  <div class="w obra" data-grupo><h2 id="mod-t" data-cod>Modelos de site</h2><p class="sub" data-cod>Seis estilos para você ver o nível de acabamento. O seu é feito do zero, com a cara do seu negócio. Nomes fictícios.</p></div>
   <div class="w v3" data-v3>
     <ul class="md-nomes" role="list"><li><button type="button" class="mn" data-k="0" aria-pressed="true" aria-controls="md-fone"><span class="n">Restaurante</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="1" aria-pressed="false" aria-controls="md-fone"><span class="n">Clínica</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="2" aria-pressed="false" aria-controls="md-fone"><span class="n">Loja</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="3" aria-pressed="false" aria-controls="md-fone"><span class="n">Tatuagem</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="4" aria-pressed="false" aria-controls="md-fone"><span class="n">Evento</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="5" aria-pressed="false" aria-controls="md-fone"><span class="n">Imobiliária</span><span class="fita" aria-hidden="true"></span></button></li></ul>
     <div class="md-fone" id="md-fone">
@@ -759,7 +769,7 @@ body{background-image:none}
     </div>
     <div class="quem-txt obra" data-grupo>
       <p class="eu" data-cod>Tiago Duarte, 25 anos, de Foz do Iguaçu.</p>
-      <p class="eu2" data-cod>Sem intermediário: você fala direto comigo, do primeiro rascunho ao site no ar.</p>
+      <p class="eu2" data-cod>Sem agência no meio: você fala direto com quem desenha e programa, do primeiro rascunho ao site no ar.</p>
     </div>
   </div>
   <div class="w mural-box">
@@ -784,12 +794,12 @@ body{background-image:none}
       <button type="button" class="tx" data-ex="preciso de uma marca nova">Marca</button>
       <button type="button" class="tx" data-ex="quero um app para os meus clientes">App</button>
     </div>
-    <div class="term-pe"><p class="term-h">Escreve do seu jeito. O WhatsApp abre com a mensagem pronta e eu te respondo com o caminho e o prazo.</p><button type="submit" class="term-bt">Enviar no WhatsApp</button></div>
+    <div class="term-pe"><p class="term-h">Escreve do seu jeito. O WhatsApp abre com a mensagem pronta e eu te respondo com o caminho e uma proposta.</p><button type="submit" class="term-bt">Enviar no WhatsApp</button></div>
     </div>
   </form>
   <ul class="ct-lista">
     <li><a class="ct-link" href="#contato" data-txt="WhatsApp"><span class="ct-txt"><span class="ct-n">WhatsApp</span><span class="ct-d">O jeito mais rápido de falar comigo</span></span><span class="ct-seta" aria-hidden="true">↗</span><span class="ct-fita" aria-hidden="true"></span></a></li>
-    <li><a class="ct-link" href="#contato" data-txt="E-mail"><span class="ct-txt"><span class="ct-n">E-mail</span><span class="ct-d">Para propostas e orçamentos</span></span><span class="ct-seta" aria-hidden="true">↗</span><span class="ct-fita" aria-hidden="true"></span></a></li>
+    <li><a class="ct-link" href="#contato" data-txt="E-mail"><span class="ct-txt"><span class="ct-n">E-mail</span><span class="ct-d">Para propostas por escrito</span></span><span class="ct-seta" aria-hidden="true">↗</span><span class="ct-fita" aria-hidden="true"></span></a></li>
   </ul>
   </div>
 </div></section>
@@ -815,7 +825,7 @@ body{background-image:none}
   var GLIFOS = '{}<>/=;:#*+-01[]()$&';
   // o código de que o retrato é feito: linhas nossas, sem fundo desenhado, do próprio trabalho
   var CODIGO = [
-    'const tiago = { cidade: "Foz do Iguaçu", entrega: "7 dias" };',
+    'const tiago = { cidade: "Foz do Iguaçu", entrega: "no combinado" };',
     'function construir(ideia) { return site.noAr(ideia); }',
     ':root { --mata: #0B2A1E; --folha: #CFF5B8; --arara: #D92B3A; }',
     'h1.nome { font: 900 150px/0.8 Anybody; }',
@@ -823,7 +833,7 @@ body{background-image:none}
     'loja.vender({ celular: true, pix: true });',
     'if (cliente.quer) realidade.editar(cliente.ideia);',
     'render(<Pagina dono="voce" cidade="Foz" />);',
-    'git commit -m "no ar em 7 dias"',
+    'git commit -m "site no ar"',
     'for (const ideia of ideias) pagina.escrever(ideia);',
     'export default function Retrato() { return <Tiago /> }',
     'npm run build && deploy --producao'
