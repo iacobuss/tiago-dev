@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marfim Odontologia · site modelo</title>
+<meta name="claude:search" content="Site modelo de clínica odontológica, fictícia. Abre com a foto de uma mulher sorrindo em tela cheia e o nome gigante; mostra os tratamentos em abas com foto e preço a partir de, o planejamento digital, a equipe, o consultório e uma agenda que monta a mensagem para o WhatsApp. Branco com azul-petróleo, letra grotesca forte.">
+<meta name="description" content="Site modelo de clínica odontológica feito por Tiago Duarte. A Marfim é fictícia: tratamentos com preço, equipe e avaliação marcada pelo WhatsApp.">
+<meta property="og:title" content="Marfim Odontologia · site modelo">
+<meta property="og:description" content="Tratamentos com preço, equipe e avaliação marcada pelo WhatsApp. Site modelo de clínica.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230B5563%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23fff%27 font-family=%27sans-serif%27 font-weight=%27700%27%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Marfim Odontologia: site modelo de clínica (fictícia), Versão 2 da clínica.
+   VOZ: dentista de confiança, direta, sem jargão; explica preço e tempo antes de perguntarem.
+   IDEIA: o sorriso na frente. A entrada é um riso inteiro em tela cheia; o resto responde "quanto custa e quanto demora".
+   IMAGEM: gente sorrindo, consultório claro, planejamento digital; fotos grandes.
+   COR E TIPO: branco #FFFFFF, gelo #F2F5F5, tinta #0E1B1E, petróleo #0B5563 (marca e ação).
+   Familjen Grotesk nos títulos (forte, compacta), Atkinson Hyperlegible no texto (feita para ler fácil).
+   LAYOUT: celular primeiro; tratamentos em abas com pílula; agenda em frase com o balão do WhatsApp. */
+:root{
+  color-scheme:light;
+  --branco:#FFFFFF;--gelo:#F2F5F5;--tinta:#0E1B1E;--cinza:#4A5658;--linha:#DCE3E3;
+  --pet:#0B5563;--pet-esc:#073B45;--pet-claro:#D8E8EA;
+  --t-tit:"Familjen Grotesk",system-ui,sans-serif;
+  --t-txt:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --g:max(4.5vw,16px);--topo:60px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--branco);color:var(--tinta);font:400 17px/1.55 var(--t-txt);overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--t-tit);font-weight:700;margin:0;line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(42px,11vw,88px)}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pet);outline-offset:3px;border-radius:6px}
+.w{max-width:1240px;margin:0 auto;padding-inline:var(--g)}
+.preco{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.modelo{margin:0;display:flex;justify-content:space-between;gap:12px;padding:0 var(--g);background:var(--tinta);color:#C9D2D3;font-size:13px;position:relative;z-index:31}
+.modelo span,.modelo a{display:inline-flex;align-items:center;min-height:36px}
+.modelo a{color:#fff;text-decoration:none;font-weight:700}
+
+.topo{position:sticky;top:0;z-index:30;height:var(--topo);display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);margin-bottom:calc(var(--topo)*-1);color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+.topo.claro{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--tinta);box-shadow:0 1px 0 var(--linha)}
+.marca{display:flex;align-items:baseline;gap:8px;text-decoration:none;font:700 22px/1 var(--t-tit);letter-spacing:-.02em;min-height:44px;align-items:center;opacity:0;transition:opacity .35s}
+.marca small{font:400 13px var(--t-txt);letter-spacing:0;opacity:.75}
+.topo.claro .marca{opacity:1}
+.bt{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--pet);color:#fff;font:700 17px var(--t-txt);text-decoration:none;transition:transform .2s var(--ease),background .2s}
+.bt:hover{background:var(--pet-esc)}
+.bt:active{transform:scale(.97)}
+.bt.branco{background:#fff;color:var(--tinta)}
+.bt.branco:hover{background:var(--gelo)}
+.bt.linha{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.bt.p{min-height:44px;padding:0 18px;font-size:15px}
+.topo .bt{background:#fff;color:var(--tinta)}
+.topo.claro .bt{background:var(--pet);color:#fff}
+
+/* entrada: o sorriso em tela cheia */
+.entrada{position:relative;height:calc(100svh - 36px);min-height:620px;max-height:1000px;overflow:hidden;background:#3a2a28;color:#fff}
+.entrada picture,.entrada .ft{position:absolute;inset:0}
+.entrada .ft img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.08);transition:transform 1.8s var(--ease)}
+.pronto .entrada .ft img{transform:none}
+.entrada::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(8,16,18,.82),rgba(8,16,18,0));pointer-events:none}
+.entrada::before{content:"";position:absolute;inset:0 0 auto 0;height:34%;background:linear-gradient(to bottom,rgba(8,16,18,.45),rgba(8,16,18,0));pointer-events:none;z-index:1}
+.ent-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--topo) + 2px) var(--g) clamp(22px,5vw,48px)}
+.nome{font-size:clamp(88px,26vw,280px);line-height:.82;letter-spacing:-.06em;margin-left:-.03em}
+.nome span{display:inline-block;opacity:0;transform:translateY(.2em);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.pronto .nome span{opacity:1;transform:none}
+.nome small{display:block;font:500 clamp(15px,3.6vw,22px)/1.2 var(--t-tit);letter-spacing:.01em;margin:10px 0 0 .2em;opacity:.9}
+.ent-pe{z-index:2}
+.ent-pe .lead{font:600 clamp(26px,7vw,44px)/1.05 var(--t-tit);letter-spacing:-.02em;max-width:15ch}
+.ent-pe .sub{margin-top:12px;font-size:17px;max-width:34ch;color:#E3EAEA}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* tratamentos */
+.secao{padding:clamp(60px,9vw,120px) 0}
+.cab p{margin-top:14px;color:var(--cinza);max-width:42ch;font-size:18px}
+.abas-wrap{position:sticky;top:var(--topo);z-index:20;background:var(--branco);margin-top:26px;padding:8px 0;border-bottom:1px solid var(--linha)}
+.abas{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--g)*-1);padding:4px var(--g)}
+.abas::-webkit-scrollbar{display:none}
+.abas button{position:relative;z-index:1;flex:none;min-height:44px;padding:0 18px;border:0;background:none;border-radius:999px;font:700 16px var(--t-txt);color:var(--cinza);transition:color .3s}
+.abas button[aria-selected=true]{color:#fff}
+.pilula{position:absolute;top:4px;left:0;height:44px;border-radius:999px;background:var(--pet);transition:transform .45s var(--ease),width .45s var(--ease)}
+.trat{display:grid;gap:22px;padding-top:24px}
+.trat.entra-d{animation:da-direita .45s var(--ease)}
+.trat.entra-e{animation:da-esquerda .45s var(--ease)}
+@keyframes da-direita{from{opacity:0;transform:translateX(28px)}}
+@keyframes da-esquerda{from{opacity:0;transform:translateX(-28px)}}
+.trat .ft{aspect-ratio:9/10;border-radius:18px;overflow:hidden;background:var(--gelo)}
+.trat .ft img{width:100%;height:100%;object-fit:cover}
+.trat h3{font-size:clamp(36px,9vw,60px)}
+.trat .desc{margin-top:12px;color:var(--cinza);font-size:18px;max-width:40ch}
+.ficha{margin:20px 0 0;display:grid}
+.ficha div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--linha)}
+.ficha dt{color:var(--cinza)}
+.ficha dd{margin:0;font-weight:700;text-align:right}
+.ficha .vlr dd{font:700 26px/1 var(--t-tit);color:var(--pet)}
+.trat .acoes{margin-top:20px}
+.nota{font-size:14px;color:var(--cinza);margin-top:16px}
+
+/* planejamento digital */
+.digital{background:var(--pet-esc);color:#fff}
+.digital .w{display:grid;gap:28px}
+.digital .ft{border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.digital .ft img{width:100%;height:100%;object-fit:cover}
+.digital p{color:#CFE0E2;font-size:18px;max-width:40ch;margin-top:16px}
+.passos{list-style:none;margin:24px 0 0;padding:0;display:grid}
+.passos li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.18)}
+.passos b{font:700 20px/1.2 var(--t-tit)}
+.passos span{grid-column:2;color:#CFE0E2;font-size:16px}
+.passos li{grid-template-columns:5.5em 1fr}.passos i{font:700 15px/1.6 var(--t-tit);font-style:normal;color:#8FC3CA;grid-row:span 2}
+
+/* equipe */
+.equipe{display:grid;gap:28px;margin-top:30px}
+.pessoa .ft{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--gelo)}
+.pessoa .ft img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.pessoa:hover .ft img{transform:scale(1.03)}
+.pessoa h3{font-size:28px;margin-top:14px}
+.pessoa .esp{color:var(--pet);font-weight:700;margin-top:4px}
+.pessoa p{color:var(--cinza);font-size:16px;margin-top:6px}
+
+/* consultório */
+.trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px calc(var(--g)*-1) 0;padding:0 var(--g) 4px;scroll-padding-inline:var(--g);scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.foto{flex:0 0 88%;scroll-snap-align:start;margin:0}
+.foto .ft{aspect-ratio:4/3;border-radius:18px;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto figcaption{margin-top:10px;color:var(--cinza);font-size:15px}
+.ctl{display:flex;align-items:center;gap:14px;margin-top:16px}
+.ctl output{font:700 16px var(--t-tit);font-variant-numeric:tabular-nums;min-width:52px}
+.ctl .barra{flex:1;height:2px;background:var(--linha);position:relative;overflow:hidden;border-radius:2px}
+.ctl .barra i{position:absolute;inset:0;background:var(--tinta);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.ctl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--tinta);background:none;font-size:20px}
+
+/* agenda */
+.agenda{background:var(--gelo)}
+.frase{font:600 clamp(28px,7.2vw,52px)/1.25 var(--t-tit);letter-spacing:-.02em;margin-top:26px;max-width:20ch}
+.frase select{font:inherit;color:var(--pet);background:transparent;border:0;border-bottom:3px solid var(--pet);padding:0 4px 0 0;max-width:100%;appearance:none;-webkit-appearance:none;cursor:pointer;border-radius:0}
+.frase select:focus-visible{outline:3px solid var(--pet);outline-offset:4px}
+.dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px calc(var(--g)*-1) 0;padding:2px var(--g) 4px}
+.dias::-webkit-scrollbar{display:none}
+.dias button{flex:none;width:72px;min-height:78px;border-radius:16px;border:1.5px solid var(--linha);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;color:var(--cinza)}
+.dias button b{font:700 26px/1 var(--t-tit);color:var(--tinta)}
+.dias button[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#D8E8EA}
+.dias button[aria-pressed=true] b{color:#fff}
+.dias button:disabled{opacity:.4;cursor:default}
+.ag-grade{display:grid;gap:22px;margin-top:22px}
+.campo label{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.campo input{width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--linha);background:#fff;padding:0 16px;font:17px var(--t-txt);color:var(--tinta)}
+.campo input:focus{outline:none;border-color:var(--pet)}
+.zap{background:#DCF3D5;border-radius:18px 18px 18px 4px;padding:16px 18px;font-size:16px;white-space:pre-line;color:#17301A;overflow-wrap:anywhere}
+.zap::before{content:"Mensagem que vai para a recepção";display:block;font-size:13px;color:#3E6B3A;margin-bottom:6px;font-weight:700}
+.resp{font-size:15px;color:var(--cinza);min-height:22px;margin-top:10px}
+
+/* onde */
+.onde{display:grid;gap:32px}
+.conv{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.conv span{padding:10px 16px;border-radius:999px;background:var(--gelo);font-weight:700;font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+td{padding:14px 0;border-top:1px solid var(--linha)}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+tr.hoje td{color:var(--pet)}
+.end{font:700 clamp(30px,8vw,48px)/1.05 var(--t-tit);letter-spacing:-.02em}
+
+.fim{background:var(--tinta);color:#fff}
+.fim h2{max-width:14ch}
+.fim p{margin-top:16px;color:#C9D2D3;max-width:44ch;font-size:18px}
+.fim .acoes{margin-top:28px}
+.rodape{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:13px;color:var(--cinza)}
+.rodape .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+.rodape a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
+
+@media (min-width:760px){
+  .entrada{max-height:none}
+  .entrada .ft img{object-position:50% 30%}
+  .nome{font-size:clamp(150px,17vw,300px)}
+  .ent-pe{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+  .ent-pe .acoes{justify-content:flex-end}
+  .trat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+  .trat .ft{aspect-ratio:1}
+  .digital .w{grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .equipe{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foto{flex-basis:calc((100% - 14px)/2)}
+  .ag-grade{grid-template-columns:1fr 1fr;align-items:start;gap:40px}
+  .onde{grid-template-columns:1fr 1fr;gap:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .nome span{opacity:1;transform:none}.entrada .ft img{transform:none}
+}
+</style>
+</head>
+<body>
+<p class="modelo"><span>Site modelo · clínica fictícia</span><a href="/" target="_top">← Portfólio</a></p>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio">Marfim <small>odontologia</small></a>
+  <a class="bt p" href="#agenda">Marcar avaliação</a>
+</header>
+
+<main>
+<section class="entrada" id="inicio" aria-labelledby="nome">
+  <div class="ft"><picture>
+    <source media="(min-width:760px)" srcset="fotos/hero-pc.webp">
+    <img src="fotos/hero.webp" width="1000" height="1700" alt="Mulher rindo de boca aberta, com os dentes à mostra">
+  </picture></div>
+  <div class="ent-in">
+    <h1 class="nome" id="nome"><span>Marfim</span><small>odontologia</small></h1>
+    <div class="ent-pe">
+      <div>
+        <p class="lead">Rir sem pensar no dente.</p>
+        <p class="sub">Clareamento, alinhadores e implantes com preço dito antes e plano feito no escaneamento 3D.</p>
+      </div>
+      <div class="acoes">
+        <a class="bt branco" href="#agenda">Marcar avaliação</a>
+        <a class="bt linha" href="#tratamentos">Ver tratamentos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="tratamentos" aria-labelledby="tr-t">
+  <div class="w">
+    <div class="cab">
+      <h2 id="tr-t">Quanto custa e quanto demora</h2>
+      <p>A pergunta que todo mundo faz primeiro. Escolha o tratamento.</p>
+    </div>
+    <div class="abas-wrap"><div class="abas" id="abas" role="tablist" aria-label="Tratamentos"><span class="pilula" id="pilula" aria-hidden="true"></span></div></div>
+    <div id="trat" role="tabpanel"></div>
+    <p class="nota">Valores ilustrativos: este é um site modelo. O preço final sai na avaliação.</p>
+  </div>
+</section>
+
+<section class="secao digital" aria-labelledby="dg-t">
+  <div class="w">
+    <div class="ft"><img src="fotos/scan.webp" width="1200" height="900" loading="lazy" alt="Tablet mostrando o escaneamento 3D da arcada dentária"></div>
+    <div>
+      <h2 id="dg-t">Você vê o resultado antes de começar.</h2>
+      <p>Nada de molde de massa. A gente escaneia a sua boca e mostra na tela como o sorriso vai ficar.</p>
+      <ol class="passos">
+        <li><i>40 min</i><b>Avaliação de 40 minutos</b><span>Conversa, fotos e raio-x panorâmico.</span></li>
+        <li><i>10 min</i><b>Escaneamento 3D</b><span>Uma câmera pequena passa pelos dentes. Leva 10 minutos.</span></li>
+        <li><i>mesmo dia</i><b>O plano no papel</b><span>Etapas, prazo e valor fechados, com parcelas, antes de qualquer procedimento.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="equipe" aria-labelledby="eq-t">
+  <div class="w">
+    <div class="cab"><h2 id="eq-t">Quem vai cuidar de você</h2><p>Três dentistas, cada um numa área. Você fala com a mesma pessoa do começo ao fim.</p></div>
+    <div class="equipe">
+      <article class="pessoa"><div class="ft"><img src="fotos/d-helena.webp" width="600" height="750" loading="lazy" alt="Dra. Helena Duarte, de jaleco branco, sorrindo"></div><h3>Dra. Helena Duarte</h3><p class="esp">Estética e clareamento</p><p>Faz lentes e clareamento há 14 anos. Atende adultos e adolescentes.</p></article>
+      <article class="pessoa"><div class="ft"><img src="fotos/d-rafael.webp" width="600" height="750" loading="lazy" alt="Dr. Rafael Mendes, de óculos e jaleco, braços cruzados"></div><h3>Dr. Rafael Mendes</h3><p class="esp">Ortodontia e alinhadores</p><p>Monta os planos no escaneamento 3D e acompanha cada troca de placa.</p></article>
+      <article class="pessoa"><div class="ft"><img src="fotos/d-andre.webp" width="600" height="750" loading="lazy" alt="Dr. André Lima, de pijama cirúrgico azul, sorrindo"></div><h3>Dr. André Lima</h3><p class="esp">Implantes e cirurgia</p><p>Cuida dos casos de implante do primeiro raio-x até a coroa final.</p></article>
+    </div>
+    <p class="nota">Nomes e histórias fictícios. Fotos ilustrativas.</p>
+  </div>
+</section>
+
+<section class="secao" id="consultorio" aria-labelledby="co-t" style="padding-top:0">
+  <div class="w">
+    <div class="cab"><h2 id="co-t">Por dentro</h2><p>Consultórios claros, cadeiras novas e um raio-x que sai na hora.</p></div>
+    <div class="trilho" id="trilho" tabindex="0" aria-label="Fotos do consultório">
+      <figure class="foto"><div class="ft"><img src="fotos/sala1.webp" width="1200" height="900" loading="lazy" alt="Consultório branco com cadeira azul e janela grande"></div><figcaption>Sala 1, com janela para a rua</figcaption></figure>
+      <figure class="foto"><div class="ft"><img src="fotos/sala2.webp" width="1200" height="900" loading="lazy" alt="Cadeira odontológica azul-clara em sala iluminada"></div><figcaption>Sala 2, para tratamentos longos</figcaption></figure>
+      <figure class="foto"><div class="ft"><img src="fotos/sala3.webp" width="1200" height="900" loading="lazy" alt="Dentista analisando um raio-x na tela de luz"></div><figcaption>Raio-x panorâmico no mesmo dia</figcaption></figure>
+      <figure class="foto"><div class="ft"><img src="fotos/sala4.webp" width="1200" height="900" loading="lazy" alt="Consultório com parede de pedra e vista para o jardim"></div><figcaption>Sala de cirurgia, com vista para o jardim</figcaption></figure>
+    </div>
+    <div class="ctl"><output id="cont">01/04</output><span class="barra"><i id="cbar"></i></span><button type="button" id="ant" aria-label="Foto anterior">←</button><button type="button" id="prox" aria-label="Próxima foto">→</button></div>
+  </div>
+</section>
+
+<section class="secao agenda" id="agenda" aria-labelledby="ag-t">
+  <div class="w">
+    <h2 id="ag-t">Marque a avaliação</h2>
+    <p class="frase">Quero avaliar <select id="s-trat" aria-label="Tratamento"></select> no período da <select id="s-per" aria-label="Período"><option>manhã</option><option>tarde</option><option>noite</option></select>.</p>
+    <div class="dias" id="dias" role="group" aria-label="Dia"></div>
+    <div class="ag-grade">
+      <div>
+        <div class="campo"><label for="nome-c">Seu nome</label><input id="nome-c" autocomplete="given-name" placeholder="Como a gente te chama"></div>
+        <div class="acoes"><button class="bt" type="button" id="enviar">Enviar pelo WhatsApp</button></div>
+        <p class="resp" id="resp" role="status"></p>
+      </div>
+      <p class="zap" id="zap"></p>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="onde" aria-labelledby="on-t">
+  <div class="w onde">
+    <div>
+      <h2 id="on-t">Convênios</h2>
+      <div class="conv"><span>Vida Odonto</span><span>Sorriso+</span><span>Dental Bem</span><span>Particular em até 12x</span></div>
+      <p class="nota">Convênios fictícios.</p>
+    </div>
+    <div>
+      <p class="end">Av. das Acácias, 410<br>sala 302</p>
+      <table><tbody id="horas"></tbody></table>
+      <p class="nota">Endereço e horários fictícios. Estacionamento no prédio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao fim" aria-labelledby="fim-t">
+  <div class="w">
+    <h2 id="fim-t">Quer um site assim para a sua clínica?</h2>
+    <p>Tratamentos com preço, equipe com rosto e o pedido de avaliação chegando pronto no WhatsApp da recepção.</p>
+    <div class="acoes">
+      <a class="bt branco" href="/#contato" target="_top">Quero um site assim</a>
+      <a class="bt linha" href="/" target="_top">Ver outros modelos</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="w"><span>Site modelo feito por Tiago Duarte. Clínica, dentistas, preços e endereço fictícios. Fotos: Unsplash.</span><a href="/" target="_top">Ver o portfólio →</a></div>
+</footer>
+
+<script>
+{
+// Tratamentos fictícios
+const T=[
+  {id:'clareamento',n:'Clareamento',f:'clareamento',d:'Até 4 tons mais claro, com moldeira feita para a sua boca e gel em casa, acompanhado por nós.',dur:'3 semanas',ses:'2 consultas',v:'R$ 890'},
+  {id:'alinhadores',n:'Alinhadores',f:'alinhadores',d:'Placas transparentes trocadas a cada duas semanas. Quase ninguém percebe que você está usando.',dur:'6 a 18 meses',ses:'1 consulta por mês',v:'R$ 6.900'},
+  {id:'implantes',n:'Implantes',f:'implantes',d:'Pino de titânio e coroa de porcelana no lugar do dente perdido. Mastiga como dente de verdade.',dur:'3 a 6 meses',ses:'4 a 6 consultas',v:'R$ 3.200'},
+  {id:'prevencao',n:'Limpeza',f:'prevencao',d:'Limpeza completa, polimento e conversa sobre o que observar até a próxima visita.',dur:'50 minutos',ses:'1 consulta a cada 6 meses',v:'R$ 220'}
+];
+const $=s=>document.querySelector(s);
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let aba=0;
+
+// abas com pílula
+const abas=$('#abas'),pil=$('#pilula'),box=$('#trat');
+abas.insertAdjacentHTML('beforeend',T.map((t,i)=>`<button type="button" role="tab" id="t-${t.id}" aria-selected="${i===0}">${t.n}</button>`).join(''));
+const bts=[...abas.querySelectorAll('button')];
+const moverPil=()=>{const b=bts[aba];pil.style.width=b.offsetWidth+'px';pil.style.transform=`translateX(${b.offsetLeft}px)`};
+function mostrar(i,dir){
+  aba=i;bts.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});moverPil();
+  const t=T[i];box.setAttribute('aria-labelledby','t-'+t.id);
+  box.className='trat';
+  box.innerHTML=`<div class="ft"><img src="fotos/${t.f}.webp" width="900" height="1000" alt="${t.n}"></div>
+    <div><h3>${t.n}</h3><p class="desc">${t.d}</p>
+    <dl class="ficha"><div><dt>Quanto tempo</dt><dd>${t.dur}</dd></div><div><dt>Consultas</dt><dd>${t.ses}</dd></div><div class="vlr"><dt>A partir de</dt><dd class="preco">${t.v}</dd></div></dl>
+    <div class="acoes"><button type="button" class="bt" data-quero="${t.id}">Quero avaliar ${t.n.toLowerCase()}</button></div></div>`;
+  if(dir&&!reduz){void box.offsetWidth;box.classList.add(dir>0?'entra-d':'entra-e')}
+  const r=bts[i].getBoundingClientRect(),ra=abas.getBoundingClientRect();
+  if(r.left<ra.left||r.right>ra.right)abas.scrollTo({left:bts[i].offsetLeft-ra.width/2+r.width/2,behavior:reduz?'auto':'smooth'});
+}
+abas.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=bts.indexOf(b);if(i===aba)return;mostrar(i,i>aba?1:-1);
+  const c=$('#tratamentos .cab').getBoundingClientRect();if(c.bottom<0)scrollBy({top:c.bottom-20})});
+abas.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const i=(aba+(e.key==='ArrowRight'?1:-1)+T.length)%T.length;mostrar(i,e.key==='ArrowRight'?1:-1);bts[i].focus()});
+addEventListener('resize',moverPil);if(document.fonts)document.fonts.ready.then(moverPil);
+box.addEventListener('click',e=>{const b=e.target.closest('[data-quero]');if(!b)return;$('#s-trat').value=b.dataset.quero;zap();$('#agenda').scrollIntoView({behavior:reduz?'auto':'smooth'})});
+
+// galeria com contador
+const tr=$('#trilho'),fts=[...tr.children];
+const atual=()=>{let m=0,d=1e9;fts.forEach((f,i)=>{const x=Math.abs(f.getBoundingClientRect().left-tr.getBoundingClientRect().left);if(x<d){d=x;m=i}});return m};
+const cont=()=>{const i=atual();$('#cont').textContent=String(i+1).padStart(2,'0')+'/'+String(fts.length).padStart(2,'0');$('#cbar').style.transform=`scaleX(${(i+1)/fts.length})`};
+let ct=0;tr.addEventListener('scroll',()=>{cancelAnimationFrame(ct);ct=requestAnimationFrame(cont)},{passive:true});
+const ir=d=>{const i=Math.max(0,Math.min(fts.length-1,atual()+d));tr.scrollTo({left:fts[i].offsetLeft-tr.offsetLeft-parseFloat(getComputedStyle(tr).paddingLeft),behavior:reduz?'auto':'smooth'})};
+$('#ant').onclick=()=>ir(-1);$('#prox').onclick=()=>ir(1);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ir(1)}if(e.key==='ArrowLeft'){e.preventDefault();ir(-1)}});
+cont();
+
+// agenda: próximos dias de verdade (domingo fechado)
+const sem=['dom','seg','ter','qua','qui','sex','sáb'],mes=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+$('#s-trat').innerHTML=T.map(t=>`<option value="${t.id}">${t.n.toLowerCase()}</option>`).join('')+'<option value="outro">outra coisa</option>';
+const hoje=new Date();let dia=null;const ds=[];
+for(let k=1;ds.length<8;k++){const d=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+k);ds.push(d)}
+$('#dias').innerHTML=ds.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="false" ${d.getDay()===0?'disabled aria-label="Domingo, fechado"':''}>${sem[d.getDay()]}<b>${d.getDate()}</b>${mes[d.getMonth()]}</button>`).join('');
+$('#dias').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;dia=ds[+b.dataset.i];$('#dias').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));zap()});
+const primeiro=$('#dias button:not(:disabled)');primeiro.setAttribute('aria-pressed','true');dia=ds[+primeiro.dataset.i];
+function zap(){
+  const t=$('#s-trat'),nm=$('#nome-c').value.trim()||'[seu nome]';
+  const tx=t.options[t.selectedIndex].text,dt=`${sem[dia.getDay()]}, ${dia.getDate()} de ${mes[dia.getMonth()]}`;
+  $('#zap').textContent=`Olá, Marfim! Sou ${nm}.\nQuero marcar uma avaliação de ${tx}.\nDia: ${dt}, de ${$('#s-per').value}.\nPode me dizer os horários livres?`;
+  $('#resp').textContent='';
+}
+['#s-trat','#s-per'].forEach(s=>$(s).addEventListener('change',zap));$('#nome-c').addEventListener('input',zap);
+$('#enviar').onclick=()=>{$('#resp').textContent='Num site de verdade, este botão abre o WhatsApp da recepção com essa mensagem pronta. Aqui é só um modelo.'};
+
+// horário com "hoje" marcado
+const H=[['Segunda a sexta','8h às 20h',[1,2,3,4,5]],['Sábado','8h às 13h',[6]],['Domingo','fechado',[0]]];
+$('#horas').innerHTML=H.map(h=>`<tr class="${h[2].includes(hoje.getDay())?'hoje':''}"><td>${h[0]}${h[2].includes(hoje.getDay())?' · hoje':''}</td><td>${h[1]}</td></tr>`).join('');
+
+// topo claro depois da entrada
+const ent=$('#inicio');let tk=false;
+const rolar=()=>{tk=false;$('#topo').classList.toggle('claro',scrollY>ent.offsetHeight-70)};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(rolar)}},{passive:true});
+
+mostrar(0);zap();rolar();
+requestAnimationFrame(()=>document.body.classList.add('pronto'));
+}
+</script>
+</body>
+</html>
