@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komé · site modelo</title>
+<meta name="claude:search" content="Site modelo de restaurante japonês de delivery, fictício. Abre com uma foto escura em tela cheia de um niguiri de salmão nos hashis e o nome gigante; depois vem o cardápio com fotos grandes por categoria, pedido montado e enviado pelo WhatsApp. Títulos em serifa japonesa, fundo cor de arroz.">
+<meta name="description" content="Site modelo de restaurante feito por Tiago Duarte. O Komé é fictício: sushi cortado na hora, cardápio com fotos e pedido direto pelo WhatsApp.">
+<meta property="og:title" content="Komé · site modelo">
+<meta property="og:description" content="Sushi cortado na hora. Cardápio com fotos e pedido direto pelo WhatsApp. Site modelo de restaurante.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%23EC5F3B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2717%27 text-anchor=%27middle%27 fill=%27%23FFFDF8%27 font-family=%27serif%27 font-weight=%27700%27%3E%E7%B1%B3%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#080D0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Komé: site modelo de restaurante (fictício), Versão 2 do restaurante (refeita em 11/12).
+   VOZ: balcão de sushi de bairro, direto; fala como quem atende no WhatsApp.
+   IDEIA: o corte. A entrada é um niguiri só, no escuro, e a câmera chega perto ao rolar; depois a vitrine.
+   IMAGEM: fotos grandes de cada prato, no escuro do estúdio, sobre a página cor de arroz.
+   COR E TIPO: noite #080D0E (entrada), arroz #F7F3EA, tinta #1A1714, salmão #EC5F3B (só ação).
+   Shippori Mincho B1 nos títulos, Zen Kaku Gothic New no texto.
+   LAYOUT: celular primeiro; abas do cardápio presas no topo, com pílula que desliza. */
+:root{
+  color-scheme:light;
+  --noite:#080D0E;--arroz:#F7F3EA;--papel:#FFFDF8;--tinta:#1A1714;--cinza:#554D46;--linha:#E4DCCD;
+  --salmao:#EC5F3B;--salmao-esc:#B8401F;
+  --t-tit:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --t-txt:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
+  --g:max(4.5vw,16px);--topo:56px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--arroz);color:var(--tinta);font:400 16px/1.55 var(--t-txt);overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--t-tit);font-weight:800;margin:0;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(40px,10vw,76px);letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--salmao);outline-offset:3px;border-radius:6px}
+.w{max-width:1240px;margin:0 auto;padding-inline:var(--g)}
+.preco{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.modelo{margin:0;display:flex;justify-content:space-between;gap:12px;padding:0 var(--g);background:#000;color:#CFC7BA;font-size:13px;position:relative;z-index:31}
+.modelo span,.modelo a{display:inline-flex;align-items:center;min-height:36px}
+.modelo a{color:var(--papel);text-decoration:none;font-weight:500}
+
+/* topo: transparente sobre a entrada, cor de arroz depois */
+.topo{position:sticky;top:0;z-index:30;height:var(--topo);display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);margin-bottom:calc(var(--topo)*-1);color:var(--papel);transition:background .35s,color .35s,box-shadow .35s}
+.topo.claro{background:color-mix(in srgb,var(--arroz) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--tinta);box-shadow:0 1px 0 var(--linha)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 var(--t-tit);min-height:44px;opacity:0;transition:opacity .35s}
+.topo.claro .marca{opacity:1}
+.selo{width:30px;height:30px;border-radius:50%;background:var(--salmao);color:var(--papel);display:grid;place-items:center;font:800 16px/1 var(--t-tit)}
+.bt{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--tinta);color:var(--papel);font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s var(--ease),background .2s,color .2s}
+.bt:active{transform:scale(.97)}
+.bt.sal{background:var(--salmao);color:var(--tinta)}
+.bt.sal:hover{background:#F0714F}
+.bt.linha{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.bt.p{min-height:44px;padding:0 16px;font-size:15px}
+.topo .bt{background:rgba(255,253,248,.12);color:var(--papel);box-shadow:inset 0 0 0 1.5px rgba(255,253,248,.5)}
+.topo.claro .bt{background:var(--tinta);box-shadow:none}
+.bt .n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--salmao);color:var(--tinta);font-size:13px;display:inline-grid;place-items:center}
+.bt .n:empty,.bt .tt:empty{display:none}
+.bt .tt{font-weight:500;font-size:14px;margin-left:-2px}
+.topo .bt.cheio,.topo.claro .bt.cheio{background:var(--salmao);color:var(--tinta);box-shadow:none}
+.topo .bt.cheio .n{background:var(--tinta);color:var(--papel)}
+.pulo{animation:pulo .45s var(--ease)}
+@keyframes pulo{40%{transform:scale(1.12)}}
+
+/* entrada: um niguiri no escuro; ao rolar, a câmera chega perto */
+.entrada{position:relative;height:calc(100svh - 36px);min-height:600px;max-height:1000px;background:var(--noite);color:var(--papel);overflow:hidden}
+.entrada .ft{position:absolute;inset:0;will-change:transform}
+.entrada .ft img{width:100%;height:100%;object-fit:cover;object-position:60% 62%}
+.ent-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--topo) + 4px) var(--g) clamp(22px,5vw,48px)}
+.nome{font-size:clamp(100px,31.5vw,300px);line-height:.8;letter-spacing:-.055em;margin-left:-.04em;padding-top:.08em;will-change:transform}
+.nome span{display:inline-block;opacity:0;transform:translateY(.25em);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.pronto .nome span{opacity:1;transform:none}
+.ent-pe .lead{font-size:clamp(19px,4.8vw,24px);line-height:1.38;max-width:24ch}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.estado{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px;font-size:15px;color:#B9B2A7}
+.estado b{color:var(--papel);font-weight:500}
+.estado .ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4CC273;margin-right:8px;vertical-align:1px}
+
+/* cardápio */
+.secao{padding:clamp(56px,9vw,120px) 0}
+.cab p{margin-top:12px;color:var(--cinza);max-width:42ch;font-size:17px}
+.abas-wrap{position:sticky;top:var(--topo);z-index:20;background:var(--arroz);margin-top:24px;padding:10px 0;border-bottom:1px solid var(--linha)}
+.abas{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:0 calc(var(--g)*-1);padding-inline:var(--g)}
+.abas::-webkit-scrollbar{display:none}
+.abas button{position:relative;z-index:1;flex:none;min-height:44px;padding:0 18px;border:0;background:none;border-radius:999px;font-weight:700;font-size:15px;color:var(--cinza);transition:color .3s}
+.abas button[aria-selected=true]{color:var(--papel)}
+.pilula{position:absolute;top:4px;left:0;height:44px;border-radius:999px;background:var(--tinta);transition:transform .45s var(--ease),width .45s var(--ease)}
+.painel{padding-top:22px}
+.painel.entra-d{animation:da-direita .45s var(--ease)}
+.painel.entra-e{animation:da-esquerda .45s var(--ease)}
+@keyframes da-direita{from{opacity:0;transform:translateX(28px)}}
+@keyframes da-esquerda{from{opacity:0;transform:translateX(-28px)}}
+.grade{display:grid;gap:0}
+.destaque{display:block;margin-bottom:12px}
+.destaque .ft{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#1d1d1d}
+.destaque .ft img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.destaque:hover .ft img{transform:scale(1.03)}
+.destaque .txt{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:end;padding:16px 0 18px;border-bottom:1px solid var(--linha)}
+.destaque h3{font-size:clamp(28px,7vw,40px)}
+.destaque p{grid-column:1;color:var(--cinza);font-size:15px}
+.destaque .lado{grid-row:1 / span 2;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.destaque .preco{font-weight:700;font-size:20px}
+.item{display:grid;grid-template-columns:116px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--linha);align-items:center}
+.item .ft{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#1d1d1d}
+.item .ft img{width:100%;height:100%;object-fit:cover}
+.item h3{font:700 18px/1.25 var(--t-txt)}
+.item p{font-size:14px;color:var(--cinza);margin-top:3px}
+.item .pe{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.item .preco{font-weight:700;font-size:17px}
+.add{min-width:44px;height:44px;border-radius:999px;border:0;background:var(--tinta);color:var(--papel);font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;transition:background .2s}
+.add:hover{background:#000}
+.passo{display:flex;align-items:center;border-radius:999px;background:var(--tinta);color:var(--papel)}
+.passo button{width:44px;height:44px;border:0;background:none;border-radius:50%;font-size:20px;line-height:1;color:inherit}
+.passo output{min-width:18px;text-align:center;font-weight:700}
+.nota{font-size:13px;color:var(--cinza);margin-top:18px}
+
+/* direto */
+.direto{background:var(--noite);color:var(--arroz)}
+.direto .w{display:grid;gap:28px}
+.direto h2{font-size:clamp(40px,10.5vw,92px);color:var(--papel)}
+.direto p{color:#CFC6B8;font-size:18px;max-width:40ch}
+.direto .foto{border-radius:14px;overflow:hidden;aspect-ratio:14/9}
+.direto .foto img{width:100%;height:100%;object-fit:cover}
+.fatos{display:grid;margin-top:8px}
+.fatos div{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #2A3132;font-size:16px}
+.fatos div b{color:var(--papel);text-align:right;font-weight:500}
+
+/* entrega */
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:16px}
+th{text-align:left;font-weight:500;color:var(--cinza);font-size:14px;padding:0 0 10px}
+td{padding:14px 0;border-top:1px solid var(--linha)}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap;padding-left:12px}
+.ent2{display:grid;gap:36px}
+.balcao{background:var(--papel);border-radius:14px;padding:22px;box-shadow:inset 0 0 0 1.5px var(--linha)}
+.balcao h3{font-size:28px}
+.balcao p{margin-top:8px;color:var(--cinza)}
+.balcao .end{color:var(--tinta);font-weight:700;margin-top:14px}
+.mapa{margin-top:16px;border-radius:10px;aspect-ratio:16/9;background:#EFE8DA;position:relative;overflow:hidden}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+
+.fim{border-top:1px solid var(--linha)}
+.fim h2{max-width:14ch}
+.fim p{margin-top:14px;color:var(--cinza);max-width:44ch;font-size:17px}
+.fim .acoes{margin-top:26px}
+.rodape{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:13px;color:var(--cinza);border-top:1px solid var(--linha)}
+.rodape .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+.rodape a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
+
+
+dialog{border:0;padding:0;margin:auto 0 0;inset-inline:0;width:100%;max-width:100vw;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;max-height:92dvh;border-radius:22px 22px 0 0;background:var(--arroz);color:var(--tinta)}
+dialog::backdrop{background:rgba(8,13,14,.55)}
+dialog[open]{animation:sobe .45s var(--ease)}
+@keyframes sobe{from{transform:translateY(40%);opacity:.4}}
+.ped{padding:18px var(--g) calc(22px + env(safe-area-inset-bottom));display:grid;gap:18px}
+.ped-cab{display:flex;justify-content:space-between;align-items:center}
+.ped-cab h2{font-size:34px}
+.fechar{width:44px;height:44px;border-radius:50%;border:0;background:var(--papel);font-size:22px}
+.itens{list-style:none;margin:0;padding:0}
+.itens li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--linha);font-size:15px}
+.itens li:last-child{border:0}
+.itens .x{border:0;background:none;color:var(--salmao-esc);font-size:14px;min-height:32px;padding:0 0 0 8px}
+.modo{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--papel);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.modo button{position:relative;z-index:1;min-height:44px;border:0;background:none;border-radius:999px;font-weight:700;transition:color .3s}
+.modo button[aria-selected=true]{color:var(--papel)}
+.modo .pil{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--tinta);transition:transform .4s var(--ease)}
+.modo.dir .pil{transform:translateX(100%)}
+.campo label,.campo legend{display:block;font-size:14px;font-weight:500;margin-bottom:6px;padding:0}
+.campo select,.campo input{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--linha);background:var(--papel);padding:0 14px;font:16px var(--t-txt);color:var(--tinta)}
+.campo select:focus,.campo input:focus{outline:none;border-color:var(--tinta)}
+fieldset{border:0;margin:0;padding:0}
+.paga{display:flex;gap:8px;flex-wrap:wrap}
+.paga label{flex:1;min-width:90px;position:relative}
+.paga input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.paga span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1.5px solid var(--linha);background:var(--papel);font-size:15px;font-weight:500}
+.paga input:checked+span{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
+.paga input:focus-visible+span{outline:3px solid var(--salmao);outline-offset:2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font:800 26px/1 var(--t-tit)}
+.zap{overflow-wrap:anywhere;background:#E7F4DD;border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:15px;white-space:pre-line;color:#1E2A18}
+.zap::before{content:"Mensagem que vai para a cozinha";display:block;font-size:12px;color:#4C6B3C;margin-bottom:6px;font-weight:700}
+.resp{font-size:14px;color:var(--cinza);min-height:20px}
+
+@media (min-width:760px){
+  .entrada{max-height:none}
+  .entrada .ft img{object-position:center}
+  .nome{font-size:clamp(150px,19vw,320px)}
+  .ent-pe{max-width:520px}
+  .grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .destaque{grid-column:1 / span 2;grid-row:span 2;margin:0}
+  .item{grid-template-columns:1fr;align-items:start;padding:0;border:0}
+  .item .ft{aspect-ratio:4/3}
+  .item h3{font:800 24px/1.1 var(--t-tit);margin-top:4px}
+  .direto .w{grid-template-columns:1fr 1fr;align-items:center;gap:56px}
+  .ent2{grid-template-columns:1.2fr 1fr;align-items:start;gap:56px}
+  .abas{margin:0;padding-inline:4px}
+  dialog{margin:auto;max-width:520px;border-radius:22px;max-height:90dvh}
+}
+@media (max-width:380px){
+  .item{grid-template-columns:96px 1fr;gap:12px}
+  .item h3{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .nome span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<p class="modelo"><span>Site modelo · restaurante fictício</span><a href="/" target="_top">← Portfólio</a></p>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Komé, início"><span class="selo" aria-hidden="true">米</span>Komé</a>
+  <button class="bt p" id="abrir-topo" type="button" aria-haspopup="dialog">Pedido <span class="n" id="n-topo"></span><span class="tt preco" id="t-topo"></span></button>
+</header>
+
+<main>
+<section class="entrada" id="inicio" aria-labelledby="nome">
+  <div class="ft" id="ent-ft">
+    <picture>
+      <source media="(min-width:760px)" srcset="fotos/hero-pc.webp">
+      <img src="fotos/hero.webp" width="900" height="1500" alt="Niguiri de salmão preso nos hashis, sobre fundo escuro">
+    </picture>
+  </div>
+  <div class="ent-in">
+    <h1 class="nome" id="nome"><span>Komé</span></h1>
+    <div class="ent-pe">
+      <p class="lead">Sushi cortado na hora do pedido. Peça direto com a casa, sem taxa de aplicativo.</p>
+      <div class="acoes">
+        <a class="bt sal" href="#cardapio">Ver o cardápio</a>
+        <button class="bt linha" type="button" id="abrir-ent">Meu pedido</button>
+      </div>
+      <p class="estado"><span class="ok" id="aberto">Aberto hoje até 23h30</span><span>Entrega <b>40 a 55 min</b></span><span>Retirada <b>20 min</b></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="cardapio" aria-labelledby="cd-t">
+  <div class="w">
+    <div class="cab">
+      <h2 id="cd-t">O cardápio</h2>
+      <p>Toque no + para pôr no pedido. No fim, a mensagem sai pronta para o nosso WhatsApp.</p>
+    </div>
+    <div class="abas-wrap">
+      <div class="abas" id="abas" role="tablist" aria-label="Categorias do cardápio"><span class="pilula" id="pilula" aria-hidden="true"></span></div>
+    </div>
+    <div class="painel" id="painel" role="tabpanel"></div>
+    <p class="nota">Pratos, porções e preços fictícios: este é um site modelo.</p>
+  </div>
+</section>
+
+<section class="secao direto" aria-labelledby="dt-t">
+  <div class="w">
+    <div>
+      <h2 id="dt-t">Pedindo aqui, você paga o preço do balcão.</h2>
+      <p style="margin-top:18px">Sem aplicativo no meio. O pedido cai no WhatsApp da cozinha, a gente confirma o tempo de entrega e manda a chave do Pix.</p>
+      <div class="fatos">
+        <div><span>Pix, cartão na entrega ou dinheiro</span><b>sem taxa extra</b></div>
+        <div><span>Embalagem que segura o shoyu</span><b>tampa com trava</b></div>
+        <div><span>Hashi, gengibre e wasabi</span><b>vão junto</b></div>
+      </div>
+    </div>
+    <div class="foto"><img src="fotos/mesa.webp" width="1400" height="900" loading="lazy" alt="Barca com sashimi de salmão, niguiris e hossomakis"></div>
+  </div>
+</section>
+
+<section class="secao" id="entrega" aria-labelledby="en-t">
+  <div class="w ent2">
+    <div>
+      <h2 id="en-t">Onde a gente entrega</h2>
+      <table>
+        <thead><tr><th>Bairro</th><th>Taxa</th><th>Tempo</th></tr></thead>
+        <tbody id="bairros"></tbody>
+      </table>
+      <p style="font-size:13px;color:var(--cinza);margin-top:10px">Bairros e taxas fictícios.</p>
+    </div>
+    <div class="balcao">
+      <h3>Ou busque no balcão</h3>
+      <p>Pronto em 20 minutos, sem taxa. Avise que chegou e a gente leva até o carro.</p>
+      <p class="end">Rua das Palmeiras, 88 · Centro</p>
+      <p style="margin-top:2px">Terça a domingo, das 18h às 23h30 (endereço fictício)</p>
+      <div class="mapa" aria-hidden="true">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+          <path d="M-10 120 L330 92" stroke="#fff" stroke-width="14"/><path d="M120 -10 L150 200" stroke="#fff" stroke-width="10"/>
+          <path d="M230 -10 L250 200" stroke="#fff" stroke-width="8"/><path d="M-10 40 L330 30" stroke="#fff" stroke-width="7"/>
+          <rect x="168" y="44" width="48" height="36" rx="3" fill="#E3D8C4"/><rect x="20" y="132" width="80" height="40" rx="3" fill="#D9E3C8"/>
+          <circle cx="190" cy="104" r="16" fill="#EC5F3B" opacity=".2"/><circle cx="190" cy="104" r="7" fill="#EC5F3B"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao fim" aria-labelledby="fim-t">
+  <div class="w">
+    <h2 id="fim-t">Quer um site assim para o seu restaurante?</h2>
+    <p>Cardápio com foto, pedido montado e a mensagem pronta no seu WhatsApp. Sem pagar comissão para aplicativo.</p>
+    <div class="acoes">
+      <a class="bt" href="/#contato" target="_top">Quero um site assim</a>
+      <a class="bt linha" href="/" target="_top">Ver outros modelos</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="w"><span>Site modelo feito por Tiago Duarte. Restaurante, pratos, preços e endereço fictícios. Fotos: Unsplash.</span><a href="/" target="_top">Ver o portfólio →</a></div>
+</footer>
+
+<dialog id="ped" aria-labelledby="ped-t">
+  <form class="ped" id="ped-form" method="dialog">
+    <div class="ped-cab"><h2 id="ped-t">Seu pedido</h2><button class="fechar" type="button" id="fechar" aria-label="Fechar">×</button></div>
+    <ul class="itens" id="itens"></ul>
+    <div class="modo" id="modo" role="tablist" aria-label="Como receber">
+      <span class="pil" aria-hidden="true"></span>
+      <button type="button" role="tab" aria-selected="true" id="m-ent">Entrega</button>
+      <button type="button" role="tab" aria-selected="false" id="m-ret">Retirada</button>
+    </div>
+    <div class="campo" id="c-bairro"><label for="bairro">Bairro</label><select id="bairro"></select></div>
+    <div class="campo"><label for="nome-c">Seu nome</label><input id="nome-c" autocomplete="given-name" placeholder="Como a gente te chama"></div>
+    <fieldset class="campo"><legend>Pagamento</legend>
+      <div class="paga">
+        <label><input type="radio" name="pg" value="Pix" checked><span>Pix</span></label>
+        <label><input type="radio" name="pg" value="Cartão na entrega"><span>Cartão</span></label>
+        <label><input type="radio" name="pg" value="Dinheiro"><span>Dinheiro</span></label>
+      </div>
+    </fieldset>
+    <div class="total"><span>Total</span><span class="preco" id="p-total">R$ 0,00</span></div>
+    <p class="zap" id="zap"></p>
+    <button class="bt sal" type="submit" id="enviar">Enviar pelo WhatsApp</button>
+    <p class="resp" id="resp" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+{
+// Cardápio fictício: categoria → pratos (o primeiro é o destaque)
+const C=[
+  {id:'combinados',n:'Combinados',l:[
+    {f:'c-barca',n:'Barca da casa',d:'62 peças: sashimi de salmão, niguiris, uramakis, hot e pepino. Serve 3 a 4 pessoas.',v:219},
+    {f:'c-barco',n:'Barco 40',d:'40 uramakis e hossomakis variados',v:149},
+    {f:'c-casa',n:'Combinado do chef',d:'30 peças, a escolha do dia',v:129},
+    {f:'c-tabua',n:'Tábua de niguiris',d:'16 niguiris de salmão, atum, peixe branco e camarão',v:98},
+    {f:'c-niguiris',n:'Omakase para um',d:'8 niguiris montados no balcão',v:79}]},
+  {id:'uramakis',n:'Uramakis',l:[
+    {f:'u-dragao',n:'Dragão',d:'Camarão empanado e abacate por dentro, enguia e molho tarê por cima. 8 peças.',v:46},
+    {f:'u-fila',n:'Filadélfia',d:'Salmão, cream cheese e cebolinha. 8 peças',v:34},
+    {f:'u-joe',n:'Joe maçaricado',d:'Salmão maçaricado, molho da casa. 4 peças',v:29},
+    {f:'u-hot',n:'Hot roll',d:'Empanado, salmão e cream cheese. 10 peças',v:32},
+    {f:'u-atum',n:'Atum picante',d:'Atum, pepino e broto. 8 peças',v:42},
+    {f:'u-ovas',n:'Com ovas',d:'Salmão e pepino, ovas por cima. 8 peças',v:38}]},
+  {id:'niguiris',n:'Niguiris e sashimi',l:[
+    {f:'n-sashimi',n:'Sashimi do dia',d:'Cortes de salmão, atum e peixe branco, com nabo e pepino. 18 fatias.',v:72},
+    {f:'n-salmao',n:'Niguiri de salmão',d:'Fatia grossa sobre o arroz. 4 peças',v:28},
+    {f:'n-mix',n:'Salmão com gergelim',d:'Niguiris maçaricados e uramaki. 6 peças',v:36},
+    {f:'n-hosso',n:'Hossomaki de salmão',d:'Alga por fora, salmão no meio. 8 peças',v:24},
+    {f:'n-maki',n:'Hossomaki de pepino',d:'Leve, para acompanhar. 10 peças',v:19}]},
+  {id:'quentes',n:'Quentes',l:[
+    {f:'q-lamen',n:'Lámen da casa',d:'Caldo de porco de 12 horas, chashu, ovo marinado e cebolinha.',v:44},
+    {f:'q-shoyu',n:'Lámen shoyu',d:'Caldo leve de frango e shoyu, ovo e nori',v:39},
+    {f:'q-katsu',n:'Katsu de porco',d:'Lombo no panko, arroz e molho tonkatsu',v:39},
+    {f:'q-yakisoba',n:'Yakisoba',d:'Macarrão na chapa com legumes e carne',v:36},
+    {f:'q-hotboard',n:'Hot da tábua',d:'Hot roll e uramaki empanado. 16 peças',v:49}]}
+];
+const B=[['Centro',5,'40 min'],['Vila Nova',7,'45 min'],['Jardim das Flores',8,'50 min'],['Bela Vista',9,'50 min'],['Parque das Águas',12,'55 min']];
+const $=s=>document.querySelector(s);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prato={};C.forEach(c=>c.l.forEach(p=>prato[p.f]=p));
+let carrinho={};let modo='ent';let aba=0;
+try{const s=JSON.parse(localStorage.getItem('kome:pedido2')||'null');if(s)for(const k in s)if(prato[k])carrinho[k]=s[k]}catch(e){}
+const salvar=()=>{try{localStorage.setItem('kome:pedido2',JSON.stringify(carrinho))}catch(e){}};
+
+// abas com pílula
+const abas=$('#abas'),pil=$('#pilula'),painel=$('#painel');
+abas.insertAdjacentHTML('beforeend',C.map((c,i)=>`<button type="button" role="tab" id="t-${c.id}" aria-selected="${i===0}">${c.n}</button>`).join(''));
+const bts=[...abas.querySelectorAll('button')];
+function moverPilula(){const b=bts[aba];pil.style.width=b.offsetWidth+'px';pil.style.transform=`translateX(${b.offsetLeft}px)`}
+const ctl=f=>{const q=carrinho[f]||0;return q?`<div class="passo"><button type="button" class="menos" data-f="${f}" aria-label="Tirar um ${prato[f].n}">−</button><output>${q}</output><button type="button" class="mais" data-f="${f}" aria-label="Mais um ${prato[f].n}">+</button></div>`:`<button type="button" class="add mais" data-f="${f}" aria-label="Pôr ${prato[f].n} no pedido">+</button>`};
+function mostrar(i,dir){
+  aba=i;bts.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});moverPilula();
+  const l=C[i].l,d=l[0];
+  painel.setAttribute('aria-labelledby','t-'+C[i].id);
+  painel.innerHTML=`<div class="grade">
+    <article class="destaque"><div class="ft"><img src="fotos/${d.f}.webp" alt="${d.n}" width="800" height="600"></div>
+      <div class="txt"><h3>${d.n}</h3><p>${d.d}</p><div class="lado"><span class="preco">${brl(d.v)}</span><span class="ctl" data-f="${d.f}">${ctl(d.f)}</span></div></div></article>
+    ${l.slice(1).map(p=>`<article class="item"><div class="ft"><img src="fotos/${p.f}.webp" alt="${p.n}" loading="lazy" width="800" height="600"></div>
+      <div><h3>${p.n}</h3><p>${p.d}</p><div class="pe"><span class="preco">${brl(p.v)}</span><span class="ctl" data-f="${p.f}">${ctl(p.f)}</span></div></div></article>`).join('')}</div>`;
+  if(dir&&!reduz){painel.classList.remove('entra-d','entra-e');void painel.offsetWidth;painel.classList.add(dir>0?'entra-d':'entra-e')}
+  const r=bts[i].getBoundingClientRect(),ra=abas.getBoundingClientRect();
+  if(r.left<ra.left||r.right>ra.right)abas.scrollTo({left:bts[i].offsetLeft-ra.width/2+r.width/2,behavior:reduz?'auto':'smooth'});
+}
+abas.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=bts.indexOf(b);if(i===aba)return;mostrar(i,i>aba?1:-1);
+  const cab=$('#cardapio .cab').getBoundingClientRect();if(cab.bottom<0)scrollBy({top:cab.bottom-20,behavior:'auto'})});
+abas.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const i=(aba+(e.key==='ArrowRight'?1:-1)+C.length)%C.length;mostrar(i,e.key==='ArrowRight'?1:-1);bts[i].focus()});
+addEventListener('resize',moverPilula);
+if(document.fonts)document.fonts.ready.then(moverPilula);
+
+painel.addEventListener('click',e=>{
+  const b=e.target.closest('.mais,.menos');if(!b)return;const f=b.dataset.f,mais=b.classList.contains('mais');
+  carrinho[f]=(carrinho[f]||0)+(mais?1:-1);if(carrinho[f]<=0)delete carrinho[f];
+  const c=painel.querySelector(`.ctl[data-f="${f}"]`);c.innerHTML=ctl(f);
+  const nb=c.querySelector(carrinho[f]?(mais?'.mais':'.menos'):'.add');if(nb)nb.focus();
+  atualizar(mais);
+});
+
+$('#bairros').innerHTML=B.map(b=>`<tr><td>${b[0]}</td><td class="preco">${brl(b[1])}</td><td>${b[2]}</td></tr>`).join('');
+$('#bairro').innerHTML=B.map((b,i)=>`<option value="${i}">${b[0]} · taxa ${brl(b[1])}</option>`).join('');
+
+const nItens=()=>Object.values(carrinho).reduce((a,b)=>a+b,0);
+const subtotal=()=>Object.entries(carrinho).reduce((s,[f,q])=>s+prato[f].v*q,0);
+const taxa=()=>modo==='ent'&&nItens()?B[+$('#bairro').value][1]:0;
+function atualizar(pular){
+  const n=nItens();$('#n-topo').textContent=n||'';
+  $('#t-topo').textContent=n?brl(subtotal()):'';
+  const bt=$('#abrir-topo');bt.classList.toggle('cheio',n>0);
+  if(pular&&!reduz){bt.classList.remove('pulo');void bt.offsetWidth;bt.classList.add('pulo')}
+  salvar();
+}
+
+// entrada: a câmera chega perto do niguiri ao rolar; o topo fica claro depois da entrada
+const ent=$('#inicio'),ft=$('#ent-ft'),nome=$('#nome');
+let tick=false;
+function rolar(){
+  tick=false;const h=ent.offsetHeight,y=Math.min(scrollY,h);
+  if(!reduz){const p=y/h;ft.style.transform=`scale(${1+p*.35}) translateY(${p*4}%)`;nome.style.transform=`translateY(${-y*.25}px)`}
+  $('#topo').classList.toggle('claro',scrollY>h-70);
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(rolar)}},{passive:true});
+
+// pedido
+const dlg=$('#ped');
+function montar(){
+  const l=Object.entries(carrinho);
+  $('#itens').innerHTML=l.length?l.map(([f,q])=>`<li><span>${q}× ${prato[f].n}</span><span><span class="preco">${brl(prato[f].v*q)}</span><button type="button" class="x" data-f="${f}" aria-label="Tirar ${prato[f].n}">tirar</button></span></li>`).join(''):'<li style="color:var(--cinza)">Nada ainda. Toque no + dos pratos do cardápio.</li>';
+  const tx=taxa(),tot=subtotal()+tx;$('#p-total').textContent=brl(tot);
+  const nm=$('#nome-c').value.trim()||'[seu nome]',pg=dlg.querySelector('input[name=pg]:checked').value;
+  const onde=modo==='ent'?`Entrega no ${B[+$('#bairro').value][0]} (taxa ${brl(tx)})`:'Vou buscar no balcão';
+  $('#zap').textContent=l.length?`Oi, Komé! Sou ${nm}.\n${l.map(([f,q])=>`${q}× ${prato[f].n}`).join('\n')}\n${onde}\nPagamento: ${pg}\nTotal: ${brl(tot)}`:'Oi, Komé! Quero fazer um pedido.';
+  $('#enviar').disabled=!l.length;$('#enviar').style.opacity=l.length?1:.45;$('#resp').textContent='';
+}
+function abrir(){montar();dlg.showModal()}
+['#abrir-topo','#abrir-ent'].forEach(s=>$(s).addEventListener('click',abrir));
+$('#fechar').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#itens').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;delete carrinho[b.dataset.f];mostrar(aba);atualizar();montar()});
+const md=$('#modo');
+md.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;modo=b.id==='m-ent'?'ent':'ret';md.classList.toggle('dir',modo==='ret');md.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#c-bairro').hidden=modo==='ret';montar()});
+dlg.addEventListener('input',montar);dlg.addEventListener('change',montar);
+$('#ped-form').addEventListener('submit',e=>{e.preventDefault();$('#resp').textContent='Num site de verdade, este botão abre o WhatsApp do restaurante com essa mensagem pronta. Aqui é só um modelo.'});
+
+// aberto agora (horário fictício: terça a domingo, 18h às 23h30)
+(()=>{const d=new Date(),h=d.getHours()+d.getMinutes()/60,dia=d.getDay(),el=$('#aberto');
+  if(dia===1){el.textContent='Fechado hoje · abre amanhã às 18h';el.classList.remove('ok')}
+  else if(h<18){el.textContent='Abre hoje às 18h';el.classList.remove('ok')}
+  else if(h>=23.5){el.textContent=dia===0?'Fechado · abre terça às 18h':'Fechado · abre amanhã às 18h';el.classList.remove('ok')}})();
+
+mostrar(0);atualizar();rolar();
+requestAnimationFrame(()=>document.body.classList.add('pronto'));
+}
+</script>
+</body>
+</html>

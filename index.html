@@ -396,6 +396,12 @@ body{background-image:none}
 .v3-tipo{margin:0;font:900 clamp(48px,15vw,110px)/.86 var(--t-tit);font-variation-settings:"wdth" 55;text-transform:uppercase;color:var(--mata)}
 .v3-fic{margin:6px 0 0;font:500 11px var(--t-cmd);letter-spacing:.08em;text-transform:uppercase;color:var(--apoio)}
 .v3-fic span{color:#7B8279}
+.v3-ver{display:flex;align-items:center;gap:6px;margin-top:10px}
+.v3-ver span{font:500 11px var(--t-cmd);letter-spacing:.04em;color:#5E655C;margin-right:2px}
+.v3-ver:empty{display:none}
+.v3-ver button{all:unset;box-sizing:border-box;cursor:pointer;min-height:36px;min-width:36px;text-align:center;padding:0 10px;white-space:nowrap;border-radius:999px;border:1px solid #C9C3B5;font:500 11px var(--t-cmd);letter-spacing:.04em;color:#5E655C;transition:background .2s,color .2s,border-color .2s}
+.v3-ver button[aria-pressed=true]{background:var(--mata);border-color:var(--mata);color:#fff}
+.v3-ver button:focus-visible{outline:2px solid var(--mata);outline-offset:3px}
 .v3-palco{position:relative;height:calc(var(--v3h) + 70px);touch-action:pan-y;--v3w:min(62vw,300px);--v3h:calc(var(--v3w)*2.0667)}
 .v3-card{position:absolute;left:50%;top:6px;width:var(--v3w);height:var(--v3h);margin-left:calc(var(--v3w)/-2);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease-out,filter .5s ease-out;cursor:pointer}
 .v3-palco::after{content:"";position:absolute;left:50%;bottom:24px;width:min(70vw,360px);height:26px;margin-left:min(-35vw,-180px);border-radius:50%;background:radial-gradient(closest-side,rgba(6,20,13,.28),transparent);z-index:0}
@@ -725,7 +731,7 @@ body{background-image:none}
   <div class="w v3" data-v3>
     <ul class="md-nomes" role="list"><li><button type="button" class="mn" data-k="0" aria-pressed="true" aria-controls="md-fone"><span class="n">Restaurante</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="1" aria-pressed="false" aria-controls="md-fone"><span class="n">Clínica</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="2" aria-pressed="false" aria-controls="md-fone"><span class="n">Loja</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="3" aria-pressed="false" aria-controls="md-fone"><span class="n">Tatuagem</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="4" aria-pressed="false" aria-controls="md-fone"><span class="n">Evento</span><span class="fita" aria-hidden="true"></span></button></li><li><button type="button" class="mn" data-k="5" aria-pressed="false" aria-controls="md-fone"><span class="n">Imobiliária</span><span class="fita" aria-hidden="true"></span></button></li></ul>
     <div class="md-fone" id="md-fone">
-    <div class="v3-palco" aria-hidden="true"><div class="v3-card" data-i="0" data-tipo="Restaurante" data-fic="Brasa &amp; Sal" data-sub="Cardápio, reservas e delivery"><div class="v3-in"><img class="v3-print" src="/modelos/restaurante/entrada.webp" alt="" loading="lazy" decoding="async"><div class="es-cena mod m-rest"><div class="t">
+    <div class="v3-palco" aria-hidden="true"><div class="v3-card" data-i="0" data-tipo="Restaurante" data-fic="Komé" data-sub="Cardápio com fotos e pedido no WhatsApp" data-v='[["Komé","Cardápio com fotos e pedido no WhatsApp","/modelos/restaurante-2/"],["Brasa &amp; Sal","Cardápio, reservas e delivery","/modelos/restaurante/"]]'><div class="v3-in"><img class="v3-print" src="/modelos/restaurante-2/entrada.webp" alt="" loading="lazy" decoding="async"><div class="es-cena mod m-rest"><div class="t">
             <div class="nav"><span>Brasa &amp; Sal</span><i></i></div>
             <div class="hero"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#221C16"/><circle cx="100" cy="64" r="44" fill="#2E261E"/><circle cx="100" cy="64" r="33" fill="#F2E6D3"/><circle cx="92" cy="58" r="12" fill="#C8642E"/><circle cx="110" cy="70" r="9" fill="#6E8B3D"/><circle cx="104" cy="54" r="5" fill="#E9B44C"/><rect x="40" y="26" width="4" height="76" rx="2" fill="#F2E6D3"/><rect x="156" y="26" width="4" height="76" rx="2" fill="#F2E6D3"/></svg>
               <h4>Cozinha de fogo, sabor de casa.</h4><span class="mb">Reservar mesa</span></div>
@@ -750,8 +756,9 @@ body{background-image:none}
             <div class="hero"><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#E8EEF3"/><rect y="96" width="200" height="24" fill="#9DBB7A"/><path d="M52 60 100 26l48 34v40H52Z" fill="#fff" stroke="#1C2430" stroke-width="2.5" stroke-linejoin="round"/><rect x="88" y="72" width="24" height="28" fill="#C9A227"/><rect x="62" y="66" width="18" height="14" fill="#BFD4E4"/><rect x="120" y="66" width="18" height="14" fill="#BFD4E4"/></svg>
               <h4>Encontre a casa certa.</h4><span class="mb">Buscar imóveis</span></div>
             <div class="lista"><div>Comprar<small>Casas e aptos</small></div><div>Alugar<small>Perto de você</small></div></div></div></div></div></div></div>
-    <button type="button" class="v3-abrir md-abrir" aria-haspopup="dialog" aria-label="Abrir o site Brasa &amp; Sal em tela cheia"></button>
-    <p class="v3-fic" aria-live="polite"><b>Brasa &amp; Sal</b> · <span>Cardápio, reservas e delivery</span></p>
+    <button type="button" class="v3-abrir md-abrir" aria-haspopup="dialog" aria-label="Abrir o site Komé em tela cheia"></button>
+    <p class="v3-fic" aria-live="polite"><b>Komé</b> · <span>Cardápio com fotos e pedido no WhatsApp</span></p>
+    <div class="v3-ver" role="group" aria-label="Versões deste modelo"></div>
     </div>
   </div>
   <div class="porta-tela" hidden role="dialog" aria-modal="true" aria-labelledby="pt-nome">
@@ -1301,10 +1308,24 @@ body{background-image:none}
       fic.innerHTML = ''; var bb = document.createElement('b'); bb.textContent = c.dataset.fic; fic.appendChild(bb); fic.appendChild(document.createTextNode(' · '));
       var sp = document.createElement('span'); sp.textContent = c.dataset.sub; fic.appendChild(sp);
       abrir.setAttribute('aria-label', 'Abrir o site ' + c.dataset.fic + ' em tela cheia');
+      versoes(c);
       if (antes === atual) return;
       clearTimeout(troca); var velho = antes; antes = atual;
       if (velho < 0 || REDUZ){ if (velho >= 0) capas[velho].fecha(); mostra(c); return; }
       capas[velho].fecha(); troca = setTimeout(function(){ mostra(c); }, 160);
+    }
+    // duas versões do mesmo nicho: botões Versão 1 / Versão 2 trocam o print, a legenda e o link
+    var ver = V.querySelector('.v3-ver');
+    function versoes(c){
+      ver.innerHTML = ''; if (!c.dataset.v) return;
+      var rt = document.createElement('span'); rt.textContent = 'Versão'; ver.appendChild(rt);
+      var vs = JSON.parse(c.dataset.v), k = +(c.dataset.vk || 0);
+      vs.forEach(function(v, j){ var b = document.createElement('button'); b.type = 'button'; b.textContent = String(j + 1);
+        b.setAttribute('aria-pressed', String(j === k)); b.setAttribute('aria-label', 'Versão ' + (j + 1) + ': ' + v[0]);
+        b.addEventListener('click', function(){ if (j === +(c.dataset.vk || 0)) return; c.dataset.vk = j; c.dataset.fic = v[0]; c.dataset.sub = v[1];
+          var im = c.querySelector('.v3-print'); im.src = v[2] + 'entrada.webp'; if (window.MODELOS) window.MODELOS[+c.dataset.i] = v[2];
+          var cp = capas[atual]; cp.fecha(); setTimeout(function(){ cp.abre(false); }, 160); arruma(); ver.querySelectorAll('button')[j].focus(); });
+        ver.appendChild(b); });
     }
     function vai(k){ atual = (k + N) % N; arruma(); }
     function ajusta(){ var s = Math.min((innerWidth - 16)/300, (site.clientHeight - 12)/620); esc.style.transform = 'scale(' + Math.max(.5, s).toFixed(3) + ')'; }
@@ -1694,7 +1715,7 @@ body{background-image:none}
 <script>
 /* links reais: página do projeto e modelos aprovados (03/12) */
 (function(){
-  var P=['/projetos/quartz/','/projetos/tese3/'], M=['/modelos/restaurante/','/modelos/clinica/','/modelos/loja/','/modelos/tatuagem/','/modelos/evento/','/modelos/imobiliaria/'];
+  var P=['/projetos/quartz/','/projetos/tese3/'], M=window.MODELOS=['/modelos/restaurante-2/','/modelos/clinica/','/modelos/loja/','/modelos/tatuagem/','/modelos/evento/','/modelos/imobiliaria/'];
   function idx(sel){ var a=[].slice.call(document.querySelectorAll(sel[0])); for(var i=0;i<a.length;i++) if(a[i].getAttribute(sel[1])==='true') return i; return 0; }
   document.addEventListener('click',function(e){
     var p=e.target.closest&&e.target.closest('.ix-proj');
