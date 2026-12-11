@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fluxo 045 · trap e funk na fronteira</title>
+<meta name="description" content="Fluxo 045: noite de trap e funk em Foz do Iguaçu. Line-up, lotes, setores e ingresso. Evento e artistas fictícios.">
+<meta name="theme-color" content="#060606">
+<meta property="og:title" content="Fluxo 045 · trap e funk na fronteira">
+<meta property="og:description" content="Sáb 23.01 · Foz do Iguaçu. Line-up, lotes e ingressos.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060606'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23D4FF3A' font-family='serif' font-weight='700'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Preto de pista, cromo e um verde ácido (única cor de marca) */
+:root{
+  --preto:#060606; --carvao:#121212; --linha:rgba(255,255,255,.12);
+  --branco:#F4F4F1; --cinza:#C9C9C2; --acido:#D4FF3A;
+  --gotica:"UnifrakturCook",serif; --ui:"Chakra Petch",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--branco);font:400 16px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--acido);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+/* Granulado de foto de flash, desenhado uma vez (imagem parada) */
+.grao{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Topo */
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s}
+header.solido{background:rgba(6,6,6,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.mini{font-family:var(--gotica);font-size:26px;text-decoration:none;line-height:1}
+.comprar-topo{padding:10px 14px;background:var(--acido);color:#0b0b0b;font-weight:700;font-size:14px;text-decoration:none;text-transform:uppercase;letter-spacing:.04em;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+
+/* Primeira tela: o logo cromado de flyer */
+.abre{position:relative;min-height:100svh;display:grid;align-content:end;padding:80px 0 26px;isolation:isolate}
+.abre .foto{-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);margin:0;position:absolute;right:-12%;top:62px;width:84%;max-width:620px;z-index:-1;opacity:.95}
+.abre .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 40%;filter:grayscale(1) contrast(1.35) brightness(.9);-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 88%);mask-image:linear-gradient(180deg,#000 50%,transparent 88%)}
+.quando{margin-top:14px;text-shadow:0 1px 10px #000,0 0 2px #000;display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.quando span:first-child{color:var(--acido)}
+.logo{display:block;width:100%;height:auto;margin:8px 0 0;overflow:visible}
+.logo text{font-family:var(--gotica);font-weight:700}
+.sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:-4px}
+.sub b{font-size:clamp(40px,12vw,88px);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--acido)}
+.sub p{font-size:16px;color:var(--cinza);max-width:20ch;text-align:right;line-height:1.3}
+
+/* Contagem do lote */
+.lote{margin-top:22px;border-top:1px solid var(--linha);padding-top:16px;display:grid;gap:14px}
+.lote small{display:inline;font-size:13px;color:var(--cinza);text-transform:uppercase;letter-spacing:.08em}
+.conta{display:flex;gap:4px;margin-top:4px;align-items:baseline;font-variant-numeric:tabular-nums}
+.conta div{display:flex;align-items:baseline;gap:2px}
+.conta .dig{display:flex;font-size:20px;font-weight:700;line-height:1;height:20px;overflow:hidden}
+.conta .dig span{display:block;height:20px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.conta .dig i{display:block;font-style:normal;height:20px}
+.conta em{font-style:normal;font-size:14px;color:var(--cinza);margin-right:6px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;background:var(--acido);color:#0b0b0b;font-weight:700;font-size:17px;text-decoration:none;text-transform:uppercase;letter-spacing:.03em;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.cta span{white-space:nowrap;font-size:14px;letter-spacing:0;text-transform:none;font-weight:600}
+@media (max-width:380px){.cta{font-size:15px;padding:16px}.cta span{font-size:13px}}
+@media (min-width:980px){
+  .abre{padding:90px 0 40px}
+  .abre .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+  .abre .foto{right:0;top:70px;width:46%}
+  .lote{margin-top:0;border:0;padding:0}
+}
+
+/* Seções */
+section{padding:84px 0}
+.tit{font-family:var(--gotica);font-weight:700;font-size:clamp(44px,12vw,96px);line-height:.95}
+.tit+p{color:var(--cinza);margin-top:10px;max-width:46ch}
+
+/* Line-up em stories */
+.stories{position:relative;margin-top:26px;width:min(420px,100%);aspect-ratio:9/16;max-height:78svh;border-radius:16px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none}
+.st{position:absolute;inset:0;visibility:hidden}
+.st.on{visibility:visible;animation:st-entra .35s}
+@keyframes st-entra{from{opacity:0}to{opacity:1}}
+.st img{width:100%;height:100%;object-fit:cover;filter:contrast(1.2) saturate(1.1);transform:scale(1.08);transition:transform 6s linear}
+.st.on img{transform:scale(1)}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%,transparent 50%,rgba(0,0,0,.85))}
+.st .st-info{position:absolute;left:18px;right:18px;bottom:22px;z-index:2}
+.st .tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#0b0b0b;background:var(--acido);padding:3px 8px}
+.st h3{font-family:var(--gotica);font-weight:700;font-size:clamp(46px,13vw,64px);line-height:.95;margin-top:10px}
+.st p{margin-top:8px;font-size:16px;color:#dcdcd6;max-width:30ch}
+.st .hora{position:absolute;top:34px;left:18px;z-index:2;font-weight:700;font-size:14px;letter-spacing:.06em}
+.barras{position:absolute;top:12px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.barras i{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+.barras i b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.tq{position:absolute;top:0;bottom:0;z-index:4;width:40%}
+.tq.ant{left:0}.tq.prox{right:0;width:60%}
+.pausa{position:absolute;right:10px;top:24px;z-index:5;width:44px;height:44px;display:grid;place-items:center}
+.lista-line{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;color:var(--cinza)}
+.lista-line button{padding:8px 0;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.lista-line button[aria-current="true"]{color:var(--branco);text-decoration:underline;text-decoration-color:var(--acido);text-underline-offset:6px;text-decoration-thickness:2px}
+@media (min-width:980px){
+  .line .wrap{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center}
+  .stories{margin-top:0}
+}
+
+/* Ingressos holográficos */
+.lotes{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lotes div{padding:10px 0 0;border-top:3px solid var(--linha);font-size:13px;color:var(--cinza)}
+.lotes div b{display:block;color:var(--branco);font-size:15px}
+.lotes .fim b{text-decoration:line-through;opacity:.55}
+.lotes .agora{border-top-color:transparent;position:relative}
+.lotes .agora::before{content:"";position:absolute;left:0;top:-3px;height:3px;width:100%;background:var(--acido);transform-origin:left;transform:scaleX(var(--v,.78))}
+.ings{margin-top:30px;display:grid;gap:16px;perspective:900px}
+.ing{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:20px 18px 18px;border-radius:14px;background:#151515;border:1px solid var(--linha);overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s;cursor:pointer;text-align:left;width:100%}
+.ing .holo{position:absolute;inset:-50%;background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0) 30%,rgba(255,255,255,.1) 55%,rgba(255,255,255,0) 70%);mix-blend-mode:screen;opacity:.55;transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ing[aria-checked="true"]{border-color:var(--acido)}
+.ing[aria-checked="true"] .holo{opacity:1}
+.ing h3{font-family:var(--gotica);font-size:40px;line-height:1;font-weight:700}
+.ing p{grid-column:1/-1;color:var(--cinza);font-size:14px}
+.ing .preco{font-size:24px;font-weight:700;align-self:center;text-align:right}
+.ing .preco small{display:block;font-size:12px;color:var(--cinza);font-weight:500}
+.ing ul{grid-column:1/-1;list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:4px}
+.ing ul li::before{content:"+ ";color:var(--acido)}
+.ing .marca{position:absolute;right:14px;top:12px;font-size:11px;letter-spacing:.12em;color:var(--cinza)}
+@media (min-width:980px){.ings{grid-template-columns:repeat(3,1fr)}.ing{min-height:230px;align-content:start}}
+
+.compra{margin-top:20px;display:grid;gap:14px;padding:18px;border:1px solid var(--linha);border-radius:14px;background:var(--carvao)}
+.qtd{display:flex;align-items:center;justify-content:space-between}
+.qtd .ctl{display:flex;align-items:center;gap:4px}
+.qtd .ctl button{width:44px;height:44px;border:1px solid var(--linha);font-size:22px;border-radius:10px}
+.qtd output{min-width:34px;text-align:center;font-weight:700;font-size:20px}
+.resumo{display:flex;justify-content:space-between;align-items:baseline}
+.resumo b{font-size:30px}
+.nota{font-size:13px;color:var(--cinza)}
+@media (min-width:980px){.compra{grid-template-columns:1fr 1fr 1.2fr;align-items:center}}
+
+/* Edição passada */
+.flash{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:26px}
+.flash figure{margin:0;position:relative;overflow:hidden}
+.flash img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;filter:contrast(1.25) brightness(1.05)}
+.flash .larga{grid-column:1/-1}.flash .larga img{aspect-ratio:16/10}
+.flash figure::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash figure.bateu::after{animation:flash-bate .5s ease-out}
+@keyframes flash-bate{0%{opacity:.9}100%{opacity:0}}
+@media (min-width:980px){.flash{grid-template-columns:repeat(4,1fr)}.flash .larga{grid-column:span 2}.flash img{aspect-ratio:3/4}.flash .larga img{aspect-ratio:auto}}
+
+/* Informações do rolê */
+.info{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--linha)}
+.info div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.info dt{color:var(--cinza);font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
+.info dd{font-weight:500}
+@media (min-width:980px){.role .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}.info{margin-top:0}}
+
+.perg details{border-bottom:1px solid var(--linha)}
+.perg{margin-top:20px;max-width:760px}
+.perg summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;font-weight:600;position:relative}
+.perg summary::-webkit-details-marker{display:none}
+.perg summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;color:var(--acido);transition:transform .3s}
+.perg details[open] summary::after{transform:rotate(45deg)}
+.perg p{padding:0 0 18px;color:var(--cinza);max-width:62ch}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--linha);font-size:13px;color:var(--cinza)}
+footer .wrap{display:grid;gap:6px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="grao" aria-hidden="true"></div>
+<header id="topo-barra">
+  <div class="wrap">
+    <a class="mini" href="#inicio" aria-label="Fluxo 045, início">Fluxo</a>
+    <nav aria-label="Principal"><a class="comprar-topo" href="#ingressos">Ingressos</a></nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="abre" aria-labelledby="t1">
+    <figure class="foto" aria-hidden="true"><img src="fotos/mc.webp" alt="" width="1200" height="800"></figure>
+    <div class="wrap">
+      <div>
+        <h1 id="t1">
+          <svg class="logo" id="logo" viewBox="0 0 600 220" role="img" aria-label="Fluxo">
+            <defs>
+              <!-- cromo: faixas de luz e sombra; o JS gira o degradê conforme o dedo ou o mouse -->
+              <linearGradient id="cromo" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(0 .5 .5)">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".28" stop-color="#9a9a9a"/>
+                <stop offset=".46" stop-color="#2a2a2a"/>
+                <stop offset=".5" stop-color="#f6f6f6"/>
+                <stop offset=".62" stop-color="#bdbdbd"/>
+                <stop offset=".8" stop-color="#5d5d5d"/>
+                <stop offset="1" stop-color="#e9e9e9"/>
+              </linearGradient>
+            </defs>
+            <text x="2" y="180" font-size="210" fill="none" stroke="#000" stroke-width="10" stroke-linejoin="round">Fluxo</text>
+            <text x="2" y="180" font-size="210" fill="url(#cromo)" stroke="#fff" stroke-opacity=".5" stroke-width="1.2">Fluxo</text>
+          </svg>
+        </h1>
+        <div class="sub"><b>045</b><p>Trap e funk na fronteira.</p></div>
+        <p class="quando"><span>Sáb 23.01</span><span>Foz do Iguaçu</span><span>22h às 5h</span><span>18+</span></p>
+
+      </div>
+      <div class="lote">
+        <div>
+          <div class="conta" id="conta" aria-live="off"><small id="lote-txt">2º lote vira em</small></div>
+        </div>
+        <a class="cta" href="#ingressos">Garantir ingresso <span>a partir de R$ 70</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="line" aria-labelledby="t2">
+    <div class="wrap">
+      <div>
+        <h2 class="tit" id="t2">Line-up</h2>
+        <p>Toque na direita para passar, na esquerda para voltar.</p>
+        <div class="lista-line" id="lista-line" role="tablist" aria-label="Atrações"></div>
+      </div>
+      <div class="stories" id="stories" aria-roledescription="carrossel" aria-label="Atrações da noite">
+        <div class="barras" id="barras" aria-hidden="true"></div>
+        <button class="tq ant" id="ant" aria-label="Atração anterior"></button>
+        <button class="tq prox" id="prox" aria-label="Próxima atração"></button>
+        <button class="pausa" id="pausa" aria-label="Pausar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" fill="#fff"/><rect x="11" y="2" width="4" height="14" fill="#fff"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ingressos" aria-labelledby="t3">
+    <div class="wrap">
+      <h2 class="tit" id="t3">Ingressos</h2>
+      <p>O preço sobe a cada lote. Meia-entrada com documento, como manda a lei.</p>
+      <div class="lotes" aria-label="Lotes">
+        <div class="fim"><b>1º lote</b>esgotado</div>
+        <div class="agora" style="--v:.78"><b>2º lote</b>78% vendido</div>
+        <div><b>3º lote</b>em seguida</div>
+      </div>
+      <div class="ings" role="radiogroup" aria-label="Setor" id="ings"></div>
+      <div class="compra">
+        <div class="qtd"><span>Quantos?</span>
+          <div class="ctl"><button id="menos" aria-label="Menos um">−</button><output id="q" aria-live="polite">2</output><button id="mais" aria-label="Mais um">+</button></div>
+        </div>
+        <div class="resumo"><span id="res-l">Pista · inteira</span><b id="res-t">R$ 280</b></div>
+        <a class="cta" id="fechar" href="#" target="_blank" rel="noopener">Comprar <span>Pix ou cartão em até 3x</span></a>
+      </div>
+      <p class="nota" style="margin-top:12px">Preços e lotes fictícios. O botão abre a conversa com a produção com o pedido escrito.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t4" style="padding-top:20px">
+    <div class="wrap">
+      <h2 class="tit" id="t4">Última edição</h2>
+      <p>Fotos de flash, do jeito que a noite foi.</p>
+      <div class="flash" id="flash">
+        <figure class="larga"><img src="fotos/pista.webp" alt="Pista lotada com as mãos para cima sob luzes do palco" loading="lazy" width="1200" height="900"></figure>
+        <figure><img src="fotos/neon.webp" alt="Corredor com luzes de neon rosa e azul e gente dançando" loading="lazy" width="1200" height="800"></figure>
+        <figure><img src="fotos/entrada.webp" alt="Pessoas entrando na festa contra a luz" loading="lazy" width="1000" height="1500"></figure>
+        <figure><img src="fotos/vermelho.webp" alt="Público sob luz vermelha" loading="lazy" width="1200" height="800"></figure>
+        <figure><img src="fotos/maos.webp" alt="Mãos fazendo coração diante do palco" loading="lazy" width="1200" height="800"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="role" aria-labelledby="t5">
+    <div class="wrap">
+      <h2 class="tit" id="t5">O rolê</h2>
+      <dl class="info">
+        <div><dt>Local</dt><dd>[A PREENCHER], Foz do Iguaçu</dd></div>
+        <div><dt>Portões</dt><dd>22h. Primeira atração às 23h</dd></div>
+        <div><dt>Idade</dt><dd>Só maiores de 18, com documento com foto</dd></div>
+        <div><dt>Entrada</dt><dd>QR code no celular. Print também vale</dd></div>
+        <div><dt>Não entra</dt><dd>Garrafa, lata, guarda-chuva, caixa de som</dd></div>
+        <div><dt>Volta</dt><dd>Ponto de carro de aplicativo na saída</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="t6" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="tit" id="t6">Dúvidas</h2>
+      <div class="perg">
+        <details><summary>Aniversariante paga?</summary><p>Quem faz aniversário em janeiro entra sem pagar até meia-noite, com documento. Mande o nome para a lista até sexta às 18h.</p></details>
+        <details><summary>Posso passar o ingresso para outra pessoa?</summary><p>Pode, até 24 horas antes. O nome do ingresso é trocado no mesmo link da compra.</p></details>
+        <details><summary>O camarote tem open bar de quê?</summary><p>Cerveja, água, refrigerante e drinks da casa até as 2h. Destilado de garrafa é vendido à parte.</p></details>
+        <details><summary>E se chover?</summary><p>A pista principal é coberta. O evento acontece com chuva.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fluxo 045 · trap e funk na fronteira</p>
+    <p>Site modelo: evento, artistas, local, lotes e preços fictícios. Fotos do Unsplash.</p>
+  </div>
+</footer>
+
+<script>
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const brl=n=>'R$ '+n.toLocaleString('pt-BR');
+
+// Logo do tamanho exato do texto (a fonte gótica muda a largura)
+document.fonts.ready.then(()=>{const l=document.getElementById('logo'),bb=l.querySelector('text').getBBox();l.setAttribute('viewBox',`${(bb.x-6).toFixed(0)} ${(bb.y-6).toFixed(0)} ${(bb.width+12).toFixed(0)} ${(bb.height+12).toFixed(0)}`)});
+
+// Cabeçalho ganha fundo ao sair da primeira tela
+const barra=document.getElementById('topo-barra');
+addEventListener('scroll',()=>barra.classList.toggle('solido',scrollY>innerHeight*.6),{passive:true});
+
+// Cromo do logo: o reflexo acompanha o mouse ou a inclinação do celular
+const grad=document.getElementById('cromo');
+function reflexo(f){grad.setAttribute('gradientTransform',`rotate(${(f*40-20).toFixed(1)} .5 .5) translate(0 ${(f*.3-.15).toFixed(3)})`)}
+if(!reduz){
+  addEventListener('pointermove',e=>reflexo(e.clientX/innerWidth),{passive:true});
+  addEventListener('deviceorientation',e=>{if(e.gamma!=null)reflexo(Math.max(0,Math.min(1,(e.gamma+30)/60)))});
+  // sem mouse nem giroscópio, o reflexo passa devagar com a rolagem
+  addEventListener('scroll',()=>reflexo((scrollY/innerHeight)%1),{passive:true});
+}
+
+// Contagem até o lote virar (data fictícia), com dígitos que rolam
+const VIRA=new Date('2026-12-20T23:59:00-03:00').getTime();
+const conta=document.getElementById('conta');
+const ROT=[['d','d'],['h','h'],['m','min'],['s','s']];
+conta.insertAdjacentHTML('beforeend',ROT.map(([k,n])=>`<div><span class="dig" data-k="${k}">${[0,1].map(()=>`<span>${[...'0123456789'].map(d=>`<i>${d}</i>`).join('')}</span>`).join('')}</span><em>${n}</em></div>`).join(''));
+function tick(){
+  let r=Math.max(0,VIRA-Date.now())/1000;
+  if(r<=0){document.getElementById('lote-txt').textContent='3º lote no ar';}
+  const v={d:Math.floor(r/86400),h:Math.floor(r%86400/3600),m:Math.floor(r%3600/60),s:Math.floor(r%60)};
+  conta.querySelectorAll('.dig').forEach(el=>{
+    const s=String(Math.min(99,v[el.dataset.k])).padStart(2,'0');
+    [...el.children].forEach((c,i)=>c.style.transform=`translateY(${-s[i]*20}px)`);
+  });
+}
+tick();setInterval(tick,1000);
+
+// Line-up em stories
+const ART=[
+  {n:'Brisa',g:'abre a noite',h:'23h',f:'fotos/mixer.webp',p:'Set de aquecimento com funk de 150 e trap lento. Começa com a pista ainda enchendo.',pos:'50% 50%'},
+  {n:'DJ Tiquinho da Ponte',g:'funk',h:'0h',f:'fotos/dj.webp',p:'Montagens com batida de baile e sample de música da fronteira, em português e espanhol.',pos:'55% 50%'},
+  {n:'Zion K',g:'trap',h:'1h',f:'fotos/mic.webp',p:'O primeiro disco saiu este ano. Vem com o show inteiro do disco e banda de apoio.',pos:'40% 50%'},
+  {n:'MC Duda Lírio',g:'funk',h:'2h',f:'fotos/vermelho.webp',p:'Funk de festa, refrão para a pista inteira cantar. Três músicas novas no set.',pos:'45% 50%'},
+  {n:'Vulgo Nox',g:'trap · atração principal',h:'3h',f:'fotos/mc.webp',p:'Fecha a noite com 1h10 de show, fumaça, laser e as faixas que a cidade inteira sabe de cor.',pos:'62% 40%'}
+];
+const st=document.getElementById('stories'), barras=document.getElementById('barras'), lista=document.getElementById('lista-line');
+ART.forEach((a,i)=>{
+  const d=document.createElement('div');d.className='st';d.setAttribute('role','group');d.setAttribute('aria-roledescription','slide');d.setAttribute('aria-label',`${i+1} de ${ART.length}: ${a.n}`);
+  d.innerHTML=`<img src="${a.f}" alt="" style="object-position:${a.pos}" ${i?'loading="lazy"':''}><span class="hora">${a.h}</span><div class="st-info"><span class="tag">${a.g}</span><h3>${a.n}</h3><p>${a.p}</p></div>`;
+  st.insertBefore(d,barras);
+  barras.insertAdjacentHTML('beforeend','<i><b></b></i>');
+  lista.insertAdjacentHTML('beforeend',`<button role="tab" data-i="${i}">${a.n}</button>`);
+});
+const sts=[...st.querySelectorAll('.st')], bs=[...barras.querySelectorAll('b')], tabs=[...lista.children];
+let atual=0, ini=0, pausado=reduz, visivel=false, decorrido=0;
+const DUR=5200;
+function mostrar(i){
+  atual=(i+ART.length)%ART.length;decorrido=0;ini=performance.now();
+  sts.forEach((s,k)=>{s.classList.toggle('on',k===atual);s.setAttribute('aria-hidden',k!==atual)});
+  bs.forEach((b,k)=>b.style.transform=`scaleX(${k<atual?1:0})`);
+  tabs.forEach((t,k)=>t.setAttribute('aria-current',k===atual));
+}
+function quadro(t){
+  if(!pausado&&visivel){
+    decorrido+=t-ini;
+    bs[atual].style.transform=`scaleX(${Math.min(1,decorrido/DUR)})`;
+    if(decorrido>=DUR) mostrar(atual+1);
+  }
+  ini=t;requestAnimationFrame(quadro);
+}
+document.getElementById('prox').onclick=()=>mostrar(atual+1);
+document.getElementById('ant').onclick=()=>mostrar(atual-1);
+lista.onclick=e=>{const b=e.target.closest('button');if(b)mostrar(+b.dataset.i)};
+const pb=document.getElementById('pausa');
+pb.onclick=()=>{pausado=!pausado;pb.setAttribute('aria-label',pausado?'Continuar':'Pausar')};
+// segurar o dedo pausa, como nos stories
+st.addEventListener('pointerdown',()=>{if(!reduz)pausado=true});
+addEventListener('pointerup',()=>{if(!reduz&&pb.getAttribute('aria-label')==='Pausar')pausado=false});
+new IntersectionObserver(es=>{visivel=es[0].isIntersecting},{threshold:.5}).observe(st);
+mostrar(0);requestAnimationFrame(t=>{ini=t;quadro(t)});
+
+// Ingressos: cartões holográficos por setor
+const SET=[
+  {k:'pista',n:'Pista',v:140,d:'De frente para os dois palcos.',it:['Pista','Dois palcos']},
+  {k:'camarote',n:'Camarote',v:260,d:'Mezanino com open bar até as 2h.',it:['Open bar','Banheiro próprio','Vista de cima']},
+  {k:'front',n:'Front',v:380,d:'Grade colada no palco principal.',it:['Open bar','Entrada rápida','Pulseira de metal']}
+];
+const ings=document.getElementById('ings');
+ings.innerHTML=SET.map((s,i)=>`<button class="ing" role="radio" aria-checked="${i===0}" data-i="${i}"><span class="holo" aria-hidden="true"></span><span class="marca" aria-hidden="true">FLUXO 045 · 2º LOTE</span><h3>${s.n}</h3><span class="preco">${brl(s.v)}<small>meia ${brl(s.v/2)}</small></span><p>${s.d}</p><ul>${s.it.map(x=>`<li>${x}</li>`).join('')}</ul></button>`).join('');
+let setor=0, qtd=2;
+function resumo(){
+  const s=SET[setor];
+  document.getElementById('q').textContent=qtd;
+  document.getElementById('res-l').textContent=`${qtd}× ${s.n} · inteira`;
+  const t=s.v*qtd;
+  document.getElementById('res-t').textContent=brl(t);
+  const msg=`Oi! Quero ${qtd} ingresso${qtd>1?'s':''} ${s.n} (2º lote) para o Fluxo 045, sáb 23.01. Total ${brl(t)}.`;
+  // número em branco: cada produtor coloca o seu
+  document.getElementById('fechar').href='https://wa.me/?text='+encodeURIComponent(msg);
+}
+ings.addEventListener('click',e=>{const b=e.target.closest('.ing');if(!b)return;setor=+b.dataset.i;[...ings.children].forEach((c,k)=>c.setAttribute('aria-checked',k===setor));resumo()});
+ings.addEventListener('keydown',e=>{
+  if(!['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key))return;e.preventDefault();
+  setor=(setor+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+SET.length)%SET.length;
+  [...ings.children].forEach((c,k)=>c.setAttribute('aria-checked',k===setor));ings.children[setor].focus();resumo();
+});
+document.getElementById('menos').onclick=()=>{qtd=Math.max(1,qtd-1);resumo()};
+document.getElementById('mais').onclick=()=>{qtd=Math.min(10,qtd+1);resumo()};
+resumo();
+// Inclinação e brilho: mouse no PC, giroscópio no celular
+if(!reduz){
+  ings.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    const c=e.target.closest('.ing');if(!c)return;
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`rotateY(${x*12}deg) rotateX(${-y*10}deg)`;
+    c.querySelector('.holo').style.transform=`translate(${x*30}%,${y*30}%) rotate(${x*60}deg)`;
+  });
+  ings.addEventListener('pointerleave',()=>[...ings.children].forEach(c=>{c.style.transform='';c.querySelector('.holo').style.transform=''}),true);
+  addEventListener('deviceorientation',e=>{
+    if(e.gamma==null)return;
+    [...ings.children].forEach(c=>c.querySelector('.holo').style.transform=`translate(${e.gamma*.6}%,${(e.beta-45)*.4}%) rotate(${e.gamma*2}deg)`);
+  });
+}
+
+// Edição passada: cada foto "bate o flash" ao entrar na tela
+if(!reduz&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('bateu');io.unobserve(e.target)}}),{threshold:.5});
+  document.querySelectorAll('#flash figure').forEach(f=>io.observe(f));
+}
+</script>
+</body>
+</html>
