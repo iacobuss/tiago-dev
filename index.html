@@ -980,9 +980,12 @@ body{background-image:none}
     function fonte(f){ if (f !== forte){ forte = f; g.font = (f ? '700 ' : '400 ')+G.fs+'px "IBM Plex Mono", monospace'; } }
     function celula(i, luz){
       var x = (i % C)*G.cw, y = ((i/C)|0)*G.lh, v = V[i];
-      g.clearRect(x, y, G.cw+.8, G.lh+.8);
+      // a célula ocupa pixels inteiros da tela, sem invadir a vizinha: no iPhone, bordas fracionadas
+      // deixavam emendas e o nome de trás aparecia em linhas finas ao lado do rosto
+      var d = G.dpr, x0 = Math.floor(x*d)/d, y0 = Math.floor(y*d)/d, w = Math.floor((x+G.cw)*d)/d - x0, h = Math.floor((y+G.lh)*d)/d - y0;
+      g.clearRect(x0, y0, w, h);
       if (!v) return;
-      if (v > 0){ g.fillStyle = '#06140D'; g.fillRect(x, y, G.cw+.8, G.lh+.8); } else v = -v;
+      if (v > 0){ g.fillStyle = '#06140D'; g.fillRect(x0, y0, w, h); } else v = -v;
       if (v < .14 && luz <= 0) return;
       if (luz > 0){ fonte(luz > .9); g.fillStyle = luz > .9 ? '#FFFFFF' : CORES[Math.min(23, Math.round((v*.5 + luz*.5)*23))]; g.fillText(luz > .9 ? glifo() : ch[i], x, y); return; }
       // meio-tom: escuro vira ponto, médio vira código, claro vira código em negrito
