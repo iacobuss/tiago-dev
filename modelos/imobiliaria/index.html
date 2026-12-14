@@ -306,6 +306,24 @@ html.t3-trava,html.t3-trava body{overflow:hidden}
   .hero-faixa b{display:block;margin-bottom:4px;font:400 26px/1 var(--t-tit);color:var(--papel)}
   .hero-tx{bottom:130px}.hero-lado{bottom:130px}
 }
+
+/* visita 360°: marcadores no chão e planta */
+.v3-marcas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.imersivo .v3-marcas{pointer-events:none}
+.v3-marca{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;visibility:hidden}
+.v3-marca i{display:block;width:calc(64px*var(--e,1));height:calc(26px*var(--e,1));border-radius:50%;border:2px solid rgba(255,255,255,.92);background:rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(0,0,0,.18),0 4px 18px rgba(0,0,0,.25);transition:transform .2s,background .2s}
+.v3-marca span{font:500 13px var(--t-txt);color:#fff;padding:4px 10px;border-radius:999px;background:rgba(11,10,9,.62);white-space:nowrap}
+.v3-marca:hover i,.v3-marca:focus-visible i{background:rgba(229,160,74,.55);transform:scale(1.08)}
+.v3-marca:focus-visible{outline:3px solid var(--ambar);outline-offset:4px;border-radius:12px}
+.t3-mapa .piso{fill:rgba(255,255,255,.07)}
+.t3-mapa .deck{fill:rgba(255,255,255,.03)}
+.t3-mapa .mov{fill:rgba(255,255,255,.14)}
+.t3-mapa line.vidro{stroke:#9FC3D6;stroke-dasharray:.3 .2}
+.t3-mapa circle[data-k]{fill:rgba(255,255,255,.55);cursor:pointer;pointer-events:auto}
+.t3-mapa circle[data-k].on{fill:var(--ambar)}
+.t3-mapa .eu{fill:var(--ambar)}
+.palco canvas{touch-action:pan-y}
+.palco.imersivo canvas{touch-action:none}
 </style>
 </head>
 <body>
@@ -364,18 +382,17 @@ html.t3-trava,html.t3-trava body{overflow:hidden}
 
   <section class="apto" id="apartamento" aria-labelledby="t-apto">
     <div class="w apto-in">
-      <div class="palco" id="palco" role="region" aria-label="Visita 3D do apartamento. Arraste para olhar em volta; toque no chão para andar">
+      <div class="palco" id="palco" role="region" aria-label="Visita 360° do apartamento. Arraste para olhar em volta; toque num ponto do chão para andar" tabindex="0">
         <div class="rotulo" id="rotulo"></div>
         <div class="t3-ui">
-          <button type="button" class="t3-sair t3-im" id="t3-sair" aria-label="Sair da visita 3D"><span aria-hidden="true">✕</span> Sair</button>
-          <div class="t3-modo t3-im" role="group" aria-label="Modo de ver"><button type="button" id="t3-andar">Andar</button><button type="button" id="t3-planta">Planta 3D</button></div>
-          <svg class="t3-mapa t3-im" id="t3-mapa" role="img" aria-label="Mini planta: onde você está"></svg>
-          <p class="t3-dica" id="t3-dica" aria-hidden="true"><span>Arraste para olhar em volta</span><span>Toque no chão para andar</span></p>
+          <button type="button" class="t3-sair t3-im" id="t3-sair" aria-label="Sair da visita"><span aria-hidden="true">✕</span> Sair</button>
+                    <svg class="t3-mapa t3-im" id="t3-mapa" role="img" aria-label="Mini planta: onde você está"></svg>
+          <p class="t3-dica" id="t3-dica" aria-hidden="true"><span>Arraste para olhar em volta</span><span>Toque num ponto do chão para andar</span></p>
           <div class="t3-rodape t3-im">
             <div class="t3-local"><span class="t3-sala" id="t3-sala">Hall de entrada</span><button type="button" class="t3-foto" id="t3-foto" hidden>Foto do decorado →</button></div>
             <div class="t3-salas" id="t3-salas" aria-label="Ir para o ambiente"></div>
           </div>
-          <div class="t3-fora"><button type="button" class="btn t3-entrar" id="t3-entrar">Entrar no apartamento</button><span class="ilus">Planta ilustrativa · toque num ambiente para entrar</span></div>
+          <div class="t3-fora"><button type="button" class="btn t3-entrar" id="t3-entrar">Entrar no apartamento</button><span class="ilus">Imagens ilustrativas · arraste para olhar em volta</span></div>
         </div>
       </div>
       <aside class="painel" aria-live="polite">
@@ -466,7 +483,7 @@ html.t3-trava,html.t3-trava body{overflow:hidden}
   </section>
 </main>
 <footer class="rodape">
-  <div class="w"><span class="marca"><b>Ipê</b><span>Chave Certa</span></span><span>Chave Certa Imóveis · CRECI 00000-J (fictício). Site modelo feito por Tiago Duarte. Fotos: Unsplash. Visita 3D: móveis e texturas do Poly Haven (CC0); sofás "Sheen Wood Leather Sofa" (Darmstadt Graphics Group) e "Glam Velvet Sofa" (Wayfair) da Khronos, licença CC BY 4.0.</span></div>
+  <div class="w"><span class="marca"><b>Ipê</b><span>Chave Certa</span></span><span>Chave Certa Imóveis · CRECI 00000-J (fictício). Site modelo feito por Tiago Duarte. Fotos: Unsplash. Visita 360°: renderizada no Blender, com móveis, texturas e céu (Northcliff) do Poly Haven (CC0) e o sofá "Glam Velvet Sofa" (Wayfair) da Khronos, licença CC BY 4.0.</span></div>
   <div class="nome-pe" aria-hidden="true">IPÊ</div>
 </footer>
 
@@ -539,7 +556,7 @@ addEventListener('scroll',rola,{passive:true});addEventListener('resize',rola);r
 const AMB=[['Living e jantar','42 m²'],['Cozinha','14 m²'],['Suíte master','31 m²'],['Banho master','11 m²'],['Varanda gourmet','26 m²']];
 const imgs=[...document.querySelectorAll('#tour img')],abas=$('#abas'),lista=$('#ambs');let a=0;
 AMB.forEach(([n,m],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=n;b.setAttribute('aria-selected',i===0);b.setAttribute('aria-controls','tour');b.onclick=()=>mostra(i);abas.appendChild(b);
-  const li=document.createElement('li'),c=document.createElement('button');c.type='button';c.innerHTML=n+' <span>'+m+' · entrar →</span>';c.onclick=()=>window.tour?window.tour.entrar(['living','cozinha','master','banhoM','varanda'][i]):vai(i);
+  const li=document.createElement('li'),c=document.createElement('button');c.type='button';c.innerHTML=n+' <span>'+m+' · entrar →</span>';c.onclick=()=>{const k=['living','cozinha','master','banhoM','varanda'][i];window.tour&&window.tour.tem(k)?window.tour.entrar(k):vai(i)};
   c.onmouseenter=()=>window.realca&&window.realca(i);c.onmouseleave=()=>window.realca&&window.realca(-1);li.appendChild(c);lista.appendChild(li)});
 function mostra(i){a=(i+AMB.length)%AMB.length;imgs.forEach((im,k)=>im.classList.toggle('on',k===a));
   [...abas.children].forEach((b,k)=>b.setAttribute('aria-selected',k===a));
@@ -566,6 +583,6 @@ $('#vf').addEventListener('submit',e=>{e.preventDefault();
   zap(`Oi! Sou ${$('#v-nome').value.trim()} e quero visitar o decorado do Edifício Ipê. Interesse no ${va.value}º andar. Melhor dia: ${$('#v-dia').value.toLowerCase()}.`)});
 </script>
 <script type="module" src="js/torre3d.js"></script>
-<script type="module" src="js/tour3d.js"></script>
+<script type="module" src="js/visita360.js"></script>
 </body>
 </html>
