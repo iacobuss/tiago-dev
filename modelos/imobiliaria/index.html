@@ -6,17 +6,17 @@
 <title>Edifício Ipê · site modelo</title>
 <meta name="description" content="Site modelo de lançamento imobiliário: fachada em que cada andar acende, apartamento em 3D, fotos por ambiente, áreas comuns, bairro, ficha técnica e visita ao decorado. Empreendimento fictício.">
 <meta property="og:title" content="Edifício Ipê · Chave Certa (site modelo)">
-<meta property="og:image" content="fotos/torre-noite.webp">
+<meta property="og:image" content="fotos/torre-pc.webp">
 <meta name="theme-color" content="#0B0A09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0A09'/%3E%3Crect x='10' y='4' width='12' height='24' fill='none' stroke='%23E5A04A' stroke-width='2'/%3E%3Cpath d='M10 11h12M10 17h12M10 23h12' stroke='%23E5A04A' stroke-width='1.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --breu:#0B0A09; --noite:#11161F; --noite2:#1A212D; --papel:#F2EEE7; --tinta:#17181B; --ambar:#E5A04A; --ambar-cl:#F2BE77;
   --apoio:#585C64; --apoio-cl:#B9B6AF; --linha:#DAD3C7; --linha-esc:#2C3340; --livre:#3FA66B; --reserva:#D99A33; --vendido:#7E838C;
-  --t-tit:"Gloock",Georgia,serif; --t-txt:"Albert Sans",system-ui,sans-serif;
+  --t-tit:"Manrope",system-ui,sans-serif; --t-txt:"Manrope",system-ui,sans-serif;
   --sai:cubic-bezier(.16,.8,.24,1); --rapido:180ms; --lento:900ms;
 }
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
 .w{width:100%;max-width:1360px;margin:0 auto;padding-left:20px;padding-right:20px}
 @media (min-width:900px){.w{padding-left:56px;padding-right:56px}}
-h1,h2,h3{font-family:var(--t-tit);font-weight:400;line-height:1;margin:0;letter-spacing:-.015em}
+h1,h2,h3{font-family:var(--t-tit);font-weight:300;line-height:1;margin:0;letter-spacing:-.04em}
 h2{font-size:clamp(40px,7vw,92px)}
 .sub{max-width:44ch;margin:16px 0 0;font-size:clamp(17px,1.4vw,19px);color:var(--apoio)}
 .esc .sub,.sub.cl{color:var(--apoio-cl)}
@@ -50,7 +50,7 @@ h2{font-size:clamp(40px,7vw,92px)}
 .cab{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 20px;background:var(--breu);color:var(--papel)}
 @media (min-width:900px){.cab{padding:10px 56px}}
 .marca{display:inline-flex;align-items:baseline;gap:10px;min-height:44px;align-items:center;text-decoration:none}
-.marca b{font:400 22px var(--t-tit);letter-spacing:.02em}
+.marca b{font:600 21px var(--t-tit);letter-spacing:-.02em}
 .marca span{font:500 11px var(--t-txt);letter-spacing:.18em;text-transform:uppercase;color:var(--apoio-cl);border-left:1px solid #444;padding-left:10px}
 .cab nav{display:none;gap:28px}
 .cab nav a{text-decoration:none;font:500 12px var(--t-txt);letter-spacing:.16em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center;color:var(--apoio-cl)}
@@ -58,47 +58,92 @@ h2{font-size:clamp(40px,7vw,92px)}
 @media (min-width:1100px){.cab nav{display:flex}}
 .cab .btn{min-height:42px;padding:0 18px;font-size:13px}
 
-/* 1. fachada: cada andar acende ao passar o dedo; o escolhido aproxima */
-.hero{position:relative;background:var(--breu);color:var(--papel);height:max(600px,calc(100svh - 104px));overflow:hidden}
-.torre{position:absolute;aspect-ratio:2/3;width:100%;left:0;top:50%;transform:translateY(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+/* 1. entrada: a torre renderizada no Blender; o elevador ao lado escolhe o andar e acende o contorno dele na foto */
+.hero{position:relative;isolation:isolate;background:#1B1D21;color:var(--tinta);height:max(640px,calc(100svh - 104px));overflow:hidden}
+.torre{position:absolute;inset:0;overflow:hidden}
 .torre-z{position:absolute;inset:0;transition:transform 1.1s var(--sai)}
-.torre-z>img{width:100%;height:100%;object-fit:cover}
-.piso{all:unset;box-sizing:border-box;position:absolute;left:30%;right:13%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background var(--rapido) var(--sai),box-shadow var(--rapido) var(--sai),backdrop-filter var(--rapido) var(--sai)}
-.piso::after{content:attr(data-n);position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font:500 12px var(--t-txt);letter-spacing:.08em;color:rgba(242,238,231,.55);transition:color var(--rapido) var(--sai)}
-.piso:hover,.piso:focus-visible,.piso[aria-pressed="true"]{backdrop-filter:brightness(1.75) saturate(1.2);-webkit-backdrop-filter:brightness(1.75) saturate(1.2);background:rgba(229,160,74,.12);box-shadow:inset 0 1px 0 var(--ambar),inset 0 -1px 0 var(--ambar)}
-.piso:hover::after,.piso[aria-pressed="true"]::after{color:var(--ambar-cl)}
-.piso.vendido:hover,.piso.vendido[aria-pressed="true"]{backdrop-filter:grayscale(1) brightness(.8);-webkit-backdrop-filter:grayscale(1) brightness(.8);background:rgba(120,125,135,.15);box-shadow:inset 0 1px 0 var(--vendido),inset 0 -1px 0 var(--vendido)}
-.hero-tx{position:absolute;left:20px;right:20px;top:22px;z-index:3;pointer-events:none}
-.hero h1{font-size:clamp(88px,30vw,250px);line-height:.82;color:var(--papel)}
-.hero h1 small{display:block;font:500 12px var(--t-txt);letter-spacing:.24em;text-transform:uppercase;color:var(--ambar-cl);margin:0 0 14px 4px}
+.torre-z picture,.torre-z img{display:block;width:100%;height:100%;object-fit:cover}
+/* contorno dos andares: mesmo enquadramento da foto (slice = object-fit:cover) */
+.contorno{position:absolute;inset:0;width:100%;height:100%}
+.contorno polygon{fill:transparent;stroke:transparent;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill var(--rapido) var(--sai),stroke var(--rapido) var(--sai)}
+.contorno polygon.on{fill:rgba(242,190,119,.2);stroke:var(--ambar-cl)}
+.contorno polygon.vendido.on{fill:rgba(185,189,198,.14);stroke:#C9CCD3}
+.liga{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.liga line{stroke:var(--ambar-cl);stroke-width:1;opacity:0;transition:opacity var(--rapido) var(--sai)}
+.liga circle{fill:var(--ambar-cl);opacity:0;transition:opacity var(--rapido) var(--sai)}
+.liga.on line,.liga.on circle{opacity:1}
+.liga.vendido line{stroke:#C9CCD3}.liga.vendido circle{fill:#C9CCD3}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(rgba(14,15,18,0),rgba(14,15,18,.82))}
+
+.hero-tx{position:absolute;z-index:3;left:20px;right:20px;top:26px;pointer-events:none}
+.hero h1{font-size:clamp(88px,28vw,230px);font-weight:300;line-height:.84;letter-spacing:-.055em;color:var(--tinta)}
+.hero h1 small{display:block;margin:0 0 12px 3px;font:500 14px/1.3 var(--t-txt);letter-spacing:.01em;color:#2A2B2F}
 .hero h1 .le{display:inline-block;animation:ip-foco 1.8s var(--sai) both}
-@keyframes ip-foco{from{filter:blur(18px);opacity:0;letter-spacing:.08em}}
-.hero-f{display:none;margin:30px 0 0;max-width:22ch;font-size:16px;color:#DAD6CE;text-shadow:0 1px 12px rgba(0,0,0,.8)}
-.dica{position:absolute;left:20px;bottom:18px;z-index:3;display:flex;align-items:center;gap:10px;font:500 12px var(--t-txt);letter-spacing:.14em;text-transform:uppercase;color:var(--apoio-cl);pointer-events:none;transition:opacity .4s}
-.dica i{width:9px;height:9px;border-radius:50%;background:var(--ambar);animation:ip-pulsa 1.8s ease-in-out infinite}
-@keyframes ip-pulsa{50%{transform:scale(1.8);opacity:.4}}
-.cartao{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;background:var(--noite);border:1px solid #3B4250;color:var(--papel);padding:16px 18px 18px}
+@keyframes ip-foco{from{filter:blur(18px);opacity:0;letter-spacing:.02em}}
+.hero-f{display:none}
+
+/* elevador: uma cápsula escura, como os botões da visita; a pílula clara desliza até o andar */
+.elevador{position:absolute;z-index:4;left:20px;top:var(--el-top,232px);display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.el-tit{margin:0 0 2px 4px;font:500 13px var(--t-txt);color:#2A2B2F}
+.el-lista{position:relative;display:flex;flex-direction:column;padding:4px;border-radius:28px;background:rgba(11,10,9,.72);border:1px solid rgba(255,255,255,.16)}
+.el-pilula{position:absolute;left:4px;right:4px;top:0;height:40px;border-radius:999px;background:var(--papel);opacity:0;transform:translateY(var(--py,4px));transition:transform .45s var(--sai),opacity var(--rapido) var(--sai);pointer-events:none}
+.el-lista.tem .el-pilula{opacity:1}
+.piso{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;height:40px;min-width:86px;padding:0 14px 0 16px;border-radius:999px;cursor:pointer;color:#ECE8E1;font:500 16px/1 var(--t-txt);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;transition:color var(--rapido) var(--sai)}
+.piso i{width:7px;height:7px;border-radius:50%;background:#7FD3A2}
+.piso.reservado i{background:var(--ambar)}
+.piso.vendido{color:#8D9199}
+.piso.vendido i{background:transparent;box-shadow:inset 0 0 0 1.5px #8D9199}
+.piso[aria-pressed="true"],.piso.quente{color:var(--tinta)}
+.piso.vendido[aria-pressed="true"],.piso.vendido.quente{color:#55585F}
+.piso:focus-visible{outline:3px solid var(--ambar);outline-offset:-3px}
+.el-leg{display:flex;flex-direction:column;gap:2px;margin:4px 0 0 6px;font:500 12px/1.5 var(--t-txt);color:#C9C6BF}
+.el-leg span{display:flex;align-items:center;gap:7px}
+.el-leg i{width:7px;height:7px;border-radius:50%;background:#7FD3A2}
+.el-leg span+span i{background:var(--ambar)}
+.el-leg span+span+span i{background:transparent;box-shadow:inset 0 0 0 1.5px #8D9199}
+
+.hero-lado{position:absolute;z-index:3;left:20px;right:20px;bottom:18px;color:#E6E2DA}
+.hero-lado p{display:none}
+.hl-ac{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-lado .btn{min-height:48px;padding:0 20px;font-size:14px;white-space:nowrap}
+@media (max-height:800px) and (max-width:899px){.el-leg{display:none}}
+.hl-ver{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font:500 15px var(--t-txt);color:#fff;border-bottom:1px solid var(--ambar);white-space:nowrap}
+.hl-ver:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.hero-faixa{display:none}
+.dica{display:none}
+
+.cartao{position:absolute;z-index:6;left:12px;right:12px;bottom:12px;padding:16px 18px 18px;border-radius:20px;background:rgba(14,14,16,.96);border:1px solid rgba(255,255,255,.16);color:var(--papel)}
 .cartao[hidden]{display:none}
 .cartao.entra{animation:ip-sobe .5s var(--sai) both}
 @keyframes ip-sobe{from{opacity:0;transform:translateY(12px)}}
-.ct-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 12px var(--t-txt);letter-spacing:.14em;text-transform:uppercase;color:var(--apoio-cl)}
-.selo{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid currentColor;border-radius:999px;font-size:11px}
+.ct-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 14px var(--t-txt);color:var(--apoio-cl)}
+.selo{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid currentColor;border-radius:999px;font-size:12px}
 .selo.disponivel{color:#7FD3A2}.selo.reservado{color:var(--ambar-cl)}.selo.vendido{color:#A9AEB7}
-.cartao h3{font-size:46px;margin:6px 0 2px}
+.cartao h3{font-size:44px;font-weight:300;margin:6px 0 2px}
 .ct-l{margin:0;color:#D4D0C8;font-size:15px}
-.ct-pr{margin:8px 0 0;font:400 28px var(--t-tit)}
-.ct-pr small{font:400 12px var(--t-txt);color:var(--apoio-cl);margin-left:6px}
-.ct-ac{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ct-pr{margin:8px 0 0;font:400 26px var(--t-tit);letter-spacing:-.02em}
+.ct-pr small{font:400 12px var(--t-txt);letter-spacing:0;color:var(--apoio-cl);margin-left:8px}
+.ct-ac{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .ct-x{all:unset;cursor:pointer;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;margin:-10px -10px -10px 0;font-size:20px;color:var(--apoio-cl)}
 .ct-x:focus-visible{outline:3px solid var(--ambar)}
+@media (max-width:370px){.hero h1{font-size:84px}.elevador{--el-top:214px}.piso{height:38px}.el-pilula{height:38px}}
 @media (min-width:900px){
-  .hero{height:calc(100svh - 110px);min-height:640px}
-  .piso{right:4%}.piso::after{left:auto;right:calc(100% + 8px)}
-  .torre{width:auto;height:118%;top:-9%;left:50%;transform:translateX(-36%)}
-  .hero-tx{left:56px;top:auto;bottom:56px;right:auto}
-  .hero h1{font-size:clamp(150px,14vw,250px)}
-  .hero-f{display:block;max-width:30ch;font-size:18px}
-  .dica{left:auto;right:56px;bottom:56px}
+  .hero{height:calc(100svh - 110px);min-height:660px}
+  .hero::after{height:30%}
+  .hero-tx{left:56px;right:auto;top:clamp(48px,10vh,110px);max-width:min(520px,38vw)}
+  .hero h1{font-size:clamp(150px,15vw,240px)}
+  .hero h1 small{font-size:15px;margin-bottom:18px}
+  .hero-f{display:block;margin:64px 0 0 4px;max-width:30ch;font-size:18px;line-height:1.5;color:#26272B}
+  .elevador{left:auto;right:var(--el-dir,60%);top:var(--el-top,180px)}
+  .el-tit{text-align:right;margin:0 6px 2px 0}
+  .el-leg{display:none}
+  .hero-lado{left:56px;right:auto;bottom:118px}
+  .hl-ac{justify-content:flex-start;gap:28px}
+  .hero-lado .btn{min-height:52px;padding:0 24px;font-size:15px}
+  .hero-faixa{display:flex;list-style:none;position:absolute;z-index:3;left:56px;right:56px;bottom:0;margin:0;padding:18px 0 24px;border-top:1px solid rgba(242,238,231,.18);font:400 14px/1.3 var(--t-txt);color:#BDB9B1}
+  .hero-faixa li{flex:1;padding-right:24px}
+  .hero-faixa li+li{padding-left:24px;border-left:1px solid rgba(242,238,231,.14)}
+  .hero-faixa b{display:block;margin-bottom:4px;font:300 26px/1 var(--t-tit);letter-spacing:-.02em;color:var(--papel)}
   .cartao{left:auto;right:auto;bottom:auto;width:300px}
 }
 
@@ -121,7 +166,7 @@ h2{font-size:clamp(40px,7vw,92px)}
 .jn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(var(--ct,30%) var(--cl,30%) var(--cb,30%) var(--cl,30%))}
 .jn-moldura{position:absolute;inset:var(--ct,30%) var(--cl,30%) var(--cb,30%) var(--cl,30%);border:6px solid #6B4F38;opacity:var(--mo,1);pointer-events:none}
 .jn-moldura::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#6B4F38}
-.jn-frase{position:absolute;left:20px;right:20px;bottom:40px;margin:0;color:#fff;font:400 clamp(34px,6vw,72px)/1.05 var(--t-tit);text-shadow:0 2px 24px rgba(0,0,0,.6);opacity:var(--fo,0);transform:translateY(calc((1 - var(--fo,0)) * 20px))}
+.jn-frase{position:absolute;left:20px;right:20px;bottom:40px;margin:0;color:#fff;font:300 clamp(34px,6vw,72px)/1.05 var(--t-tit);text-shadow:0 2px 24px rgba(0,0,0,.6);opacity:var(--fo,0);transform:translateY(calc((1 - var(--fo,0)) * 20px))}
 .jn-frase small{display:block;margin-top:14px;font:500 12px var(--t-txt);letter-spacing:.14em;text-transform:uppercase;color:#E8E4DC}
 @media (min-width:900px){.jn-frase{left:56px;bottom:56px;max-width:16ch}}
 
@@ -228,7 +273,7 @@ h2{font-size:clamp(40px,7vw,92px)}
 .rodape{background:var(--breu);color:var(--apoio-cl);padding:56px 0 0;overflow:hidden;font-size:14px}
 .rodape .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
 .rodape .marca b{color:var(--papel)}
-.nome-pe{font:400 clamp(150px,44vw,620px)/.72 var(--t-tit);color:#2A2621;text-align:center;margin:0 0 -.12em;padding-top:.32em;letter-spacing:-.03em;user-select:none}
+.nome-pe{font:300 clamp(150px,44vw,620px)/.72 var(--t-tit);color:#2A2621;text-align:center;margin:0 0 -.12em;padding-top:.32em;letter-spacing:-.03em;user-select:none}
 
 /* visita 3D */
 .palco .ilus{position:static}
@@ -257,7 +302,7 @@ html.t3-trava,html.t3-trava body{overflow:hidden}
 .t3-mapa g{pointer-events:none}
 .t3-rodape{position:absolute;left:0;right:0;bottom:0;flex-direction:column;gap:12px;padding:0 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(11,10,9,.55))}
 .t3-local{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 16px}
-.t3-sala{font:400 clamp(32px,6vw,52px)/1 var(--t-tit);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.t3-sala{font:300 clamp(32px,6vw,52px)/1 var(--t-tit);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .t3-foto{all:unset;pointer-events:auto;cursor:pointer;min-height:44px;display:flex;align-items:center;color:#fff;font:500 14px var(--t-txt);border-bottom:1px solid var(--ambar);white-space:nowrap}
 .t3-foto[hidden]{display:none}
 .t3-salas{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none;pointer-events:auto}
@@ -269,43 +314,23 @@ html.t3-trava,html.t3-trava body{overflow:hidden}
 .t3-dica span+span{color:var(--ambar-cl)}
 @media (min-width:900px){.t3-mapa{width:170px}.t3-salas{justify-content:center}.t3-local{padding:0 28px}.t3-sair{left:24px}}
 
-/* entrada com a torre em 3D */
-.torre.t3d{top:0;left:0;width:100%;height:100%;aspect-ratio:auto;transform:none;-webkit-mask-image:none;mask-image:none}
-.torre.t3d .torre-z>img{display:none}
-.torre-cv{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;transform:translateZ(0)}
-.torre.t3d .piso:hover,.torre.t3d .piso:focus-visible,.torre.t3d .piso[aria-pressed="true"]{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(229,160,74,.08);box-shadow:inset 0 1px 0 var(--ambar),inset 0 -1px 0 var(--ambar)}
-.torre.t3d .piso.vendido:hover,.torre.t3d .piso.vendido[aria-pressed="true"]{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(120,125,135,.12);box-shadow:inset 0 1px 0 var(--vendido),inset 0 -1px 0 var(--vendido)}
-.hero-lado,.hero-faixa{display:none}
-@media (min-width:900px){
-  .torre.t3d{top:0;left:0;width:100%;height:100%;transform:none}
-  .hero-tx{bottom:100px}
-  .hero-f{display:none}
-  .hero-lado{display:block;position:absolute;z-index:3;right:56px;bottom:100px;max-width:330px;color:#E6E2DA}
-  .hero-lado p{margin:0 0 18px;font-size:17px;line-height:1.55;text-shadow:0 1px 14px rgba(0,0,0,.6)}
-  .hl-ac{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-  .hl-ver{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font:500 15px var(--t-txt);color:#fff;border-bottom:1px solid var(--ambar)}
-  .hl-ver:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
-  .hero-faixa{display:flex;justify-content:space-between;gap:20px;position:absolute;z-index:3;left:56px;right:56px;bottom:0;margin:0;padding:16px 0 22px;border-top:1px solid rgba(242,238,231,.18);font:500 12px var(--t-txt);letter-spacing:.16em;text-transform:uppercase;color:#C9C5BD}
-  .dica{bottom:auto;top:28px}
-}
-/* HUD da torre 3D: números em serifa com fio, dica e faixa sem caixa-alta miúda */
-.torre.t3d .piso::after{content:attr(data-n);left:calc(100% + var(--fd,0px) + 10px);right:auto;font:400 17px/1 var(--t-tit);letter-spacing:0;color:rgba(242,238,231,.62);padding-left:22px;background:linear-gradient(rgba(242,238,231,.35),rgba(242,238,231,.35)) left center/14px 1px no-repeat;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.torre.t3d .piso:hover::after,.torre.t3d .piso:focus-visible::after,.torre.t3d .piso[aria-pressed="true"]::after{color:var(--ambar-cl);font-size:22px;background-image:linear-gradient(var(--ambar),var(--ambar));background-size:18px 1px}
-.torre.t3d .piso.vendido:hover::after,.torre.t3d .piso.vendido[aria-pressed="true"]::after{color:#B9BDC6;background-image:linear-gradient(#B9BDC6,#B9BDC6)}
-.hero .dica{font:500 14px var(--t-txt);letter-spacing:.01em;text-transform:none;color:#E6E2DA;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.hero h1 small{font:500 14px var(--t-txt);letter-spacing:.04em;text-transform:none;color:var(--ambar-cl)}
-.ct-top{font:500 14px var(--t-txt);letter-spacing:.02em;text-transform:none}
-.selo{font-size:12px}
-@media (max-width:899px){.torre.t3d .piso::after{font-size:15px;padding-left:0;background:none}.torre.t3d .piso:hover::after,.torre.t3d .piso[aria-pressed="true"]::after{font-size:17px;background:none}}
-@media (min-width:900px){
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;z-index:2;pointer-events:none;background:linear-gradient(rgba(10,11,14,0),rgba(10,11,14,.92) 70%)}
-  .torre.t3d .piso::after{left:auto;right:calc(100% + var(--fe,0px) + 10px);padding:0 22px 0 0;background-position:right center}
-  .hero-faixa{list-style:none;justify-content:flex-start;gap:0;padding:18px 0 24px;font:400 14px/1.3 var(--t-txt);letter-spacing:.01em;text-transform:none;color:#BDB9B1}
-  .hero-faixa li{flex:1;padding-right:24px}
-  .hero-faixa li+li{padding-left:24px;border-left:1px solid rgba(242,238,231,.14)}
-  .hero-faixa b{display:block;margin-bottom:4px;font:400 26px/1 var(--t-tit);color:var(--papel)}
-  .hero-tx{bottom:130px}.hero-lado{bottom:130px}
-}
+/* visita 360°: marcadores no chão e planta */
+.v3-marcas{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.imersivo .v3-marcas{pointer-events:none}
+.v3-marca{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;visibility:hidden}
+.v3-marca i{display:block;width:calc(64px*var(--e,1));height:calc(26px*var(--e,1));border-radius:50%;border:2px solid rgba(255,255,255,.92);background:rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(0,0,0,.18),0 4px 18px rgba(0,0,0,.25);transition:transform .2s,background .2s}
+.v3-marca span{font:500 13px var(--t-txt);color:#fff;padding:4px 10px;border-radius:999px;background:rgba(11,10,9,.62);white-space:nowrap}
+.v3-marca:hover i,.v3-marca:focus-visible i{background:rgba(229,160,74,.55);transform:scale(1.08)}
+.v3-marca:focus-visible{outline:3px solid var(--ambar);outline-offset:4px;border-radius:12px}
+.t3-mapa .piso{fill:rgba(255,255,255,.07)}
+.t3-mapa .deck{fill:rgba(255,255,255,.03)}
+.t3-mapa .mov{fill:rgba(255,255,255,.14)}
+.t3-mapa line.vidro{stroke:#9FC3D6;stroke-dasharray:.3 .2}
+.t3-mapa circle[data-k]{fill:rgba(255,255,255,.55);cursor:pointer;pointer-events:auto}
+.t3-mapa circle[data-k].on{fill:var(--ambar)}
+.t3-mapa .eu{fill:var(--ambar)}
+.palco canvas{touch-action:pan-y}
+.palco.imersivo canvas{touch-action:none}
 </style>
 </head>
 <body>
@@ -319,18 +344,26 @@ html.t3-trava,html.t3-trava body{overflow:hidden}
 <main>
   <section class="hero" id="topo" aria-labelledby="t-nome">
     <div class="torre" id="torre"><div class="torre-z" id="tz">
-      <img src="fotos/torre-noite.webp" alt="Torre do Edifício Ipê à noite, com as janelas dos apartamentos acesas" width="1200" height="1800" fetchpriority="high">
+      <picture>
+        <source media="(min-width:900px)" srcset="fotos/torre-pc.webp" width="2400" height="1350">
+        <img src="fotos/torre-cel.webp" alt="Torre do Edifício Ipê ao entardecer, com varandas de vidro e os apartamentos acesos" width="1080" height="1920" fetchpriority="high">
+      </picture>
+      <svg class="contorno" id="contorno" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     </div></div>
+    <svg class="liga" id="liga" aria-hidden="true"><line id="liga-l"/><circle id="liga-c" r="3"/></svg>
     <div class="hero-tx">
       <h1 id="t-nome"><small>Lançamento · Rua das Paineiras</small><span class="le">Ipê</span></h1>
-      <p class="hero-f">20 andares, um apartamento por andar. 186 m² com 3 suítes.</p>
+      <p class="hero-f">Torre única com 20 apartamentos, um por andar. 186 m² com 3 suítes e cobertura de 310 m².</p>
+    </div>
+    <div class="elevador" id="elevador">
+      <p class="el-tit" id="el-tit">Escolha o andar</p>
+      <div class="el-lista" id="el-lista" role="group" aria-labelledby="el-tit"><span class="el-pilula" id="el-pilula"></span></div>
+      <p class="el-leg" aria-hidden="true"><span><i></i>Disponível</span><span><i></i>Reservado</span><span><i></i>Vendido</span></p>
     </div>
     <div class="hero-lado">
-      <p>Torre única com 20 apartamentos, um por andar, entre as copas das paineiras. 186 m² e cobertura de 310 m².</p>
-      <div class="hl-ac"><a class="btn" href="#convite">Agendar visita ao decorado</a><button type="button" class="hl-ver" id="hl-ver">Entrar no apartamento →</button></div>
+      <div class="hl-ac"><a class="btn" href="#convite">Agendar visita</a><button type="button" class="hl-ver" id="hl-ver">Entrar no apartamento →</button></div>
     </div>
     <ul class="hero-faixa" aria-label="O edifício em números"><li><b>20</b> pavimentos</li><li><b>1</b> apartamento por andar</li><li><b>186 m²</b> com 3 suítes</li><li><b>dez/2028</b> entrega prevista, ilustrativo</li></ul>
-    <p class="dica" id="dica"><i></i>Toque num andar</p>
     <div class="cartao" id="cartao" hidden aria-live="polite">
       <div class="ct-top"><span id="ct-a"></span><span class="selo" id="ct-s"></span><button type="button" class="ct-x" id="ct-x" aria-label="Fechar">×</button></div>
       <h3 id="ct-n"></h3>
@@ -364,18 +397,17 @@ html.t3-trava,html.t3-trava body{overflow:hidden}
 
   <section class="apto" id="apartamento" aria-labelledby="t-apto">
     <div class="w apto-in">
-      <div class="palco" id="palco" role="region" aria-label="Visita 3D do apartamento. Arraste para olhar em volta; toque no chão para andar">
+      <div class="palco" id="palco" role="region" aria-label="Visita 360° do apartamento. Arraste para olhar em volta; toque num ponto do chão para andar" tabindex="0">
         <div class="rotulo" id="rotulo"></div>
         <div class="t3-ui">
-          <button type="button" class="t3-sair t3-im" id="t3-sair" aria-label="Sair da visita 3D"><span aria-hidden="true">✕</span> Sair</button>
-          <div class="t3-modo t3-im" role="group" aria-label="Modo de ver"><button type="button" id="t3-andar">Andar</button><button type="button" id="t3-planta">Planta 3D</button></div>
-          <svg class="t3-mapa t3-im" id="t3-mapa" role="img" aria-label="Mini planta: onde você está"></svg>
-          <p class="t3-dica" id="t3-dica" aria-hidden="true"><span>Arraste para olhar em volta</span><span>Toque no chão para andar</span></p>
+          <button type="button" class="t3-sair t3-im" id="t3-sair" aria-label="Sair da visita"><span aria-hidden="true">✕</span> Sair</button>
+                    <svg class="t3-mapa t3-im" id="t3-mapa" role="img" aria-label="Mini planta: onde você está"></svg>
+          <p class="t3-dica" id="t3-dica" aria-hidden="true"><span>Arraste para olhar em volta</span><span>Toque num ponto do chão para andar</span></p>
           <div class="t3-rodape t3-im">
             <div class="t3-local"><span class="t3-sala" id="t3-sala">Hall de entrada</span><button type="button" class="t3-foto" id="t3-foto" hidden>Foto do decorado →</button></div>
             <div class="t3-salas" id="t3-salas" aria-label="Ir para o ambiente"></div>
           </div>
-          <div class="t3-fora"><button type="button" class="btn t3-entrar" id="t3-entrar">Entrar no apartamento</button><span class="ilus">Planta ilustrativa · toque num ambiente para entrar</span></div>
+          <div class="t3-fora"><button type="button" class="btn t3-entrar" id="t3-entrar">Entrar no apartamento</button><span class="ilus">Imagens ilustrativas · arraste para olhar em volta</span></div>
         </div>
       </div>
       <aside class="painel" aria-live="polite">
@@ -466,7 +498,7 @@ html.t3-trava,html.t3-trava body{overflow:hidden}
   </section>
 </main>
 <footer class="rodape">
-  <div class="w"><span class="marca"><b>Ipê</b><span>Chave Certa</span></span><span>Chave Certa Imóveis · CRECI 00000-J (fictício). Site modelo feito por Tiago Duarte. Fotos: Unsplash. Visita 3D: móveis e texturas do Poly Haven (CC0); sofás "Sheen Wood Leather Sofa" (Darmstadt Graphics Group) e "Glam Velvet Sofa" (Wayfair) da Khronos, licença CC BY 4.0.</span></div>
+  <div class="w"><span class="marca"><b>Ipê</b><span>Chave Certa</span></span><span>Chave Certa Imóveis · CRECI 00000-J (fictício). Site modelo feito por Tiago Duarte. Fotos: Unsplash. Torre e visita 360°: renderizadas no Blender, com móveis, texturas e céu (Northcliff) do Poly Haven (CC0) e o sofá "Glam Velvet Sofa" (Wayfair) da Khronos, licença CC BY 4.0.</span></div>
   <div class="nome-pe" aria-hidden="true">IPÊ</div>
 </footer>
 
@@ -475,7 +507,9 @@ const $=s=>document.querySelector(s);
 const reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pc=()=>innerWidth>=900;
 const brl=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':'R$ '+v.toLocaleString('pt-BR');
-/* andares que aparecem na foto: topo em % da imagem; cada um tem 10,2% */
+/* contorno de cada andar nas duas fotos da torre (fração da imagem, y a partir do topo), tirado da câmera do Blender:
+   0-1 base da frente, 2-3 topo da frente, 4-5 lateral direita */
+const FOTO={cel:{w:1080,h:1920,a:{"13":[[0.4918,0.5801],[0.8958,0.5752],[0.8958,0.5411],[0.4918,0.5491],[0.994,0.5854],[0.994,0.5577]],"14":[[0.4918,0.5491],[0.8958,0.5411],[0.8958,0.507],[0.4918,0.518],[0.994,0.5577],[0.994,0.53]],"15":[[0.4918,0.518],[0.8958,0.507],[0.8958,0.4729],[0.4918,0.487],[0.994,0.53],[0.994,0.5022]],"16":[[0.4918,0.487],[0.8958,0.4729],[0.8958,0.4389],[0.4918,0.4559],[0.994,0.5022],[0.994,0.4745]],"17":[[0.4918,0.4559],[0.8958,0.4389],[0.8958,0.4048],[0.4918,0.4248],[0.994,0.4745],[0.994,0.4467]],"18":[[0.4918,0.4248],[0.8958,0.4048],[0.8958,0.3707],[0.4918,0.3938],[0.994,0.4467],[0.994,0.419]],"19":[[0.4918,0.3938],[0.8958,0.3707],[0.8958,0.3366],[0.4918,0.3627],[0.994,0.419],[0.994,0.3913]],"20":[[0.4918,0.3627],[0.8958,0.3366],[0.8958,0.3025],[0.4918,0.3317],[0.994,0.3913],[0.994,0.3635]]}},pc:{w:2400,h:1350,a:{"13":[[0.5441,0.61],[0.7179,0.6033],[0.7179,0.557],[0.5441,0.5678],[0.7601,0.6172],[0.7601,0.5795]],"14":[[0.5441,0.5678],[0.7179,0.557],[0.7179,0.5106],[0.5441,0.5255],[0.7601,0.5795],[0.7601,0.5418]],"15":[[0.5441,0.5255],[0.7179,0.5106],[0.7179,0.4643],[0.5441,0.4833],[0.7601,0.5418],[0.7601,0.5041]],"16":[[0.5441,0.4833],[0.7179,0.4643],[0.7179,0.4179],[0.5441,0.4411],[0.7601,0.5041],[0.7601,0.4663]],"17":[[0.5441,0.4411],[0.7179,0.4179],[0.7179,0.3716],[0.5441,0.3989],[0.7601,0.4663],[0.7601,0.4286]],"18":[[0.5441,0.3989],[0.7179,0.3716],[0.7179,0.3252],[0.5441,0.3567],[0.7601,0.4286],[0.7601,0.3909]],"19":[[0.5441,0.3567],[0.7179,0.3252],[0.7179,0.2789],[0.5441,0.3144],[0.7601,0.3909],[0.7601,0.3532]],"20":[[0.5441,0.3144],[0.7179,0.2789],[0.7179,0.2325],[0.5441,0.2722],[0.7601,0.3532],[0.7601,0.3155]]}}};
 const F=[
   {n:20,ap:'Cobertura',m2:310,su:4,va:4,pr:6400000,st:'reservado'},
   {n:19,ap:'Apartamento 191',m2:186,su:3,va:3,pr:3150000,st:'vendido'},
@@ -487,13 +521,41 @@ const F=[
   {n:13,ap:'Apartamento 131',m2:186,su:3,va:3,pr:2910000,st:'disponivel'}
 ];
 const ST={disponivel:'Disponível',reservado:'Reservado',vendido:'Vendido'};
-const tz=$('#tz'),cart=$('#cartao'),pisos=[];
-F.forEach((f,i)=>{f.y=7.6+i*10.2;
-  const b=document.createElement('button');b.type='button';b.className='piso '+f.st;b.dataset.n=f.n+'º';
-  b.style.top=f.y+'%';b.style.height='10.2%';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',f.n+'º andar, '+ST[f.st].toLowerCase());
-  b.onclick=()=>escolhe(i);tz.appendChild(b);pisos.push(b)});
-let sel=2;
-function escolhe(i){const f=F[i];sel=i;$('#dica').style.opacity=0;
+const NS='http://www.w3.org/2000/svg';
+const hero=$('.hero'),tz=$('#tz'),cart=$('#cartao'),svg=$('#contorno'),elLista=$('#el-lista'),pil=$('#el-pilula'),liga=$('#liga'),pisos=[],polis=[];
+F.forEach((f,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='piso '+f.st;
+  b.innerHTML='<span>'+f.n+'º</span><i></i>';b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label',(f.n===20?'Cobertura, ':'')+f.n+'º andar, '+ST[f.st].toLowerCase());
+  b.onclick=()=>escolhe(i);b.onmouseenter=b.onfocus=()=>quente(i);b.onmouseleave=b.onblur=()=>quente(-1);
+  elLista.appendChild(b);pisos.push(b);
+  const p=document.createElementNS(NS,'polygon');p.setAttribute('class',f.st);
+  p.addEventListener('click',()=>escolhe(i));p.addEventListener('mouseenter',()=>quente(i));p.addEventListener('mouseleave',()=>quente(-1));
+  svg.appendChild(p);polis.push(p)});
+let foto=null,sel=-1,hov=-1;
+/* encaixa o contorno na foto do tamanho atual e alinha o elevador com os andares */
+function monta(){foto=FOTO[pc()?'pc':'cel'];const {w,h,a}=foto;svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  F.forEach((f,i)=>{const q=a[f.n],o=[q[0],q[1],q[4],q[5],q[2],q[3]];polis[i].setAttribute('points',o.map(([x,y])=>(x*w).toFixed(1)+','+(y*h).toFixed(1)).join(' '))});
+  const r=hero.getBoundingClientRect(),t=ponto(a[20][3]),b=ponto(a[13][0]),el=$('#elevador'),alto=elLista.offsetHeight+($('#el-tit').offsetHeight+6);
+  if(pc()){el.style.setProperty('--el-top',Math.max(24,Math.min((t[1]+b[1])/2-alto/2-10,r.height-alto-150))+'px');
+    el.style.setProperty('--el-dir',Math.max(r.width-t[0]+56,r.width*.3)+'px')}
+  else el.style.removeProperty('--el-top');
+  desenha()}
+/* fração da foto -> pixel dentro da .hero (mesma conta do object-fit:cover) */
+function ponto([x,y]){const r=hero.getBoundingClientRect(),s=Math.max(r.width/foto.w,r.height/foto.h);
+  return [(r.width-foto.w*s)/2+x*foto.w*s,(r.height-foto.h*s)/2+y*foto.h*s]}
+function quente(i){hov=i;desenha()}
+/* pílula do elevador, contorno aceso e fio do elevador até a fachada */
+function desenha(){const k=hov>=0?hov:sel;
+  pisos.forEach((p,j)=>p.classList.toggle('quente',j===hov));polis.forEach((p,j)=>p.classList.toggle('on',j===k));
+  elLista.classList.toggle('tem',k>=0);liga.classList.toggle('on',k>=0);
+  if(k<0)return;const b=pisos[k];pil.style.setProperty('--py',b.offsetTop+'px');
+  const f=F[k],q=foto.a[f.n],m=ponto([(q[0][0]+q[3][0])/2,(q[0][1]+q[3][1])/2]),r=hero.getBoundingClientRect(),br=b.getBoundingClientRect();
+  liga.classList.toggle('vendido',f.st==='vendido');
+  const x1=br.right-r.left+8,y1=br.top-r.top+br.height/2,L=$('#liga-l');
+  L.setAttribute('x1',x1);L.setAttribute('y1',y1);L.setAttribute('x2',m[0]-6);L.setAttribute('y2',m[1]);
+  $('#liga-c').setAttribute('cx',m[0]-6);$('#liga-c').setAttribute('cy',m[1])}
+function escolhe(i){const f=F[i];sel=i;desenha();
   pisos.forEach((p,k)=>p.setAttribute('aria-pressed',k===i));
   $('#ct-a').textContent=f.n+'º andar';const s=$('#ct-s');s.className='selo '+f.st;s.textContent=ST[f.st];
   $('#ct-n').textContent=f.n===20?'Cobertura':f.n+'º';
@@ -504,12 +566,17 @@ function escolhe(i){const f=F[i];sel=i;$('#dica').style.opacity=0;
   else if(f.st==='reservado'){const b=document.createElement('button');b.type='button';b.className='btn vaz';b.textContent='Avise-me se liberar';b.onclick=()=>zap('Oi! Quero ser avisado se o '+f.n+'º andar do Edifício Ipê for liberado.');ac.append(b)}
   else{const x=document.createElement('span');x.className='ct-l';x.textContent='Os andares 18, 17, 15 e 13 têm a mesma planta.';ac.append(x)}
   cart.hidden=false;cart.classList.remove('entra');void cart.offsetWidth;cart.classList.add('entra');
-  if(pc()){const r=pisos[i].getBoundingClientRect(),h=$('.hero').getBoundingClientRect();
-    cart.style.left=Math.min(r.right-h.left+18,h.width-320)+'px';cart.style.top=Math.max(12,Math.min(r.top-h.top-20,h.height-260))+'px'}}
-$('#ct-x').onclick=()=>{cart.hidden=true;pisos.forEach(p=>p.setAttribute('aria-pressed','false'))};
-function entra(i){const f=F[i];tz.style.transformOrigin='60% '+(f.y+5.1)+'%';tz.style.transform='scale('+(pc()?2.4:2)+')';
+  if(pc()){const r=hero.getBoundingClientRect(),q=foto.a[f.n],d=ponto(q[4]),c=ponto(q[2]);
+    cart.style.left=Math.min(d[0]+28,r.width-316)+'px';cart.style.top=Math.max(16,Math.min(c[1]-24,r.height-300))+'px'}
+  else{cart.style.left='';cart.style.top=''}}
+$('#ct-x').onclick=()=>{cart.hidden=true;sel=-1;pisos.forEach(p=>p.setAttribute('aria-pressed','false'));desenha()};
+/* entrar: a foto aproxima do andar escolhido e a página desce para a visita */
+function entra(i){const f=F[i],q=foto.a[f.n],m=[(q[0][0]+q[1][0])/2,(q[0][1]+q[3][1])/2],p=ponto(m),r=hero.getBoundingClientRect();
+  tz.style.transformOrigin=(p[0]/r.width*100)+'% '+(p[1]/r.height*100)+'%';tz.style.transform='scale('+(pc()?2.6:2.2)+')';
   painel(i);setTimeout(()=>{$('#apartamento').scrollIntoView({behavior:'instant'});if(window.tour)window.tour.abrir('hall');setTimeout(()=>{tz.style.transform=''},400)},reduz?0:900)}
 $('#hl-ver').onclick=()=>entra(2);
+let rz;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{monta();if(sel>=0&&!cart.hidden&&pc())escolhe(sel)})});
+monta();if(document.fonts)document.fonts.ready.then(monta);
 $('#volta').addEventListener('click',()=>{setTimeout(()=>{tz.style.transform=''},reduz?0:500)});
 function painel(i,quieto){const f=F[i];if(!quieto)try{history.replaceState(null,'','#andar-'+f.n)}catch(e){}$('#p-a').textContent=f.n+'º andar';const s=$('#p-s');s.className='selo '+f.st;s.textContent=ST[f.st];
   $('#t-apto').textContent=f.ap;$('#p-pr').innerHTML=brl(f.pr)+'<small>valor ilustrativo</small>';
@@ -518,7 +585,7 @@ function zap(m){window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank
 const va=$('#v-andar');F.filter(f=>f.st==='disponivel').forEach(f=>{const o=document.createElement('option');o.value=f.n;o.textContent=f.n+'º andar · '+brl(f.pr);va.appendChild(o)});
 {const m=location.hash.match(/andar-(\d+)/),k=m?F.findIndex(f=>f.n===+m[1]):-1;painel(k>=0?k:2,1)}
 /* entrada: depois de um instante, o 18º acende sozinho para mostrar o gesto */
-if(!reduz)setTimeout(()=>{if(cart.hidden){pisos[2].classList.add('demo');pisos[2].setAttribute('aria-pressed','true');setTimeout(()=>{if(cart.hidden)pisos[2].setAttribute('aria-pressed','false')},1600)}},2200);
+if(!reduz)setTimeout(()=>{if(sel<0&&hov<0){quente(2);setTimeout(()=>{if(hov===2)quente(-1)},1800)}},2200);
 
 /* títulos que entram em foco */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.4});
@@ -539,7 +606,7 @@ addEventListener('scroll',rola,{passive:true});addEventListener('resize',rola);r
 const AMB=[['Living e jantar','42 m²'],['Cozinha','14 m²'],['Suíte master','31 m²'],['Banho master','11 m²'],['Varanda gourmet','26 m²']];
 const imgs=[...document.querySelectorAll('#tour img')],abas=$('#abas'),lista=$('#ambs');let a=0;
 AMB.forEach(([n,m],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=n;b.setAttribute('aria-selected',i===0);b.setAttribute('aria-controls','tour');b.onclick=()=>mostra(i);abas.appendChild(b);
-  const li=document.createElement('li'),c=document.createElement('button');c.type='button';c.innerHTML=n+' <span>'+m+' · entrar →</span>';c.onclick=()=>window.tour?window.tour.entrar(['living','cozinha','master','banhoM','varanda'][i]):vai(i);
+  const li=document.createElement('li'),c=document.createElement('button');c.type='button';c.innerHTML=n+' <span>'+m+' · entrar →</span>';c.onclick=()=>{const k=['living','cozinha','master','banhoM','varanda'][i];window.tour&&window.tour.tem(k)?window.tour.entrar(k):vai(i)};
   c.onmouseenter=()=>window.realca&&window.realca(i);c.onmouseleave=()=>window.realca&&window.realca(-1);li.appendChild(c);lista.appendChild(li)});
 function mostra(i){a=(i+AMB.length)%AMB.length;imgs.forEach((im,k)=>im.classList.toggle('on',k===a));
   [...abas.children].forEach((b,k)=>b.setAttribute('aria-selected',k===a));
@@ -565,7 +632,6 @@ $('#ar-a').onclick=()=>anda(-1);$('#ar-p').onclick=()=>anda(1);
 $('#vf').addEventListener('submit',e=>{e.preventDefault();
   zap(`Oi! Sou ${$('#v-nome').value.trim()} e quero visitar o decorado do Edifício Ipê. Interesse no ${va.value}º andar. Melhor dia: ${$('#v-dia').value.toLowerCase()}.`)});
 </script>
-<script type="module" src="js/torre3d.js"></script>
-<script type="module" src="js/tour3d.js"></script>
+<script type="module" src="js/visita360.js"></script>
 </body>
 </html>
