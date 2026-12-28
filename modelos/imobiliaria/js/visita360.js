@@ -178,6 +178,15 @@ ORDEM.forEach(k => {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = PONTOS[k].n; b.dataset.k = k;
   b.onclick = () => andar(k); elSalas.appendChild(b);
 });
+/* pílula que desliza até o ambiente atual */
+const pil = document.createElement('span'); pil.className = 't3-pil'; pil.setAttribute('aria-hidden', 'true'); elSalas.prepend(pil);
+function pilula() {
+  const b = elSalas.querySelector('button.on'); if (!b) return;
+  pil.style.width = b.offsetWidth + 'px'; pil.style.setProperty('--px', b.offsetLeft + 'px');
+  const alvo = b.offsetLeft - (elSalas.clientWidth - b.offsetWidth) / 2;
+  elSalas.scrollTo({ left: Math.max(0, alvo), behavior: reduz ? 'auto' : 'smooth' });
+}
+addEventListener('resize', () => requestAnimationFrame(pilula));
 /* planta simples do apartamento (metros; y do Blender cresce para o fundo, no SVG para baixo) */
 const X0 = -0.8, Y1 = 8.1, Y0 = -2.7, X1 = 9.6;
 const sx = x => (x - X0).toFixed(2), sy = y => (Y1 - y).toFixed(2);
@@ -200,10 +209,11 @@ function mapa() {
 }
 function ui() {
   const P = PONTOS[est.ponto];
-  elSala.textContent = P.n;
+  if (elSala.textContent !== P.n) { elSala.textContent = P.n; elSala.classList.remove('troca'); void elSala.offsetWidth; elSala.classList.add('troca'); }
   elSalas.querySelectorAll('button').forEach(b => { const on = b.dataset.k === est.ponto; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   elMapa.querySelectorAll('circle[data-k]').forEach(c => c.classList.toggle('on', c.dataset.k === est.ponto));
   elFoto.hidden = P.t == null;
+  requestAnimationFrame(pilula);
   sujo = true;
 }
 elFoto.onclick = () => { const t = PONTOS[est.ponto].t; sair(); if (t != null && window.vaiAmb) setTimeout(() => window.vaiAmb(t), 60); };
